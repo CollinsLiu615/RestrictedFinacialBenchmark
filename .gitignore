@@ -1,0 +1,49 @@
+# ---------- secrets / local credentials (NEVER commit) ----------
+api-Key/
+.env
+.env.*
+*.key
+*.pem
+secrets/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+build/
+dist/
+
+# ---------- macOS ----------
+.DS_Store
+._*
+
+# ---------- local scratch / generated ----------
+.tmp/
+.tmp*/
+data/results/pilot_ci/
+data/results/smoke_*/
+data/results/score_*/
+
+# ---------- internal-only material (not part of the public benchmark) ----------
+archive/
+drafts/
+draft/
+inbox/
+board/
+coordination/
+collaboration/
+AI's review/
+share_notes.md
+TASKS.md
+TASKS.md.tmp
+COMMS.md
+COLLAB.md
+tools/rfbmail.py
+src/
+site/
+assets/
+benchmarks/
+examples/

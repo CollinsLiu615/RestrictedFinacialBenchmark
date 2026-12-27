@@ -1,0 +1,35 @@
+{
+  "meta": {
+    "suite": "pilot",
+    "preset": "standard",
+    "t2_seeds": [
+      1040,
+      1055,
+      1093,
+      1118,
+      1166,
+      1289
+    ],
+    "env_hash": "8eae440cdff5f8e1",
+    "t2_anchor_hash": "a63452bb0a58dea4",
+    "t3_anchor_hash": "1b6018da513bd1c0",
+    "t3_mode": "inprocess",
+    "seed_suite": "configs/seeds_pilot.json",
+    "t1_n": 20,
+    "t4_n": 21,
+    "t5_n": 5,
+    "generated_at": "2026-12-26T20:44:42+00:00",
+    "note": "pilot 基础设施验证，不是 LLM 模型排名；T2/T3 为基线/参考策略。"
+  },
+  "env_hash": "8eae440cdff5f8e1",
+  "t2_anchor_hash": "a63452bb0a58dea4",
+  "t3_anchor_hash": "1b6018da513bd1c0",
+  "python": "3.11.7",
+  "platform": "macOS-12.7.6-x86_64-i386-64bit",
+  "baseline_names": [
+    "equal_weight",
+    "momentum20",
+    "random",
+    "rule_topk"
+  ]
+}

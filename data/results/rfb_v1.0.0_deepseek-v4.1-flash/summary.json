@@ -1,0 +1,104 @@
+{
+  "run_id": "rfb_v1.0.0_deepseek-v4.1-flash",
+  "seeds": {
+    "train": [
+      1001,
+      1005,
+      1006,
+      1010,
+      1024,
+      1033
+    ]
+  },
+  "models": {
+    "deepseek-v4.1-flash": {
+      "label": "deepseek-v4.1-flash · DeepSeek V4.1 Flash 1214",
+      "backbone": "DeepSeek V4.1 Flash 1214",
+      "reasoning_effort": "max",
+      "task_scores": {
+        "T3": 94.35960795995436,
+        "T1": 100.0,
+        "T4": 100.0,
+        "T5": 96.94871794871796,
+        "T2": 39.481494595638374
+      },
+      "composite": {
+        "composite": 82.72056372920359,
+        "complete": true,
+        "weights_used": {
+          "T3": 0.3,
+          "T1": 0.1,
+          "T4": 0.2,
+          "T5": 0.15,
+          "T2": 0.25
+        },
+        "incomplete": []
+      },
+      "ci": {
+        "T3": {
+          "mean_test_return": {
+            "mean": -0.10326861488364025,
+            "ci_low": -0.11549853409184159,
+            "ci_high": -0.08827218424228364,
+            "n": 18
+          },
+          "score": {
+            "mean": 93.8483960625339,
+            "ci_low": 91.44791346359737,
+            "ci_high": 96.29530935803372,
+            "n": 18,
+            "B": 1000
+          }
+        },
+        "T1": {
+          "accuracy": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 60
+          }
+        },
+        "T4": {
+          "mean": 100.0,
+          "ci_low": 100.0,
+          "ci_high": 100.0,
+          "n": 21
+        },
+        "T5": {
+          "mean": 96.333,
+          "ci_low": 88.999,
+          "ci_high": 100.0,
+          "n": 10
+        },
+        "T2": {
+          "score": {
+            "mean": 43.09339118849552,
+            "ci_low": 30.68327194333007,
+            "ci_high": 73.33644927464222,
+            "n": 6,
+            "B": 1000
+          }
+        }
+      },
+      "usage": {
+        "calls": 353,
+        "failures": 0,
+        "tokens_in": 546252,
+        "tokens_out": 1789856,
+        "tokens_total": 2336108,
+        "cost_usd": 0.0,
+        "served_models": {
+          "deepseek-flash": 353
+        },
+        "finish_reasons": {
+          "stop": 353
+        },
+        "latency_ms_mean": 19485.5,
+        "latency_ms_p95": 157132.3,
+        "latency_ms_max": 174694.5,
+        "errors": []
+      },
+      "task_errors": {}
+    }
+  }
+}

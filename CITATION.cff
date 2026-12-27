@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use RFB in your research, please cite it as below."
+title: "Restricted Financial Benchmark (RFB): Evaluating LLM Financial Competence under Information, Rule, Execution, and Resource Constraints"
+authors:
+  - family-names: Liu
+    given-names: Yinchen
+version: 1.0.0
+date-released: 2026-12-27
+license: MIT
+repository-code: "https://github.com/CollinsLiu615/RestrictedFinacialBenchmark"
+keywords:
+  - LLM benchmark
+  - financial agents
+  - constrained decision making
+  - strategy synthesis
+  - compliance
+  - sandbox
+  - reproducibility

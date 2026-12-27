@@ -1,0 +1,49 @@
+{
+  "_comment": "RFB model registry example. Copy to configs/models.json (or point runner at this file) and edit. API keys are read ONLY from the environment variable named by api_key_env; never put a key in this file. Prices are illustrative — update from your provider's price sheet. Provider=mock is offline and deterministic (FakeModel).",
+  "_version": "0.1",
+  "_default_model": "mock-momentum",
+  "_budget": {
+    "max_calls": 200,
+    "max_tokens_in": 1000000,
+    "max_tokens_out": 200000,
+    "max_wall_seconds": 3600,
+    "max_cost_usd": 10.0
+  },
+  "mock-momentum": {
+    "base_url": "",
+    "model_id": "fake-deterministic",
+    "api_key_env": "RFB_NEVER_SET",
+    "provider": "mock",
+    "tags": ["mock", "dry-run"]
+  },
+  "example-openai-compatible": {
+    "base_url": "https://api.example.com/v1",
+    "model_id": "replace-with-model-id",
+    "api_key_env": "EXAMPLE_API_KEY",
+    "provider": "openai_compatible",
+    "cost_per_1k_tokens": 0.001,
+    "extra": {"max_tokens": 2048, "reasoning_effort": "low"},
+    "tags": ["example"]
+  },
+  "example-anthropic": {
+    "base_url": "https://api.anthropic.com/v1",
+    "model_id": "replace-with-claude-model-id",
+    "api_key_env": "ANTHROPIC_API_KEY",
+    "provider": "anthropic",
+    "cost_per_1k_tokens": 0.003,
+    "extra": {"max_tokens": 2048},
+    "tags": ["example"]
+  },
+  "example-openai-compatible-omit-temperature": {
+    "_note": "Some providers reject temperature != 1.0; omit_temperature:true removes the field from the request body.",
+    "base_url": "https://api.example.com/v1",
+    "model_id": "replace-with-model-id",
+    "api_key_env": "EXAMPLE_API_KEY",
+    "provider": "openai_compatible",
+    "display_name": "Example Model (reasoning)",
+    "backbone": "Example Backbone",
+    "omit_temperature": true,
+    "extra": {"reasoning_effort": "max", "max_tokens": 16384, "timeout_seconds": 600},
+    "tags": ["example", "reasoning"]
+  }
+}

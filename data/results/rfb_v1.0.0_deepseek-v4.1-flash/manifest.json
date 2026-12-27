@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-12-26T21:07:17+00:00",
+  "rfb_version": "1.0.0",
+  "kind": "score",
+  "suite": {
+    "suite": "suite_v1",
+    "suite_version": "1.0.0",
+    "spec_version": "1.0.0"
+  },
+  "benchmark_version": "1.0.0",
+  "models": {
+    "deepseek-v4.1-flash": {
+      "base_url": "https://api.deepseek.com",
+      "model_id": "deepseek-flash",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "provider": "openai_compatible",
+      "display_name": "DeepSeek V4.1 Flash 1214",
+      "backbone": "DeepSeek V4.1 Flash 1214",
+      "extra": {
+        "reasoning_effort": "max",
+        "max_tokens": 16384,
+        "timeout_seconds": 600,
+        "max_retries": 4,
+        "retry_backoff_seconds": 1.0
+      },
+      "tags": [
+        "deepseek",
+        "reasoning",
+        "openai-compatible"
+      ]
+    }
+  },
+  "train_seeds": [
+    1001,
+    1005,
+    1006,
+    1010,
+    1024,
+    1033
+  ],
+  "t2_seeds": [
+    1001,
+    1005,
+    1006,
+    1010,
+    1024,
+    1033
+  ],
+  "t2_anchors_file": "configs/anchors_T2_smoke_0fa3e40f.json",
+  "t2_anchors_hash": "3c1a55dd8bbe79fa",
+  "key_file": "api-Key/Key.txt",
+  "elapsed_sec": 1078.7
+}

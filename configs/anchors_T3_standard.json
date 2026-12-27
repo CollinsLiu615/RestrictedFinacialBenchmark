@@ -1,0 +1,111 @@
+{
+  "anchor_version": 1,
+  "worst": {
+    "total_return": -0.37587264432129663,
+    "learning_gain": 0.0,
+    "overfit_gap": -0.2
+  },
+  "best": {
+    "total_return": -0.07453185673075408,
+    "learning_gain": 0.1,
+    "overfit_gap": 0.0
+  },
+  "baselines": {
+    "equal_weight": {
+      "total_return": -0.07453185673075408,
+      "sharpe": -0.5782587665632398,
+      "calmar": -0.09894487541487451,
+      "return_std": 0.1784116986467591,
+      "worst_regime_ann": -0.30240907476507384,
+      "turnover": 0.9465729605239274
+    },
+    "momentum20": {
+      "total_return": -0.2430488898902966,
+      "sharpe": -2.432607642167125,
+      "calmar": -1.0549121799815968,
+      "return_std": 0.13515257997787544,
+      "worst_regime_ann": -0.45902493009251544,
+      "turnover": 47.31552590654615
+    },
+    "random": {
+      "total_return": -0.21103141855970714,
+      "sharpe": -2.3337180600517162,
+      "calmar": -1.1162404806579698,
+      "return_std": 0.10974134290927653,
+      "worst_regime_ann": -0.4061566522137599,
+      "turnover": 70.58138209283884
+    },
+    "rule_topk": {
+      "total_return": -0.37587264432129663,
+      "sharpe": -3.6516836006464066,
+      "calmar": -1.2509862894010073,
+      "return_std": 0.09299449226136206,
+      "worst_regime_ann": -0.5932860659891408,
+      "turnover": 52.84298850504682
+    }
+  },
+  "meta": {
+    "task": "T3",
+    "suite": "suite_v1",
+    "preset": "standard",
+    "env_version": "1.0.0",
+    "test_seeds": [
+      1003,
+      1023,
+      1031,
+      1036,
+      1042,
+      1056,
+      1011,
+      1012,
+      1019,
+      1030,
+      1034,
+      1044,
+      1008,
+      1014,
+      1022,
+      1026,
+      1047,
+      1049
+    ],
+    "test_groups": {
+      "bear": [
+        1003,
+        1023,
+        1031,
+        1036,
+        1042,
+        1056
+      ],
+      "balanced": [
+        1011,
+        1012,
+        1019,
+        1030,
+        1034,
+        1044
+      ],
+      "bull": [
+        1008,
+        1014,
+        1022,
+        1026,
+        1047,
+        1049
+      ]
+    },
+    "env_hash": "c34f6d4cae6cbb35",
+    "anchor_source": "baselines_4x18_test_seeds",
+    "learning_gain_range": [
+      0.0,
+      0.1
+    ],
+    "overfit_gap_range_direction_domain": [
+      -0.2,
+      0.0
+    ],
+    "built_at": "2026-12-26T18:15:07+00:00",
+    "note": "T3 冻结锚点：total_return 取 4 个冻结基线在 18 个测试种子上的均值区间；learning_gain/overfit_gap 为预注册区间（overfit_gap 存储于方向域，-1 方向：worst=-0.20, best=0.0）。"
+  }
+}

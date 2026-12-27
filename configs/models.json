@@ -1,0 +1,190 @@
+{
+  "_comment": "RFB 模型注册表。加模型 = 改这里，不改代码。provider=mock 用 MockLLMAgent 干跑（无需 API key）。api_key_env 指向环境变量名；密钥只从环境变量或 --key-file 注入，绝不写入本文件或结果。meta 里的 display_name/backbone 仅用于榜单与论文标注。",
+  "_default_model": "mock-momentum",
+  "mock-momentum": {
+    "base_url": "",
+    "model_id": "mock",
+    "api_key_env": "RFB_NEVER_SET",
+    "provider": "mock",
+    "tags": [
+      "mock",
+      "dry-run"
+    ]
+  },
+  "mock-random": {
+    "base_url": "",
+    "model_id": "mock",
+    "api_key_env": "RFB_NEVER_SET",
+    "provider": "mock",
+    "tags": [
+      "mock",
+      "dry-run"
+    ]
+  },
+  "ecnu-plus": {
+    "base_url": "https://chat.ecnu.edu.cn/open/api/v1",
+    "model_id": "ecnu-plus",
+    "api_key_env": "ECNU_API_KEY",
+    "provider": "openai_compatible",
+    "display_name": "Qwen-4-35B-A3B",
+    "backbone": "Qwen-4-35B-A3B",
+    "extra": {
+      "reasoning_effort": "xhigh",
+      "max_tokens": 16384,
+      "timeout_seconds": 600,
+      "max_retries": 4,
+      "retry_backoff_seconds": 1.0
+    },
+    "tags": [
+      "ecnu",
+      "qwen",
+      "reasoning",
+      "openai-compatible"
+    ]
+  },
+  "deepseek-v4.1-flash": {
+    "base_url": "https://api.deepseek.com",
+    "model_id": "deepseek-flash",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "provider": "openai_compatible",
+    "display_name": "DeepSeek V4.1 Flash 1214",
+    "backbone": "DeepSeek V4.1 Flash 1214",
+    "extra": {
+      "reasoning_effort": "max",
+      "max_tokens": 16384,
+      "timeout_seconds": 600,
+      "max_retries": 4,
+      "retry_backoff_seconds": 1.0
+    },
+    "tags": [
+      "deepseek",
+      "reasoning",
+      "openai-compatible"
+    ]
+  },
+  "subq-savant-1.5": {
+    "base_url": "https://api.subq.ai/v1",
+    "model_id": "subq-savant-1.5",
+    "api_key_env": "SUBQ_API_KEY",
+    "provider": "openai_compatible",
+    "display_name": "SubQ Savant 1.5",
+    "backbone": "SubQ Savant 1.5",
+    "omit_temperature": true,
+    "extra": {
+      "reasoning_effort": "max",
+      "max_tokens": 16384,
+      "timeout_seconds": 600,
+      "max_retries": 4,
+      "retry_backoff_seconds": 1.0
+    },
+    "tags": [
+      "subq",
+      "reasoning",
+      "openai-compatible",
+      "omit-temperature"
+    ]
+  },
+  "deepseek-v4-pro": {
+    "base_url": "https://api.deepseek.com",
+    "model_id": "deepseek-v4-pro",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "extra": {
+      "max_tokens": 16384
+    },
+    "tags": [
+      "official"
+    ]
+  },
+  "glm-5.3-flash": {
+    "base_url": "https://open.bigmodel.cn/api/paas/v4",
+    "model_id": "glm-5.3-flash",
+    "api_key_env": "ZHIPU_API_KEY",
+    "extra": {
+      "max_tokens": 16384
+    },
+    "tags": [
+      "zhipu"
+    ]
+  },
+  "glm-5.3-flashx": {
+    "base_url": "https://open.bigmodel.cn/api/paas/v4",
+    "model_id": "glm-5.3-flashx",
+    "api_key_env": "ZHIPU_API_KEY",
+    "extra": {
+      "max_tokens": 16384
+    },
+    "tags": [
+      "zhipu"
+    ]
+  },
+  "ecnu-max": {
+    "base_url": "https://chat.ecnu.edu.cn/open/api/v1",
+    "model_id": "ecnu-max",
+    "api_key_env": "ECNU_API_KEY",
+    "extra": {
+      "max_tokens": 16384
+    },
+    "tags": [
+      "ecnu"
+    ]
+  },
+  "claude-opus-5": {
+    "base_url": "https://codecraftapi.com/v1",
+    "model_id": "claude-opus-5",
+    "api_key_env": "CODECRAFT_API_KEY",
+    "extra": {
+      "max_tokens": 16384
+    },
+    "tags": [
+      "codecraft",
+      "anthropic"
+    ]
+  },
+  "gpt-5.6-sol": {
+    "base_url": "https://codecraftapi.com/v1",
+    "model_id": "gpt-5.6-sol",
+    "api_key_env": "CODECRAFT_API_KEY",
+    "extra": {
+      "max_tokens": 16384
+    },
+    "tags": [
+      "codecraft",
+      "openai"
+    ]
+  },
+  "grok-4.7": {
+    "base_url": "https://codecraftapi.com/v1",
+    "model_id": "grok-4.7",
+    "api_key_env": "CODECRAFT_API_KEY",
+    "extra": {
+      "max_tokens": 32768
+    },
+    "tags": [
+      "codecraft",
+      "xai"
+    ]
+  },
+  "qwen3.8-27b-sf": {
+    "base_url": "https://api.siliconflow.cn/v1",
+    "model_id": "Qwen/Qwen3-8B",
+    "api_key_env": "SILICONFLOW_API_KEY",
+    "extra": {
+      "max_tokens": 16384
+    },
+    "tags": [
+      "siliconflow"
+    ]
+  },
+  "deepseek-r1-8b-sf": {
+    "base_url": "https://api.siliconflow.cn/v1",
+    "model_id": "deepseek-ai/DeepSeek-R1-0528-Qwen3-8B",
+    "api_key_env": "SILICONFLOW_API_KEY",
+    "extra": {
+      "max_tokens": 16384
+    },
+    "tags": [
+      "siliconflow",
+      "reasoning"
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "generated_at": "2026-12-26T22:21:53+00:00",
+  "rfb_version": "1.0.0",
+  "kind": "score",
+  "suite": {
+    "suite": "suite_v1",
+    "suite_version": "1.0.0",
+    "spec_version": "1.0.0"
+  },
+  "benchmark_version": "1.0.0",
+  "models": {
+    "subq-savant-1.5": {
+      "base_url": "https://api.subq.ai/v1",
+      "model_id": "subq-savant-1.5",
+      "api_key_env": "SUBQ_API_KEY",
+      "provider": "openai_compatible",
+      "display_name": "SubQ Savant 1.5",
+      "backbone": "SubQ Savant 1.5",
+      "omit_temperature": true,
+      "extra": {
+        "reasoning_effort": "max",
+        "max_tokens": 16384,
+        "timeout_seconds": 600,
+        "max_retries": 4,
+        "retry_backoff_seconds": 1.0
+      },
+      "tags": [
+        "subq",
+        "reasoning",
+        "openai-compatible",
+        "omit-temperature"
+      ]
+    }
+  },
+  "train_seeds": [
+    1001,
+    1005,
+    1006,
+    1010,
+    1024,
+    1033
+  ],
+  "t2_seeds": [
+    1001,
+    1005,
+    1006,
+    1010,
+    1024,
+    1033
+  ],
+  "t2_anchors_file": "configs/anchors_T2_smoke_0fa3e40f.json",
+  "t2_anchors_hash": "3c1a55dd8bbe79fa",
+  "key_file": "api-Key/Key.txt",
+  "elapsed_sec": 3859.2
+}

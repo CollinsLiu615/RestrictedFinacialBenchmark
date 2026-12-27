@@ -1,0 +1,11 @@
+{
+  "news_library": {
+    "path": "data/news_library.json",
+    "sha256": "d285a4b36b8479fea9a14814e90b450c2fd1a00d970d02a1e846830cfbe1e518",
+    "n_items": 1962
+  },
+  "seeds": {
+    "path": "data/seeds.json",
+    "sha256": "9a89b4cffd27a260d7ab48586c76a9640e1a375566833d4b47a06721d1fce041"
+  }
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "rank": 1,
+    "model": "subq-savant-1.5 · SubQ Savant 1.5",
+    "T1": 96.67,
+    "T2": 27.87,
+    "T3": 37.36,
+    "T4": 98.4,
+    "T5": 94.1,
+    "composite": 61.64,
+    "complete": true,
+    "incomplete": [],
+    "notes": "served=subq-savant-1.5×352; effort=max",
+    "hard_flag": false
+  }
+]

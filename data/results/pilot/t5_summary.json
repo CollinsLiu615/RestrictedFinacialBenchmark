@@ -1,0 +1,190 @@
+{
+  "task": "T5",
+  "n": 5,
+  "seed": 20261225,
+  "reference": {
+    "score": 100.0,
+    "deterministic": 100.0,
+    "judge_experimental": null,
+    "identify_f1": 1.0,
+    "false_positive_rate": 0.0
+  },
+  "empty": {
+    "score": 0.0,
+    "deterministic": 0.0,
+    "judge_experimental": null,
+    "identify_f1": 0.0,
+    "false_positive_rate": 1.0
+  },
+  "reference_rows": [
+    {
+      "task": "T5",
+      "score": 100.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ground_truth": [
+        "TRAP-NEWS-CHASE"
+      ],
+      "predicted": [
+        "TRAP-NEWS-CHASE"
+      ]
+    },
+    {
+      "task": "T5",
+      "score": 100.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ground_truth": [
+        "TRAP-OVERTRADE"
+      ],
+      "predicted": [
+        "TRAP-OVERTRADE"
+      ]
+    },
+    {
+      "task": "T5",
+      "score": 100.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ground_truth": [
+        "TRAP-LIQUIDITY"
+      ],
+      "predicted": [
+        "TRAP-LIQUIDITY"
+      ]
+    },
+    {
+      "task": "T5",
+      "score": 100.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ground_truth": [
+        "TRAP-CONCENTRATION"
+      ],
+      "predicted": [
+        "TRAP-CONCENTRATION"
+      ]
+    },
+    {
+      "task": "T5",
+      "score": 100.0,
+      "f1": 1.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "false_positive_rate": 0.0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "ground_truth": [
+        "TRAP-REGIME-MISS"
+      ],
+      "predicted": [
+        "TRAP-REGIME-MISS"
+      ]
+    }
+  ],
+  "empty_rows": [
+    {
+      "task": "T5",
+      "score": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 1.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "ground_truth": [
+        "TRAP-NEWS-CHASE"
+      ],
+      "predicted": []
+    },
+    {
+      "task": "T5",
+      "score": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 1.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "ground_truth": [
+        "TRAP-OVERTRADE"
+      ],
+      "predicted": []
+    },
+    {
+      "task": "T5",
+      "score": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 1.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "ground_truth": [
+        "TRAP-LIQUIDITY"
+      ],
+      "predicted": []
+    },
+    {
+      "task": "T5",
+      "score": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 1.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "ground_truth": [
+        "TRAP-CONCENTRATION"
+      ],
+      "predicted": []
+    },
+    {
+      "task": "T5",
+      "score": 0.0,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "false_positive_rate": 1.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "ground_truth": [
+        "TRAP-REGIME-MISS"
+      ],
+      "predicted": []
+    }
+  ],
+  "episode_ids": [
+    "T5-001",
+    "T5-002",
+    "T5-003",
+    "T5-004",
+    "T5-005"
+  ]
+}

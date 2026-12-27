@@ -1,0 +1,4907 @@
+{
+  "claims_check": {
+    "all_evidence_keys_resolve": true,
+    "available": true,
+    "dangling_evidence_keys": [],
+    "n_claims": 40,
+    "path": "analysis/legacy_audit/claims.json",
+    "status_counts": {
+      "partly supported": 17,
+      "supported": 12,
+      "unsupported": 8,
+      "unverifiable": 3
+    }
+  },
+  "meta": {
+    "audit_script": "analysis/legacy_audit/audit.py",
+    "dependencies": "Python 3 stdlib + numpy",
+    "deterministic": "No timestamps; sorted JSON keys; fixed model order and seeds.",
+    "notes": [
+      "All v2 averages are test-set averages over 18 seeds (3 groups x 6).",
+      "v2 best-round selection uses multi_round_summary.json, which stores TEST averages per round.",
+      "v1 has no train/test split; both episodes are averaged and reported."
+    ],
+    "read_only": "The script never writes inside the legacy repos.",
+    "repos": {
+      "v1": "drafts/llm-quant-trading",
+      "v2": "drafts/llm-quant-trading-v2"
+    },
+    "return_units": "fractions; multiply by 100 for percent"
+  },
+  "v1": {
+    "baselines": {
+      "baseline_reconciliation": {
+        "BuyAndHold": {
+          "run_cc_full.log": {
+            "episodes": 1,
+            "mean_pct": 0.0,
+            "sd_pct": 0.0
+          },
+          "run_ds2.log": {
+            "episodes": 2,
+            "mean_pct": 0.0,
+            "sd_pct": 0.0
+          },
+          "run_ecnu.log": {
+            "episodes": 2,
+            "mean_pct": 0.0,
+            "sd_pct": 0.0
+          }
+        },
+        "Momentum20": {
+          "run_cc_full.log": {
+            "episodes": 1,
+            "mean_pct": -19.76,
+            "sd_pct": 0.0
+          },
+          "run_ds2.log": {
+            "episodes": 2,
+            "mean_pct": -4.52,
+            "sd_pct": 21.55
+          },
+          "run_ecnu.log": {
+            "episodes": 2,
+            "mean_pct": -4.52,
+            "sd_pct": 21.55
+          }
+        },
+        "Random": {
+          "run_cc_full.log": {
+            "episodes": 1,
+            "mean_pct": -14.98,
+            "sd_pct": 0.0
+          },
+          "run_ds2.log": {
+            "episodes": 2,
+            "mean_pct": -14.81,
+            "sd_pct": 0.24
+          },
+          "run_ecnu.log": {
+            "episodes": 2,
+            "mean_pct": -14.81,
+            "sd_pct": 0.24
+          }
+        }
+      },
+      "baseline_values_committed_as_data": false,
+      "claude_one_round_reconciliation": {
+        "consistent": false,
+        "log_round1_pct": 7.35,
+        "report_round1_pct": 7.35,
+        "run_cc_full_baselines": {
+          "Momentum20": -19.76,
+          "Random": -14.98
+        },
+        "run_cc_full_log_return_pct": 9.62
+      },
+      "note": "Baselines appear only as console-log rows, not as per-episode data. The 2-round runs (run_ds2/run_ecnu) reproduce the report's -14.81% / -4.52%; the 1-round run (run_cc_full) gives -14.98% / -19.76% and Claude +9.62%. The report's Claude row (+7.35%) matches data/logs, so the report pairs a 1-round Claude return with 2-round baselines from a different run.",
+      "report_baselines": {
+        "BuyAndHold（基线）": {
+          "mean_pct": 0.0,
+          "sd_pct": null
+        },
+        "Momentum20（基线）": {
+          "mean_pct": -4.52,
+          "sd_pct": 21.55
+        },
+        "Random（基线）": {
+          "mean_pct": -14.81,
+          "sd_pct": 0.24
+        }
+      },
+      "run_logs": {
+        "run_cc_full.log": {
+          "episodes": 1,
+          "rows": {
+            "BuyAndHold": {
+              "calls": 0,
+              "max_drawdown": 0.0,
+              "mean": 0.0,
+              "sharpe": 0.0,
+              "std": 0.0,
+              "win_rate": 0.0
+            },
+            "CC-Claude-Sonnet-5": {
+              "calls": 179,
+              "max_drawdown": -0.1388,
+              "mean": 0.0962,
+              "sharpe": 0.92,
+              "std": 0.0,
+              "win_rate": 0.419
+            },
+            "Momentum20": {
+              "calls": 0,
+              "max_drawdown": -0.2146,
+              "mean": -0.1976,
+              "sharpe": -1.87,
+              "std": 0.0,
+              "win_rate": 0.285
+            },
+            "Random": {
+              "calls": 0,
+              "max_drawdown": -0.1513,
+              "mean": -0.1498,
+              "sharpe": -1.76,
+              "std": 0.0,
+              "win_rate": 0.48
+            }
+          }
+        },
+        "run_ds2.log": {
+          "episodes": 2,
+          "rows": {
+            "BuyAndHold": {
+              "calls": 0,
+              "max_drawdown": 0.0,
+              "mean": 0.0,
+              "sharpe": 0.0,
+              "std": 0.0,
+              "win_rate": 0.0
+            },
+            "Momentum20": {
+              "calls": 0,
+              "max_drawdown": -0.2306,
+              "mean": -0.0452,
+              "sharpe": -0.57,
+              "std": 0.2155,
+              "win_rate": 0.366
+            },
+            "Random": {
+              "calls": 0,
+              "max_drawdown": -0.1752,
+              "mean": -0.1481,
+              "sharpe": -1.77,
+              "std": 0.0024,
+              "win_rate": 0.45
+            },
+            "deepseek-v4.1-flash": {
+              "calls": 179,
+              "max_drawdown": -0.0615,
+              "mean": 0.2381,
+              "sharpe": 2.39,
+              "std": 0.2276,
+              "win_rate": 0.405
+            }
+          }
+        },
+        "run_ecnu.log": {
+          "episodes": 2,
+          "rows": {
+            "BuyAndHold": {
+              "calls": 0,
+              "max_drawdown": 0.0,
+              "mean": 0.0,
+              "sharpe": 0.0,
+              "std": 0.0,
+              "win_rate": 0.0
+            },
+            "Momentum20": {
+              "calls": 0,
+              "max_drawdown": -0.2306,
+              "mean": -0.0452,
+              "sharpe": -0.57,
+              "std": 0.2155,
+              "win_rate": 0.366
+            },
+            "Random": {
+              "calls": 0,
+              "max_drawdown": -0.1752,
+              "mean": -0.1481,
+              "sharpe": -1.77,
+              "std": 0.0024,
+              "win_rate": 0.45
+            },
+            "ecnu-max": {
+              "calls": 179,
+              "max_drawdown": -0.0923,
+              "mean": 0.0924,
+              "sharpe": 1.11,
+              "std": 0.0186,
+              "win_rate": 0.43
+            },
+            "ecnu-plus": {
+              "calls": 179,
+              "max_drawdown": -0.1303,
+              "mean": 0.066,
+              "sharpe": 0.69,
+              "std": 0.0246,
+              "win_rate": 0.419
+            }
+          }
+        }
+      }
+    },
+    "claims_checks": {
+      "all_six_beat_pointwise": true,
+      "beats_baselines_pointwise": {
+        "CC-Claude-Sonnet-5": true,
+        "deepseek-v4.1-flash": true,
+        "ecnu-max": true,
+        "ecnu-plus": true,
+        "glm-5.3-flash": true,
+        "glm-5.3-flashx": true
+      },
+      "max_model_mean_pct": 22.33,
+      "max_over_min_ratio": 5.49,
+      "max_round_difference_model": "deepseek-v4.1-flash",
+      "max_round_difference_pp": 33.36,
+      "mean_vs_population_sd_pearson": 0.891,
+      "mean_vs_population_sd_spearman": 0.7,
+      "min_model_mean_pct": 4.07,
+      "n_models_in_correlation": 5
+    },
+    "per_model": {
+      "CC-Claude-Sonnet-5": {
+        "decision_rows_per_episode": [
+          179
+        ],
+        "final_equity": 107352.112837,
+        "first_equity": 100000.0,
+        "mean_return": 0.073521,
+        "mean_return_pct": 7.35,
+        "n_decision_rows": 179,
+        "n_episodes": 1,
+        "population_sd": 0.0,
+        "population_sd_pct": 0.0,
+        "round_returns": [
+          0.073521
+        ],
+        "round_returns_pct": [
+          7.35
+        ],
+        "sample_sd": null,
+        "t_max": 178,
+        "t_min": 0
+      },
+      "deepseek-v4.1-flash": {
+        "decision_rows_per_episode": [
+          179,
+          179
+        ],
+        "final_equity": 139012.192315,
+        "first_equity": 100000.0,
+        "mean_return": 0.223301,
+        "mean_return_pct": 22.33,
+        "n_decision_rows": 358,
+        "n_episodes": 2,
+        "population_sd": 0.166821,
+        "population_sd_pct": 16.68,
+        "round_returns": [
+          0.05648,
+          0.390122
+        ],
+        "round_returns_pct": [
+          5.65,
+          39.01
+        ],
+        "sample_sd": 0.235921,
+        "t_max": 178,
+        "t_min": 0
+      },
+      "ecnu-max": {
+        "decision_rows_per_episode": [
+          179,
+          179
+        ],
+        "final_equity": 109650.377476,
+        "first_equity": 100000.0,
+        "mean_return": 0.0805,
+        "mean_return_pct": 8.05,
+        "n_decision_rows": 358,
+        "n_episodes": 2,
+        "population_sd": 0.016003,
+        "population_sd_pct": 1.6,
+        "round_returns": [
+          0.064497,
+          0.096504
+        ],
+        "round_returns_pct": [
+          6.45,
+          9.65
+        ],
+        "sample_sd": 0.022632,
+        "t_max": 178,
+        "t_min": 0
+      },
+      "ecnu-plus": {
+        "decision_rows_per_episode": [
+          179,
+          179
+        ],
+        "final_equity": 107720.256312,
+        "first_equity": 100000.0,
+        "mean_return": 0.063166,
+        "mean_return_pct": 6.32,
+        "n_decision_rows": 358,
+        "n_episodes": 2,
+        "population_sd": 0.014037,
+        "population_sd_pct": 1.4,
+        "round_returns": [
+          0.049128,
+          0.077203
+        ],
+        "round_returns_pct": [
+          4.91,
+          7.72
+        ],
+        "sample_sd": 0.019851,
+        "t_max": 178,
+        "t_min": 0
+      },
+      "glm-5.3-flash": {
+        "decision_rows_per_episode": [
+          179,
+          179
+        ],
+        "final_equity": 107665.123355,
+        "first_equity": 100000.0,
+        "mean_return": 0.040684,
+        "mean_return_pct": 4.07,
+        "n_decision_rows": 358,
+        "n_episodes": 2,
+        "population_sd": 0.035967,
+        "population_sd_pct": 3.6,
+        "round_returns": [
+          0.004718,
+          0.076651
+        ],
+        "round_returns_pct": [
+          0.47,
+          7.67
+        ],
+        "sample_sd": 0.050865,
+        "t_max": 178,
+        "t_min": 0
+      },
+      "glm-5.3-flashx": {
+        "decision_rows_per_episode": [
+          179,
+          179
+        ],
+        "final_equity": 124574.427751,
+        "first_equity": 100000.0,
+        "mean_return": 0.118043,
+        "mean_return_pct": 11.8,
+        "n_decision_rows": 358,
+        "n_episodes": 2,
+        "population_sd": 0.127702,
+        "population_sd_pct": 12.77,
+        "round_returns": [
+          -0.009659,
+          0.245744
+        ],
+        "round_returns_pct": [
+          -0.97,
+          24.57
+        ],
+        "sample_sd": 0.180597,
+        "t_max": 178,
+        "t_min": 0
+      }
+    },
+    "report_table": [
+      {
+        "is_baseline": false,
+        "mean_pct": 22.33,
+        "name": "DeepSeek-V4.1-Flash",
+        "rank_cell": "🥇",
+        "round1_pct": 5.65,
+        "round2_pct": 39.01,
+        "sd_pct": 16.68
+      },
+      {
+        "is_baseline": false,
+        "mean_pct": 11.8,
+        "name": "GLM-5.3-FlashX",
+        "rank_cell": "🥈",
+        "round1_pct": -0.97,
+        "round2_pct": 24.57,
+        "sd_pct": 12.77
+      },
+      {
+        "is_baseline": false,
+        "mean_pct": 8.05,
+        "name": "DeepSeek-V4-Flash-0731",
+        "rank_cell": "🥉",
+        "round1_pct": 6.45,
+        "round2_pct": 9.65,
+        "sd_pct": 1.6
+      },
+      {
+        "is_baseline": false,
+        "mean_pct": 7.35,
+        "name": "Claude-Sonnet-5",
+        "rank_cell": "4",
+        "round1_pct": 7.35,
+        "round2_pct": null,
+        "sd_pct": null
+      },
+      {
+        "is_baseline": false,
+        "mean_pct": 6.32,
+        "name": "Qwen3.8-27B",
+        "rank_cell": "5",
+        "round1_pct": 4.91,
+        "round2_pct": 7.72,
+        "sd_pct": 1.4
+      },
+      {
+        "is_baseline": false,
+        "mean_pct": 4.07,
+        "name": "GLM-5.3-Flash",
+        "rank_cell": "6",
+        "round1_pct": 0.47,
+        "round2_pct": 7.67,
+        "sd_pct": 3.6
+      },
+      {
+        "is_baseline": true,
+        "mean_pct": -14.81,
+        "name": "Random（基线）",
+        "rank_cell": "—",
+        "round1_pct": null,
+        "round2_pct": null,
+        "sd_pct": 0.24
+      },
+      {
+        "is_baseline": true,
+        "mean_pct": -4.52,
+        "name": "Momentum20（基线）",
+        "rank_cell": "—",
+        "round1_pct": null,
+        "round2_pct": null,
+        "sd_pct": 21.55
+      },
+      {
+        "is_baseline": true,
+        "mean_pct": 0.0,
+        "name": "BuyAndHold（基线）",
+        "rank_cell": "—",
+        "round1_pct": null,
+        "round2_pct": null,
+        "sd_pct": null
+      }
+    ],
+    "report_vs_logs": {
+      "all_means_match": true,
+      "all_rounds_match": true,
+      "mapping_report_name_to_log": {
+        "Claude-Sonnet-5": "CC-Claude-Sonnet-5",
+        "DeepSeek-V4-Flash-0731": "ecnu-max",
+        "DeepSeek-V4.1-Flash": "deepseek-v4.1-flash",
+        "GLM-5.3-Flash": "glm-5.3-flash",
+        "GLM-5.3-FlashX": "glm-5.3-flashx",
+        "Qwen3.8-27B": "ecnu-plus"
+      },
+      "n_matched": 6,
+      "reconciliation": {
+        "Claude-Sonnet-5": {
+          "matched_log": "CC-Claude-Sonnet-5",
+          "mean_match": true,
+          "n_episodes_in_log": 1,
+          "rounds_match": true,
+          "sd_matches_population_sd": false,
+          "sd_matches_sample_sd": false
+        },
+        "DeepSeek-V4-Flash-0731": {
+          "matched_log": "ecnu-max",
+          "mean_match": true,
+          "n_episodes_in_log": 2,
+          "rounds_match": true,
+          "sd_matches_population_sd": true,
+          "sd_matches_sample_sd": false
+        },
+        "DeepSeek-V4.1-Flash": {
+          "matched_log": "deepseek-v4.1-flash",
+          "mean_match": true,
+          "n_episodes_in_log": 2,
+          "rounds_match": true,
+          "sd_matches_population_sd": true,
+          "sd_matches_sample_sd": false
+        },
+        "GLM-5.3-Flash": {
+          "matched_log": "glm-5.3-flash",
+          "mean_match": true,
+          "n_episodes_in_log": 2,
+          "rounds_match": true,
+          "sd_matches_population_sd": true,
+          "sd_matches_sample_sd": false
+        },
+        "GLM-5.3-FlashX": {
+          "matched_log": "glm-5.3-flashx",
+          "mean_match": true,
+          "n_episodes_in_log": 2,
+          "rounds_match": true,
+          "sd_matches_population_sd": true,
+          "sd_matches_sample_sd": false
+        },
+        "Qwen3.8-27B": {
+          "matched_log": "ecnu-plus",
+          "mean_match": true,
+          "n_episodes_in_log": 2,
+          "rounds_match": true,
+          "sd_matches_population_sd": true,
+          "sd_matches_sample_sd": false
+        }
+      },
+      "sd_uses_population_sd": false
+    },
+    "sample_structure": {
+      "decision_rows_per_episode": {
+        "CC-Claude-Sonnet-5": [
+          179
+        ],
+        "deepseek-v4.1-flash": [
+          179,
+          179
+        ],
+        "ecnu-max": [
+          179,
+          179
+        ],
+        "ecnu-plus": [
+          179,
+          179
+        ],
+        "glm-5.3-flash": [
+          179,
+          179
+        ],
+        "glm-5.3-flashx": [
+          179,
+          179
+        ]
+      },
+      "decision_rows_per_episode_observed": 179,
+      "episode_days_in_report": 180,
+      "has_train_test_split": false,
+      "inferred_episode_seeds": [
+        1000,
+        1001
+      ],
+      "n_models": 6,
+      "n_models_with_1_round": 1,
+      "n_models_with_2_rounds": 5,
+      "n_rounds_per_model": {
+        "CC-Claude-Sonnet-5": 1,
+        "deepseek-v4.1-flash": 2,
+        "ecnu-max": 2,
+        "ecnu-plus": 2,
+        "glm-5.3-flash": 2,
+        "glm-5.3-flashx": 2
+      },
+      "note": "Each episode logs t=0..178 (179 decisions); a 180-point price path yields 179 trading steps in TradingEnv.step.  5 models have 2 episodes; Claude-Sonnet-5 has 1.  No train/test split exists in v1: both episodes are averaged and reported; the baseline runs use the same generator (base_seed=1000..1001).",
+      "readme_claim_matches_actual": false,
+      "readme_claims_6x358": 2148,
+      "seed_basis": "benchmark() default base_seed=1000 in src/stock_sim_v3.py:899-906; no seed is recorded in the logs.",
+      "total_decision_rows": 1969
+    },
+    "source_files": [
+      "drafts/llm-quant-trading/data/logs/*.jsonl",
+      "drafts/llm-quant-trading/docs/评测报告.md:84-99,250,258,265,268",
+      "drafts/llm-quant-trading/README.md:24",
+      "drafts/llm-quant-trading/run_logs/{run_ds2,run_ecnu,run_cc_full}.log",
+      "drafts/llm-quant-trading/src/stock_sim_v3.py:895-930 (benchmark; base_seed=1000)"
+    ],
+    "statistics": {
+      "all_models_with_ci_include_momentum_baseline": true,
+      "all_models_with_ci_include_zero": true,
+      "baselines": {
+        "BuyAndHold（基线）": {
+          "ci95_pct": null,
+          "mean_pct": 0.0,
+          "note": "no dispersion reported / deterministic"
+        },
+        "Momentum20（基线）": {
+          "ci95_pct": [
+            -278.33,
+            269.29
+          ],
+          "ci_includes_zero": true,
+          "mean_pct": -4.52,
+          "reported_sd_pct": 21.55
+        },
+        "Random（基线）": {
+          "ci95_pct": [
+            -17.86,
+            -11.76
+          ],
+          "ci_includes_zero": false,
+          "mean_pct": -14.81,
+          "reported_sd_pct": 0.24
+        }
+      },
+      "method": "Two-sided 95% CI for the mean with t(1)=12.706 (n=2); for n=1 no CI is defined.  Baselines: mean/std as reported (std is population sd, ddof=0); baseline CIs assume n=2 and convert population sd to sample sd.",
+      "n_models_ci_includes_zero": 5,
+      "n_models_no_ci": 1,
+      "n_models_with_ci": 5,
+      "note": "For all 5 two-round models the 95% CI includes 0 and includes the Momentum20 point estimate (-4.52%).  Claude has n=1 and no CI.  No hypothesis test or paired comparison against the baseline is possible from committed data (per-episode baseline values are not stored).",
+      "per_model": {
+        "CC-Claude-Sonnet-5": {
+          "ci95_pct": null,
+          "ci95_t_df1": null,
+          "ci_includes_momentum_baseline": null,
+          "ci_includes_zero": null,
+          "mean": 0.073521,
+          "mean_pct": 7.35,
+          "n": 1,
+          "n=1_no_ci": true,
+          "sample_sd": null,
+          "se": null
+        },
+        "deepseek-v4.1-flash": {
+          "ci95_pct": [
+            -189.6,
+            234.3
+          ],
+          "ci95_t_df1": [
+            -1.896327,
+            2.342929
+          ],
+          "ci_includes_momentum_baseline": true,
+          "ci_includes_zero": true,
+          "mean": 0.223301,
+          "mean_pct": 22.33,
+          "n": 2,
+          "n=1_no_ci": false,
+          "sample_sd": 0.235921,
+          "se": 0.166821
+        },
+        "ecnu-max": {
+          "ci95_pct": [
+            -12.3,
+            28.4
+          ],
+          "ci95_t_df1": [
+            -0.12284,
+            0.283841
+          ],
+          "ci_includes_momentum_baseline": true,
+          "ci_includes_zero": true,
+          "mean": 0.080501,
+          "mean_pct": 8.05,
+          "n": 2,
+          "n=1_no_ci": false,
+          "sample_sd": 0.022632,
+          "se": 0.016004
+        },
+        "ecnu-plus": {
+          "ci95_pct": [
+            -11.5,
+            24.2
+          ],
+          "ci95_t_df1": [
+            -0.115195,
+            0.241526
+          ],
+          "ci_includes_momentum_baseline": true,
+          "ci_includes_zero": true,
+          "mean": 0.063165,
+          "mean_pct": 6.32,
+          "n": 2,
+          "n=1_no_ci": false,
+          "sample_sd": 0.019852,
+          "se": 0.014037
+        },
+        "glm-5.3-flash": {
+          "ci95_pct": [
+            -41.6,
+            49.8
+          ],
+          "ci95_t_df1": [
+            -0.416306,
+            0.497675
+          ],
+          "ci_includes_momentum_baseline": true,
+          "ci_includes_zero": true,
+          "mean": 0.040684,
+          "mean_pct": 4.07,
+          "n": 2,
+          "n=1_no_ci": false,
+          "sample_sd": 0.050864,
+          "se": 0.035966
+        },
+        "glm-5.3-flashx": {
+          "ci95_pct": [
+            -150.5,
+            174.1
+          ],
+          "ci95_t_df1": [
+            -1.504533,
+            1.740618
+          ],
+          "ci_includes_momentum_baseline": true,
+          "ci_includes_zero": true,
+          "mean": 0.118042,
+          "mean_pct": 11.8,
+          "n": 2,
+          "n=1_no_ci": false,
+          "sample_sd": 0.180597,
+          "se": 0.127701
+        }
+      }
+    },
+    "weights_turnover_proxy": {
+      "claude_rebalances_any_change": 157,
+      "claude_turnover_rank": 3,
+      "method": "From the daily `weights` vectors in data/logs/*.jsonl: per episode, sum_t |w_t - w_{t-1}| / 2 (x capital) and count days whose L1 weight change > 1e-6.  This is a proxy; it is not the simulator's turnover/cost metric.",
+      "note": "Claude's weight-change proxy (37.2x capital per episode) is 3rd of 6, behind Qwen3.8-27B (59.3x, alias ecnu-plus) and DeepSeek-V4-Flash-0731 (48.3x, alias ecnu-max); it is not the most frequent trader on this proxy.  Claude changes weights (>1e-6) on 157/158 days, so '~60 rebalances' is not reproducible from the daily weights.  Exact trade counts and the 3.9% cost need trade-level records, which are not committed: unverifiable.",
+      "per_model": {
+        "CC-Claude-Sonnet-5": {
+          "rebalances_any_weight_change": [
+            157
+          ],
+          "turnover_half_sum_abs_dw": [
+            37.16
+          ]
+        },
+        "deepseek-v4.1-flash": {
+          "rebalances_any_weight_change": [
+            149,
+            158
+          ],
+          "turnover_half_sum_abs_dw": [
+            28.07,
+            25.63
+          ]
+        },
+        "ecnu-max": {
+          "rebalances_any_weight_change": [
+            165,
+            162
+          ],
+          "turnover_half_sum_abs_dw": [
+            48.31,
+            45.24
+          ]
+        },
+        "ecnu-plus": {
+          "rebalances_any_weight_change": [
+            169,
+            173
+          ],
+          "turnover_half_sum_abs_dw": [
+            59.25,
+            58.3
+          ]
+        },
+        "glm-5.3-flash": {
+          "rebalances_any_weight_change": [
+            170,
+            172
+          ],
+          "turnover_half_sum_abs_dw": [
+            24.8,
+            23.68
+          ]
+        },
+        "glm-5.3-flashx": {
+          "rebalances_any_weight_change": [
+            173,
+            176
+          ],
+          "turnover_half_sum_abs_dw": [
+            27.24,
+            24.7
+          ]
+        }
+      },
+      "ranking": [
+        {
+          "model": "ecnu-plus",
+          "turnover_proxy_half_sum_abs_dw": 59.25
+        },
+        {
+          "model": "ecnu-max",
+          "turnover_proxy_half_sum_abs_dw": 48.31
+        },
+        {
+          "model": "CC-Claude-Sonnet-5",
+          "turnover_proxy_half_sum_abs_dw": 37.16
+        },
+        {
+          "model": "deepseek-v4.1-flash",
+          "turnover_proxy_half_sum_abs_dw": 28.07
+        },
+        {
+          "model": "glm-5.3-flashx",
+          "turnover_proxy_half_sum_abs_dw": 27.24
+        },
+        {
+          "model": "glm-5.3-flash",
+          "turnover_proxy_half_sum_abs_dw": 24.8
+        }
+      ]
+    }
+  },
+  "v2": {
+    "artifacts": {
+      "final_scores": {
+        "actual_n_stable": 11,
+        "equals_final_summary_stable_models": true,
+        "models": [
+          "claude-opus-5",
+          "seed-2.1-turbo",
+          "deepseek-v4-pro",
+          "glm-5.3-flashx",
+          "grok-4.7",
+          "gpt-5.6-sol",
+          "deepseek-v4.1-flash",
+          "DeepSeek-V4-Flash-0731",
+          "Qwen3.8-27B",
+          "DeepSeek-R1-8B",
+          "TeleChat3-438B-A24B"
+        ],
+        "n": 11,
+        "report_mentions": {
+          "line_126": 12,
+          "line_133": 11,
+          "source": "docs/第二阶段评测报告.md:126 ('每个指标在 12 个稳定模型里排名') vs :133 ('11 个稳定模型')"
+        },
+        "report_stable_count_inconsistent": true,
+        "report_stable_count_mentions": [
+          12,
+          11
+        ]
+      },
+      "final_summary_rounds_vs_multi_round_summary": {
+        "mismatches": {
+          "gpt-5.6-sol:R1": {
+            "abs_diff": 3.268862718824872e-05,
+            "final_summary_rounds": -0.2978,
+            "multi_round_summary": -0.29783268862718826
+          },
+          "gpt-5.6-sol:R2": {
+            "abs_diff": 7.904374668493697e-06,
+            "final_summary_rounds": -0.1661,
+            "multi_round_summary": -0.1661079043746685
+          },
+          "gpt-5.6-sol:R3": {
+            "abs_diff": 7.904374668493697e-06,
+            "final_summary_rounds": -0.1661,
+            "multi_round_summary": -0.1661079043746685
+          },
+          "gpt-5.6-sol:R4": {
+            "abs_diff": 7.904374668493697e-06,
+            "final_summary_rounds": -0.1661,
+            "multi_round_summary": -0.1661079043746685
+          }
+        },
+        "only_in_final_summary": [
+          "grok-4.7"
+        ],
+        "only_in_multi_round_summary": [
+          "GLM-4-9B"
+        ]
+      },
+      "final_summary_status_counts": {
+        "all_failed": 1,
+        "stable": 11,
+        "unstable": 1
+      },
+      "glm_4_9b_archive": {
+        "claim_never_generated_executable_code": false,
+        "code_exists_all_4_rounds": true,
+        "code_hashes_round1_4": [
+          "a41029d071e6",
+          "688cd40cafb7",
+          "688cd40cafb7",
+          "688cd40cafb7"
+        ],
+        "files": [
+          "archive/GLM-4-9B-全失败/results/round1.json",
+          "archive/GLM-4-9B-全失败/results/round2.json",
+          "archive/GLM-4-9B-全失败/results/round3.json",
+          "archive/GLM-4-9B-全失败/results/round4.json",
+          "archive/GLM-4-9B-全失败/results/test.json",
+          "archive/GLM-4-9B-全失败/strategies/round1.py",
+          "archive/GLM-4-9B-全失败/strategies/round2.py",
+          "archive/GLM-4-9B-全失败/strategies/round3.py",
+          "archive/GLM-4-9B-全失败/strategies/round4.py"
+        ],
+        "n_errors_per_seed": [
+          251,
+          251,
+          251,
+          251,
+          251,
+          251
+        ],
+        "note": "All four rounds have strategy code that passes the AST check but raises a ValueError every day; R2-R4 are byte-identical copies (cached). So the model did generate code; it was runtime-broken.",
+        "path": "drafts/llm-quant-trading-v2/archive/GLM-4-9B-全失败",
+        "runtime_error_sample": "ValueError: operands could not be broadcast together with shapes (5,5300) (6,5300) "
+      },
+      "models_and_reports": {
+        "actual_reported_n": 13,
+        "configured_endpoints": [
+          "Qwen3.8-27B",
+          "DeepSeek-V4-Flash-0731",
+          "glm-5.3-flash",
+          "glm-5.3-flashx",
+          "Xing4.0-29B-A4B",
+          "TeleChat3-438B-A24B",
+          "GLM-4-9B",
+          "GLM-Z1-9B",
+          "DeepSeek-R1-8B",
+          "deepseek-v4.1-flash",
+          "deepseek-v4-pro",
+          "claude-opus-5",
+          "grok-4.7",
+          "gpt-5.6-sol",
+          "seed-2.1-turbo"
+        ],
+        "configured_models_with_no_data_or_report": [],
+        "models_ordered": [
+          "Qwen3.8-27B",
+          "DeepSeek-V4-Flash-0731",
+          "glm-5.3-flashx",
+          "Xing4.0-29B-A4B",
+          "TeleChat3-438B-A24B",
+          "DeepSeek-R1-8B",
+          "deepseek-v4.1-flash",
+          "deepseek-v4-pro",
+          "claude-opus-5",
+          "grok-4.7",
+          "gpt-5.6-sol",
+          "seed-2.1-turbo"
+        ],
+        "n_configured": 15,
+        "n_models_ordered": 12,
+        "n_reported": 13,
+        "n_strategy_dirs": 14,
+        "note": "Report says 13 participants (12 in final_summary + GLM-4-9B archived). models_v4.py configures 15 endpoints; glm-5.3-flash and GLM-Z1-9B each have 2-round strategy files (R2 identical to R1) but no contest_results and no report row. No documented exclusion rule.",
+        "report_participant_claim": 13,
+        "report_participant_claim_matches": true,
+        "reported_models": [
+          "DeepSeek-R1-8B",
+          "DeepSeek-V4-Flash-0731",
+          "GLM-4-9B",
+          "Qwen3.8-27B",
+          "TeleChat3-438B-A24B",
+          "Xing4.0-29B-A4B",
+          "claude-opus-5",
+          "deepseek-v4-pro",
+          "deepseek-v4.1-flash",
+          "glm-5.3-flashx",
+          "gpt-5.6-sol",
+          "grok-4.7",
+          "seed-2.1-turbo"
+        ],
+        "strategy_dirs": [
+          "DeepSeek-R1-8B",
+          "DeepSeek-V4-Flash-0731",
+          "GLM-Z1-9B",
+          "Qwen3.8-27B",
+          "TeleChat3-438B-A24B",
+          "Xing4.0-29B-A4B",
+          "claude-opus-5",
+          "deepseek-v4-pro",
+          "deepseek-v4.1-flash",
+          "glm-5.3-flash",
+          "glm-5.3-flashx",
+          "gpt-5.6-sol",
+          "grok-4.7",
+          "seed-2.1-turbo"
+        ],
+        "unreported_models_with_strategy_files": [
+          "GLM-Z1-9B",
+          "glm-5.3-flash"
+        ]
+      },
+      "report_seed_appendix": {
+        "note": "Parsed and compared in v2.test_seeds.documented_appendix"
+      },
+      "test_json": {
+        "missing_group_avgs": [
+          "gpt-5.6-sol",
+          "grok-4.7"
+        ],
+        "n_models_with_test_json": 13,
+        "n_test_json_matching_best": 6,
+        "n_test_json_matching_r4": 12,
+        "n_test_json_mismatching_best": 7,
+        "rows": {
+          "DeepSeek-R1-8B": {
+            "avg_return": -0.273099,
+            "best_round": 2,
+            "exists": true,
+            "has_group_avgs": true,
+            "matches_final_summary_best": true,
+            "matches_r4": true,
+            "n_test_metrics": 18,
+            "note": "test.json is the R4 artifact from run_contest.run_final_test; final_summary's best-round metrics are re-run and not stored in test.json",
+            "path": "data/contest_results/DeepSeek-R1-8B/test.json"
+          },
+          "DeepSeek-V4-Flash-0731": {
+            "avg_return": -0.191874,
+            "best_round": 4,
+            "exists": true,
+            "has_group_avgs": true,
+            "matches_final_summary_best": true,
+            "matches_r4": true,
+            "n_test_metrics": 18,
+            "note": "test.json is the R4 artifact from run_contest.run_final_test; final_summary's best-round metrics are re-run and not stored in test.json",
+            "path": "data/contest_results/DeepSeek-V4-Flash-0731/test.json"
+          },
+          "GLM-4-9B": {
+            "avg_return": 0.0,
+            "best_round": null,
+            "exists": true,
+            "has_group_avgs": true,
+            "matches_final_summary_best": false,
+            "matches_r4": true,
+            "n_test_metrics": 18,
+            "note": "test.json is the R4 artifact from run_contest.run_final_test; final_summary's best-round metrics are re-run and not stored in test.json",
+            "path": "archive/GLM-4-9B-全失败/results/test.json"
+          },
+          "Qwen3.8-27B": {
+            "avg_return": -0.241161,
+            "best_round": 3,
+            "exists": true,
+            "has_group_avgs": true,
+            "matches_final_summary_best": false,
+            "matches_r4": true,
+            "n_test_metrics": 18,
+            "note": "test.json is the R4 artifact from run_contest.run_final_test; final_summary's best-round metrics are re-run and not stored in test.json",
+            "path": "data/contest_results/Qwen3.8-27B/test.json"
+          },
+          "TeleChat3-438B-A24B": {
+            "avg_return": 0.0,
+            "best_round": 1,
+            "exists": true,
+            "has_group_avgs": true,
+            "matches_final_summary_best": false,
+            "matches_r4": true,
+            "n_test_metrics": 18,
+            "note": "test.json is the R4 artifact from run_contest.run_final_test; final_summary's best-round metrics are re-run and not stored in test.json",
+            "path": "data/contest_results/TeleChat3-438B-A24B/test.json"
+          },
+          "Xing4.0-29B-A4B": {
+            "avg_return": 0.0,
+            "best_round": 3,
+            "exists": true,
+            "has_group_avgs": true,
+            "matches_final_summary_best": false,
+            "matches_r4": true,
+            "n_test_metrics": 18,
+            "note": "test.json is the R4 artifact from run_contest.run_final_test; final_summary's best-round metrics are re-run and not stored in test.json",
+            "path": "data/contest_results/Xing4.0-29B-A4B/test.json"
+          },
+          "claude-opus-5": {
+            "avg_return": -0.106794,
+            "best_round": 4,
+            "exists": true,
+            "has_group_avgs": true,
+            "matches_final_summary_best": true,
+            "matches_r4": true,
+            "n_test_metrics": 18,
+            "note": "test.json is the R4 artifact from run_contest.run_final_test; final_summary's best-round metrics are re-run and not stored in test.json",
+            "path": "data/contest_results/claude-opus-5/test.json"
+          },
+          "deepseek-v4-pro": {
+            "avg_return": -0.122228,
+            "best_round": 4,
+            "exists": true,
+            "has_group_avgs": true,
+            "matches_final_summary_best": true,
+            "matches_r4": true,
+            "n_test_metrics": 18,
+            "note": "test.json is the R4 artifact from run_contest.run_final_test; final_summary's best-round metrics are re-run and not stored in test.json",
+            "path": "data/contest_results/deepseek-v4-pro/test.json"
+          },
+          "deepseek-v4.1-flash": {
+            "avg_return": 0.0,
+            "best_round": 3,
+            "exists": true,
+            "has_group_avgs": true,
+            "matches_final_summary_best": false,
+            "matches_r4": true,
+            "n_test_metrics": 18,
+            "note": "test.json is the R4 artifact from run_contest.run_final_test; final_summary's best-round metrics are re-run and not stored in test.json",
+            "path": "data/contest_results/deepseek-v4.1-flash/test.json"
+          },
+          "glm-5.3-flashx": {
+            "avg_return": 0.0,
+            "best_round": 3,
+            "exists": true,
+            "has_group_avgs": true,
+            "matches_final_summary_best": false,
+            "matches_r4": true,
+            "n_test_metrics": 18,
+            "note": "test.json is the R4 artifact from run_contest.run_final_test; final_summary's best-round metrics are re-run and not stored in test.json",
+            "path": "data/contest_results/glm-5.3-flashx/test.json"
+          },
+          "gpt-5.6-sol": {
+            "avg_return": -0.166108,
+            "best_round": 2,
+            "exists": true,
+            "has_group_avgs": false,
+            "matches_final_summary_best": true,
+            "matches_r4": true,
+            "n_test_metrics": 18,
+            "note": "test.json is the R4 artifact from run_contest.run_final_test; final_summary's best-round metrics are re-run and not stored in test.json",
+            "path": "data/contest_results/gpt-5.6-sol/test.json"
+          },
+          "grok-4.7": {
+            "avg_return": -0.151377,
+            "best_round": 2,
+            "exists": true,
+            "has_group_avgs": false,
+            "matches_final_summary_best": true,
+            "matches_r4": false,
+            "n_test_metrics": 18,
+            "note": "test.json is the R4 artifact from run_contest.run_final_test; final_summary's best-round metrics are re-run and not stored in test.json",
+            "path": "data/contest_results/grok-4.7/test.json"
+          },
+          "seed-2.1-turbo": {
+            "avg_return": -0.119577,
+            "best_round": 3,
+            "exists": true,
+            "has_group_avgs": true,
+            "matches_final_summary_best": false,
+            "matches_r4": true,
+            "n_test_metrics": 18,
+            "note": "test.json is the R4 artifact from run_contest.run_final_test; final_summary's best-round metrics are re-run and not stored in test.json",
+            "path": "data/contest_results/seed-2.1-turbo/test.json"
+          }
+        }
+      }
+    },
+    "composite": {
+      "add_synthetic_model": {
+        "best": {
+          "max_delta": -0.4545,
+          "mean_delta": -4.5455,
+          "min_delta": -7.9091,
+          "score_deltas": {
+            "DeepSeek-R1-8B": -0.7273,
+            "DeepSeek-V4-Flash-0731": -3.6818,
+            "Qwen3.8-27B": -2.4545,
+            "TeleChat3-438B-A24B": -0.4545,
+            "claude-opus-5": -7.9091,
+            "deepseek-v4-pro": -6.6364,
+            "deepseek-v4.1-flash": -4.1818,
+            "glm-5.3-flashx": -5.7727,
+            "gpt-5.6-sol": -5.0909,
+            "grok-4.7": -5.5909,
+            "seed-2.1-turbo": -7.5
+          },
+          "scores_after": {
+            "DeepSeek-R1-8B": 7.27,
+            "DeepSeek-V4-Flash-0731": 36.82,
+            "Qwen3.8-27B": 24.55,
+            "TeleChat3-438B-A24B": 4.55,
+            "claude-opus-5": 79.09,
+            "deepseek-v4-pro": 66.36,
+            "deepseek-v4.1-flash": 41.82,
+            "glm-5.3-flashx": 57.73,
+            "gpt-5.6-sol": 50.91,
+            "grok-4.7": 55.91,
+            "seed-2.1-turbo": 75.0
+          },
+          "top3_after": [
+            "__synthetic__",
+            "claude-opus-5",
+            "seed-2.1-turbo"
+          ]
+        },
+        "worst": {
+          "max_delta": 8.6364,
+          "mean_delta": 4.5455,
+          "min_delta": 1.1818,
+          "score_deltas": {
+            "DeepSeek-R1-8B": 8.3636,
+            "DeepSeek-V4-Flash-0731": 5.4091,
+            "Qwen3.8-27B": 6.6364,
+            "TeleChat3-438B-A24B": 8.6364,
+            "claude-opus-5": 1.1818,
+            "deepseek-v4-pro": 2.4545,
+            "deepseek-v4.1-flash": 4.9091,
+            "glm-5.3-flashx": 3.3182,
+            "gpt-5.6-sol": 4.0,
+            "grok-4.7": 3.5,
+            "seed-2.1-turbo": 1.5909
+          },
+          "scores_after": {
+            "DeepSeek-R1-8B": 16.36,
+            "DeepSeek-V4-Flash-0731": 45.91,
+            "Qwen3.8-27B": 33.64,
+            "TeleChat3-438B-A24B": 13.64,
+            "claude-opus-5": 88.18,
+            "deepseek-v4-pro": 75.45,
+            "deepseek-v4.1-flash": 50.91,
+            "glm-5.3-flashx": 66.82,
+            "gpt-5.6-sol": 60.0,
+            "grok-4.7": 65.0,
+            "seed-2.1-turbo": 84.09
+          },
+          "top3_after": [
+            "claude-opus-5",
+            "seed-2.1-turbo",
+            "deepseek-v4-pro"
+          ]
+        }
+      },
+      "formula": "sum(weight_i * rank_norm(metric_i)) among participating models; rank_norm = (n-1-pos)/(n-1)",
+      "last_valid_counterfactual": {
+        "caveat": "Two models (Qwen, seed) change round; their R4 full metrics come from test.json (the R4 artifact). TeleChat changes round R1->R2 but R2 full metrics are not stored; its non-return metrics are borrowed from R1 (return diff 0.006pp). Grok/gpt last valid round is R2 (R3/R4 are copies / not evaluated).",
+        "max_abs_delta": 7.0,
+        "mean_abs_delta": 2.0,
+        "metrics_source": {
+          "DeepSeek-R1-8B": "test.json (R4 artifact)",
+          "DeepSeek-V4-Flash-0731": "test.json (R4 artifact)",
+          "Qwen3.8-27B": "test.json (R4 artifact)",
+          "TeleChat3-438B-A24B": "partial: return from multi_round_summary R2; sharpe/dd/turnover/variance borrowed from best R1 (R2 full metrics not stored)",
+          "claude-opus-5": "test.json (R4 artifact)",
+          "deepseek-v4-pro": "test.json (R4 artifact)",
+          "deepseek-v4.1-flash": "final_summary.json (best round = last valid round R3)",
+          "glm-5.3-flashx": "final_summary.json (best round = last valid round R3)",
+          "gpt-5.6-sol": "test.json (R4 artifact)",
+          "grok-4.7": "final_summary.json (best round = last valid round R2)",
+          "seed-2.1-turbo": "test.json (R4 artifact)"
+        },
+        "rank_changes": {
+          "glm-5.3-flashx": {
+            "best_round_rule": 4,
+            "last_valid_rule": 5
+          },
+          "grok-4.7": {
+            "best_round_rule": 5,
+            "last_valid_rule": 4
+          }
+        },
+        "rule": "each model scored on its last non-zero test round (pre-registered; no test-set selection)",
+        "score_deltas_vs_published": {
+          "DeepSeek-R1-8B": 0.0,
+          "DeepSeek-V4-Flash-0731": 0.5,
+          "Qwen3.8-27B": -3.0,
+          "TeleChat3-438B-A24B": 1.5,
+          "claude-opus-5": 5.0,
+          "deepseek-v4-pro": 1.0,
+          "deepseek-v4.1-flash": 0.5,
+          "glm-5.3-flashx": -1.0,
+          "gpt-5.6-sol": 0.5,
+          "grok-4.7": 2.0,
+          "seed-2.1-turbo": -7.0
+        },
+        "scores": {
+          "DeepSeek-R1-8B": 8.0,
+          "DeepSeek-V4-Flash-0731": 41.0,
+          "Qwen3.8-27B": 24.0,
+          "TeleChat3-438B-A24B": 6.5,
+          "claude-opus-5": 92.0,
+          "deepseek-v4-pro": 74.0,
+          "deepseek-v4.1-flash": 46.5,
+          "glm-5.3-flashx": 62.5,
+          "gpt-5.6-sol": 56.5,
+          "grok-4.7": 63.5,
+          "seed-2.1-turbo": 75.5
+        }
+      },
+      "leave_one_out": {
+        "by_dropped_model": {
+          "DeepSeek-R1-8B": {
+            "max_abs_score_delta": 8.1111,
+            "max_score_delta": -1.3889,
+            "mean_abs_score_delta": 4.2,
+            "min_score_delta": -8.1111,
+            "n_rank_changes": 1,
+            "rank_changes": {
+              "TeleChat3-438B-A24B": {
+                "after": 10,
+                "before": 11
+              }
+            },
+            "score_range": [
+              2.22,
+              85.56
+            ]
+          },
+          "DeepSeek-V4-Flash-0731": {
+            "max_abs_score_delta": 3.7778,
+            "max_score_delta": 3.0,
+            "mean_abs_score_delta": 1.8389,
+            "min_score_delta": -3.7778,
+            "n_rank_changes": 3,
+            "rank_changes": {
+              "DeepSeek-R1-8B": {
+                "after": 9,
+                "before": 10
+              },
+              "Qwen3.8-27B": {
+                "after": 8,
+                "before": 9
+              },
+              "TeleChat3-438B-A24B": {
+                "after": 10,
+                "before": 11
+              }
+            },
+            "score_range": [
+              5.56,
+              86.11
+            ]
+          },
+          "Qwen3.8-27B": {
+            "max_abs_score_delta": 6.6111,
+            "max_score_delta": 0.8889,
+            "mean_abs_score_delta": 2.5889,
+            "min_score_delta": -6.6111,
+            "n_rank_changes": 2,
+            "rank_changes": {
+              "DeepSeek-R1-8B": {
+                "after": 9,
+                "before": 10
+              },
+              "TeleChat3-438B-A24B": {
+                "after": 10,
+                "before": 11
+              }
+            },
+            "score_range": [
+              5.56,
+              86.11
+            ]
+          },
+          "TeleChat3-438B-A24B": {
+            "max_abs_score_delta": 8.1111,
+            "max_score_delta": -0.8889,
+            "mean_abs_score_delta": 4.5,
+            "min_score_delta": -8.1111,
+            "n_rank_changes": 0,
+            "rank_changes": {},
+            "score_range": [
+              1.11,
+              86.11
+            ]
+          },
+          "claude-opus-5": {
+            "max_abs_score_delta": 6.8333,
+            "max_score_delta": 6.8333,
+            "mean_abs_score_delta": 3.7,
+            "min_score_delta": 0.0,
+            "n_rank_changes": 9,
+            "rank_changes": {
+              "DeepSeek-R1-8B": {
+                "after": 9,
+                "before": 10
+              },
+              "DeepSeek-V4-Flash-0731": {
+                "after": 7,
+                "before": 8
+              },
+              "Qwen3.8-27B": {
+                "after": 8,
+                "before": 9
+              },
+              "TeleChat3-438B-A24B": {
+                "after": 10,
+                "before": 11
+              },
+              "deepseek-v4-pro": {
+                "after": 2,
+                "before": 3
+              },
+              "deepseek-v4.1-flash": {
+                "after": 6,
+                "before": 7
+              },
+              "gpt-5.6-sol": {
+                "after": 5,
+                "before": 6
+              },
+              "grok-4.7": {
+                "after": 3,
+                "before": 5
+              },
+              "seed-2.1-turbo": {
+                "after": 1,
+                "before": 2
+              }
+            },
+            "score_range": [
+              5.0,
+              83.89
+            ]
+          },
+          "deepseek-v4-pro": {
+            "max_abs_score_delta": 4.8333,
+            "max_score_delta": 4.8333,
+            "mean_abs_score_delta": 2.3,
+            "min_score_delta": 0.5556,
+            "n_rank_changes": 8,
+            "rank_changes": {
+              "DeepSeek-R1-8B": {
+                "after": 9,
+                "before": 10
+              },
+              "DeepSeek-V4-Flash-0731": {
+                "after": 7,
+                "before": 8
+              },
+              "Qwen3.8-27B": {
+                "after": 8,
+                "before": 9
+              },
+              "TeleChat3-438B-A24B": {
+                "after": 10,
+                "before": 11
+              },
+              "deepseek-v4.1-flash": {
+                "after": 6,
+                "before": 7
+              },
+              "glm-5.3-flashx": {
+                "after": 3,
+                "before": 4
+              },
+              "gpt-5.6-sol": {
+                "after": 5,
+                "before": 6
+              },
+              "grok-4.7": {
+                "after": 4,
+                "before": 5
+              }
+            },
+            "score_range": [
+              5.56,
+              87.78
+            ]
+          },
+          "deepseek-v4.1-flash": {
+            "max_abs_score_delta": 4.3333,
+            "max_score_delta": 2.4444,
+            "mean_abs_score_delta": 1.6333,
+            "min_score_delta": -4.3333,
+            "n_rank_changes": 4,
+            "rank_changes": {
+              "DeepSeek-R1-8B": {
+                "after": 9,
+                "before": 10
+              },
+              "DeepSeek-V4-Flash-0731": {
+                "after": 7,
+                "before": 8
+              },
+              "Qwen3.8-27B": {
+                "after": 8,
+                "before": 9
+              },
+              "TeleChat3-438B-A24B": {
+                "after": 10,
+                "before": 11
+              }
+            },
+            "score_range": [
+              5.56,
+              86.11
+            ]
+          },
+          "glm-5.3-flashx": {
+            "max_abs_score_delta": 3.9444,
+            "max_score_delta": 3.9444,
+            "mean_abs_score_delta": 1.9167,
+            "min_score_delta": -2.0556,
+            "n_rank_changes": 7,
+            "rank_changes": {
+              "DeepSeek-R1-8B": {
+                "after": 9,
+                "before": 10
+              },
+              "DeepSeek-V4-Flash-0731": {
+                "after": 7,
+                "before": 8
+              },
+              "Qwen3.8-27B": {
+                "after": 8,
+                "before": 9
+              },
+              "TeleChat3-438B-A24B": {
+                "after": 10,
+                "before": 11
+              },
+              "deepseek-v4.1-flash": {
+                "after": 6,
+                "before": 7
+              },
+              "gpt-5.6-sol": {
+                "after": 5,
+                "before": 6
+              },
+              "grok-4.7": {
+                "after": 4,
+                "before": 5
+              }
+            },
+            "score_range": [
+              5.56,
+              87.78
+            ]
+          },
+          "gpt-5.6-sol": {
+            "max_abs_score_delta": 4.5556,
+            "max_score_delta": 4.5556,
+            "mean_abs_score_delta": 1.4333,
+            "min_score_delta": -1.4444,
+            "n_rank_changes": 5,
+            "rank_changes": {
+              "DeepSeek-R1-8B": {
+                "after": 9,
+                "before": 10
+              },
+              "DeepSeek-V4-Flash-0731": {
+                "after": 7,
+                "before": 8
+              },
+              "Qwen3.8-27B": {
+                "after": 8,
+                "before": 9
+              },
+              "TeleChat3-438B-A24B": {
+                "after": 10,
+                "before": 11
+              },
+              "deepseek-v4.1-flash": {
+                "after": 6,
+                "before": 7
+              }
+            },
+            "score_range": [
+              5.0,
+              85.56
+            ]
+          },
+          "grok-4.7": {
+            "max_abs_score_delta": 4.8333,
+            "max_score_delta": 4.8333,
+            "mean_abs_score_delta": 1.65,
+            "min_score_delta": -1.4444,
+            "n_rank_changes": 6,
+            "rank_changes": {
+              "DeepSeek-R1-8B": {
+                "after": 9,
+                "before": 10
+              },
+              "DeepSeek-V4-Flash-0731": {
+                "after": 7,
+                "before": 8
+              },
+              "Qwen3.8-27B": {
+                "after": 8,
+                "before": 9
+              },
+              "TeleChat3-438B-A24B": {
+                "after": 10,
+                "before": 11
+              },
+              "deepseek-v4.1-flash": {
+                "after": 6,
+                "before": 7
+              },
+              "gpt-5.6-sol": {
+                "after": 5,
+                "before": 6
+              }
+            },
+            "score_range": [
+              5.0,
+              85.56
+            ]
+          },
+          "seed-2.1-turbo": {
+            "max_abs_score_delta": 6.3333,
+            "max_score_delta": 6.3333,
+            "mean_abs_score_delta": 3.25,
+            "min_score_delta": 0.0,
+            "n_rank_changes": 9,
+            "rank_changes": {
+              "DeepSeek-R1-8B": {
+                "after": 9,
+                "before": 10
+              },
+              "DeepSeek-V4-Flash-0731": {
+                "after": 7,
+                "before": 8
+              },
+              "Qwen3.8-27B": {
+                "after": 8,
+                "before": 9
+              },
+              "TeleChat3-438B-A24B": {
+                "after": 10,
+                "before": 11
+              },
+              "deepseek-v4-pro": {
+                "after": 2,
+                "before": 3
+              },
+              "deepseek-v4.1-flash": {
+                "after": 6,
+                "before": 7
+              },
+              "glm-5.3-flashx": {
+                "after": 3,
+                "before": 4
+              },
+              "gpt-5.6-sol": {
+                "after": 5,
+                "before": 6
+              },
+              "grok-4.7": {
+                "after": 4,
+                "before": 5
+              }
+            },
+            "score_range": [
+              5.0,
+              93.33
+            ]
+          }
+        },
+        "max_abs_score_delta_cell": 8.1111,
+        "mean_abs_score_delta_cell": 2.6374,
+        "n_scenarios": 11
+      },
+      "max_abs_diff_published_vs_recomputed": 0.0,
+      "max_abs_diff_rank_components": 0.0,
+      "n": 11,
+      "published": {
+        "DeepSeek-R1-8B": {
+          "avg_return": -0.27309908742579586,
+          "best_round": 2,
+          "max_drawdown": -0.582730223085613,
+          "model": "DeepSeek-R1-8B",
+          "rank_dd": 0.0,
+          "rank_ret": 0.1,
+          "rank_sharpe": 0.1,
+          "rank_to": 0.0,
+          "rank_var": 0.2,
+          "score": 8.0,
+          "sharpe": -1.8578517950966018,
+          "turnover": 1467179577.4402933,
+          "variance": 0.01409615786493675
+        },
+        "DeepSeek-V4-Flash-0731": {
+          "avg_return": -0.1918740822349027,
+          "best_round": 4,
+          "max_drawdown": -0.33152177185211046,
+          "model": "DeepSeek-V4-Flash-0731",
+          "rank_dd": 0.6,
+          "rank_ret": 0.3,
+          "rank_sharpe": 0.4,
+          "rank_to": 0.4,
+          "rank_var": 0.9,
+          "score": 40.5,
+          "sharpe": -1.6305594940417742,
+          "turnover": 703076643.0857615,
+          "variance": 0.006958057985323493
+        },
+        "Qwen3.8-27B": {
+          "avg_return": -0.21608942458210156,
+          "best_round": 3,
+          "max_drawdown": -0.36393240918573183,
+          "model": "Qwen3.8-27B",
+          "rank_dd": 0.3,
+          "rank_ret": 0.2,
+          "rank_sharpe": 0.3,
+          "rank_to": 0.3,
+          "rank_var": 0.7,
+          "score": 27.0,
+          "sharpe": -1.7482818395458621,
+          "turnover": 817840918.7111335,
+          "variance": 0.008094463895875743
+        },
+        "TeleChat3-438B-A24B": {
+          "avg_return": -0.3219729231873307,
+          "best_round": 1,
+          "max_drawdown": -0.497390518956298,
+          "model": "TeleChat3-438B-A24B",
+          "rank_dd": 0.1,
+          "rank_ret": 0.0,
+          "rank_sharpe": 0.0,
+          "rank_to": 0.1,
+          "rank_var": 0.5,
+          "score": 5.0,
+          "sharpe": -2.237145742414333,
+          "turnover": 1329139102.8728883,
+          "variance": 0.010607026368589444
+        },
+        "claude-opus-5": {
+          "avg_return": -0.10679399618229032,
+          "best_round": 4,
+          "max_drawdown": -0.2935516970777131,
+          "model": "claude-opus-5",
+          "rank_dd": 0.8,
+          "rank_ret": 0.9,
+          "rank_sharpe": 0.9,
+          "rank_to": 1.0,
+          "rank_var": 0.4,
+          "score": 87.0,
+          "sharpe": -0.9095102550845452,
+          "turnover": 182190633.33985808,
+          "variance": 0.010701498556158352
+        },
+        "deepseek-v4-pro": {
+          "avg_return": -0.12222847699112857,
+          "best_round": 4,
+          "max_drawdown": -0.24703511905370848,
+          "model": "deepseek-v4-pro",
+          "rank_dd": 1.0,
+          "rank_ret": 0.8,
+          "rank_sharpe": 0.2,
+          "rank_to": 0.9,
+          "rank_var": 1.0,
+          "score": 73.0,
+          "sharpe": -1.7769432355425032,
+          "turnover": 376946020.3566512,
+          "variance": 0.003614799075759796
+        },
+        "deepseek-v4.1-flash": {
+          "avg_return": -0.18896631059755395,
+          "best_round": 3,
+          "max_drawdown": -0.35603967538972775,
+          "model": "deepseek-v4.1-flash",
+          "rank_dd": 0.4,
+          "rank_ret": 0.4,
+          "rank_sharpe": 0.6,
+          "rank_to": 0.5,
+          "rank_var": 0.6,
+          "score": 46.0,
+          "sharpe": -1.4102982244307372,
+          "turnover": 681564744.2635026,
+          "variance": 0.009624158678992597
+        },
+        "glm-5.3-flashx": {
+          "avg_return": -0.1585552507628962,
+          "best_round": 3,
+          "max_drawdown": -0.27570440216451936,
+          "model": "glm-5.3-flashx",
+          "rank_dd": 0.9,
+          "rank_ret": 0.6,
+          "rank_sharpe": 0.5,
+          "rank_to": 0.6,
+          "rank_var": 0.8,
+          "score": 63.5,
+          "sharpe": -1.5622535286636774,
+          "turnover": 491858318.71379864,
+          "variance": 0.007881997340330205
+        },
+        "gpt-5.6-sol": {
+          "avg_return": -0.1661079043746685,
+          "best_round": 2,
+          "max_drawdown": -0.351113950062194,
+          "model": "gpt-5.6-sol",
+          "rank_dd": 0.5,
+          "rank_ret": 0.5,
+          "rank_sharpe": 0.7,
+          "rank_to": 0.8,
+          "rank_var": 0.3,
+          "score": 56.0,
+          "sharpe": -1.318007587310082,
+          "turnover": 382148039.72014225,
+          "variance": 0.011346453409698266
+        },
+        "grok-4.7": {
+          "avg_return": -0.1513767182873661,
+          "best_round": 2,
+          "max_drawdown": -0.3900377959013607,
+          "model": "grok-4.7",
+          "rank_dd": 0.2,
+          "rank_ret": 0.7,
+          "rank_sharpe": 0.8,
+          "rank_to": 0.7,
+          "rank_var": 0.1,
+          "score": 61.5,
+          "sharpe": -1.0509703935098271,
+          "turnover": 425223736.93700045,
+          "variance": 0.01529363243260746
+        },
+        "seed-2.1-turbo": {
+          "avg_return": -0.0728629353385749,
+          "best_round": 3,
+          "max_drawdown": -0.3156843886011157,
+          "model": "seed-2.1-turbo",
+          "rank_dd": 0.7,
+          "rank_ret": 1.0,
+          "rank_sharpe": 1.0,
+          "rank_to": 0.2,
+          "rank_var": 0.0,
+          "score": 82.5,
+          "sharpe": -0.5790244163056871,
+          "turnover": 979153303.1877344,
+          "variance": 0.017749109366231277
+        }
+      },
+      "published_order": [
+        "claude-opus-5",
+        "seed-2.1-turbo",
+        "deepseek-v4-pro",
+        "glm-5.3-flashx",
+        "grok-4.7",
+        "gpt-5.6-sol",
+        "deepseek-v4.1-flash",
+        "DeepSeek-V4-Flash-0731",
+        "Qwen3.8-27B",
+        "DeepSeek-R1-8B",
+        "TeleChat3-438B-A24B"
+      ],
+      "raw_vs_composite": {
+        "n_rank_changes_return_vs_composite": 4,
+        "rank_changes_return_vs_composite": {
+          "claude-opus-5": {
+            "composite_rank": 1,
+            "return_rank": 2
+          },
+          "glm-5.3-flashx": {
+            "composite_rank": 4,
+            "return_rank": 5
+          },
+          "grok-4.7": {
+            "composite_rank": 5,
+            "return_rank": 4
+          },
+          "seed-2.1-turbo": {
+            "composite_rank": 2,
+            "return_rank": 1
+          }
+        },
+        "rows": [
+          {
+            "avg_return_pct": -21.6089,
+            "cross_group_range_pp": 3.058,
+            "cross_group_range_rank": 2,
+            "max_drawdown_pct": -36.393,
+            "model": "Qwen3.8-27B",
+            "rank_composite": 9,
+            "rank_gap_return_vs_composite": 0,
+            "rank_return": 9,
+            "rank_sharpe": 8,
+            "score": 27.0,
+            "sharpe": -1.7483,
+            "turnover": 817840918.7,
+            "variance": 0.008094
+          },
+          {
+            "avg_return_pct": -19.1874,
+            "cross_group_range_pp": 5.199,
+            "cross_group_range_rank": 6,
+            "max_drawdown_pct": -33.152,
+            "model": "DeepSeek-V4-Flash-0731",
+            "rank_composite": 8,
+            "rank_gap_return_vs_composite": 0,
+            "rank_return": 8,
+            "rank_sharpe": 7,
+            "score": 40.5,
+            "sharpe": -1.6306,
+            "turnover": 703076643.1,
+            "variance": 0.006958
+          },
+          {
+            "avg_return_pct": -15.8555,
+            "cross_group_range_pp": 3.432,
+            "cross_group_range_rank": 3,
+            "max_drawdown_pct": -27.57,
+            "model": "glm-5.3-flashx",
+            "rank_composite": 4,
+            "rank_gap_return_vs_composite": -1,
+            "rank_return": 5,
+            "rank_sharpe": 6,
+            "score": 63.5,
+            "sharpe": -1.5623,
+            "turnover": 491858318.7,
+            "variance": 0.007882
+          },
+          {
+            "avg_return_pct": -32.1973,
+            "cross_group_range_pp": 15.393,
+            "cross_group_range_rank": 11,
+            "max_drawdown_pct": -49.739,
+            "model": "TeleChat3-438B-A24B",
+            "rank_composite": 11,
+            "rank_gap_return_vs_composite": 0,
+            "rank_return": 11,
+            "rank_sharpe": 11,
+            "score": 5.0,
+            "sharpe": -2.2371,
+            "turnover": 1329139102.9,
+            "variance": 0.010607
+          },
+          {
+            "avg_return_pct": -27.3099,
+            "cross_group_range_pp": 11.85,
+            "cross_group_range_rank": 9,
+            "max_drawdown_pct": -58.273,
+            "model": "DeepSeek-R1-8B",
+            "rank_composite": 10,
+            "rank_gap_return_vs_composite": 0,
+            "rank_return": 10,
+            "rank_sharpe": 10,
+            "score": 8.0,
+            "sharpe": -1.8579,
+            "turnover": 1467179577.4,
+            "variance": 0.014096
+          },
+          {
+            "avg_return_pct": -18.8966,
+            "cross_group_range_pp": 4.672,
+            "cross_group_range_rank": 5,
+            "max_drawdown_pct": -35.604,
+            "model": "deepseek-v4.1-flash",
+            "rank_composite": 7,
+            "rank_gap_return_vs_composite": 0,
+            "rank_return": 7,
+            "rank_sharpe": 5,
+            "score": 46.0,
+            "sharpe": -1.4103,
+            "turnover": 681564744.3,
+            "variance": 0.009624
+          },
+          {
+            "avg_return_pct": -12.2228,
+            "cross_group_range_pp": 4.334,
+            "cross_group_range_rank": 4,
+            "max_drawdown_pct": -24.704,
+            "model": "deepseek-v4-pro",
+            "rank_composite": 3,
+            "rank_gap_return_vs_composite": 0,
+            "rank_return": 3,
+            "rank_sharpe": 9,
+            "score": 73.0,
+            "sharpe": -1.7769,
+            "turnover": 376946020.4,
+            "variance": 0.003615
+          },
+          {
+            "avg_return_pct": -10.6794,
+            "cross_group_range_pp": 9.273,
+            "cross_group_range_rank": 8,
+            "max_drawdown_pct": -29.355,
+            "model": "claude-opus-5",
+            "rank_composite": 1,
+            "rank_gap_return_vs_composite": -1,
+            "rank_return": 2,
+            "rank_sharpe": 2,
+            "score": 87.0,
+            "sharpe": -0.9095,
+            "turnover": 182190633.3,
+            "variance": 0.010701
+          },
+          {
+            "avg_return_pct": -15.1377,
+            "cross_group_range_pp": 12.102,
+            "cross_group_range_rank": 10,
+            "max_drawdown_pct": -39.004,
+            "model": "grok-4.7",
+            "rank_composite": 5,
+            "rank_gap_return_vs_composite": 1,
+            "rank_return": 4,
+            "rank_sharpe": 3,
+            "score": 61.5,
+            "sharpe": -1.051,
+            "turnover": 425223736.9,
+            "variance": 0.015294
+          },
+          {
+            "avg_return_pct": -16.6108,
+            "cross_group_range_pp": 6.593,
+            "cross_group_range_rank": 7,
+            "max_drawdown_pct": -35.111,
+            "model": "gpt-5.6-sol",
+            "rank_composite": 6,
+            "rank_gap_return_vs_composite": 0,
+            "rank_return": 6,
+            "rank_sharpe": 4,
+            "score": 56.0,
+            "sharpe": -1.318,
+            "turnover": 382148039.7,
+            "variance": 0.011346
+          },
+          {
+            "avg_return_pct": -7.2863,
+            "cross_group_range_pp": 2.35,
+            "cross_group_range_rank": 1,
+            "max_drawdown_pct": -31.568,
+            "model": "seed-2.1-turbo",
+            "rank_composite": 2,
+            "rank_gap_return_vs_composite": 1,
+            "rank_return": 1,
+            "rank_sharpe": 1,
+            "score": 82.5,
+            "sharpe": -0.579,
+            "turnover": 979153303.2,
+            "variance": 0.017749
+          }
+        ],
+        "score_gap_top1_top2": 4.5,
+        "spearman_composite_vs_return": 0.9818,
+        "spearman_composite_vs_sharpe": 0.7455,
+        "top1_by_composite": "claude-opus-5",
+        "top1_by_return": "seed-2.1-turbo"
+      },
+      "recomputed": {
+        "DeepSeek-R1-8B": 8.0,
+        "DeepSeek-V4-Flash-0731": 40.5,
+        "Qwen3.8-27B": 27.0,
+        "TeleChat3-438B-A24B": 5.0,
+        "claude-opus-5": 87.0,
+        "deepseek-v4-pro": 73.0,
+        "deepseek-v4.1-flash": 46.0,
+        "glm-5.3-flashx": 63.5,
+        "gpt-5.6-sol": 56.0,
+        "grok-4.7": 61.5,
+        "seed-2.1-turbo": 82.5
+      },
+      "scores_are_pool_relative": "Each metric is mapped to its rank inside the current 11-model pool; a model's score has no meaning outside that pool. Adding/removing a model re-ranks everyone.",
+      "weights": {
+        "avg_return": 50,
+        "max_drawdown": 15,
+        "sharpe": 20,
+        "turnover": 10,
+        "variance": 5
+      }
+    },
+    "rank_analysis": {
+      "best_round_return_ranking": [
+        {
+          "avg_return": -0.072863,
+          "avg_return_pct": -7.2863,
+          "model": "seed-2.1-turbo",
+          "rank": 1
+        },
+        {
+          "avg_return": -0.106794,
+          "avg_return_pct": -10.6794,
+          "model": "claude-opus-5",
+          "rank": 2
+        },
+        {
+          "avg_return": -0.122228,
+          "avg_return_pct": -12.2228,
+          "model": "deepseek-v4-pro",
+          "rank": 3
+        },
+        {
+          "avg_return": -0.151377,
+          "avg_return_pct": -15.1377,
+          "model": "grok-4.7",
+          "rank": 4
+        },
+        {
+          "avg_return": -0.158555,
+          "avg_return_pct": -15.8555,
+          "model": "glm-5.3-flashx",
+          "rank": 5
+        },
+        {
+          "avg_return": -0.166108,
+          "avg_return_pct": -16.6108,
+          "model": "gpt-5.6-sol",
+          "rank": 6
+        },
+        {
+          "avg_return": -0.188966,
+          "avg_return_pct": -18.8966,
+          "model": "deepseek-v4.1-flash",
+          "rank": 7
+        },
+        {
+          "avg_return": -0.191874,
+          "avg_return_pct": -19.1874,
+          "model": "DeepSeek-V4-Flash-0731",
+          "rank": 8
+        },
+        {
+          "avg_return": -0.216089,
+          "avg_return_pct": -21.6089,
+          "model": "Qwen3.8-27B",
+          "rank": 9
+        },
+        {
+          "avg_return": -0.273099,
+          "avg_return_pct": -27.3099,
+          "model": "DeepSeek-R1-8B",
+          "rank": 10
+        },
+        {
+          "avg_return": -0.321973,
+          "avg_return_pct": -32.1973,
+          "model": "TeleChat3-438B-A24B",
+          "rank": 11
+        }
+      ],
+      "composite_rank_changes": {
+        "changes": {
+          "glm-5.3-flashx": {
+            "best_round_rule": 4,
+            "last_valid_rule": 5
+          },
+          "grok-4.7": {
+            "best_round_rule": 5,
+            "last_valid_rule": 4
+          }
+        },
+        "n": 2,
+        "winners": {
+          "best_round_rule": "claude-opus-5",
+          "last_valid_rule": "claude-opus-5"
+        }
+      },
+      "fresh_valid_r4_ranking": {
+        "copied_r4_models": [
+          "gpt-5.6-sol"
+        ],
+        "models": [
+          {
+            "model": "claude-opus-5",
+            "r4_avg": -0.106794,
+            "rank": 1
+          },
+          {
+            "model": "seed-2.1-turbo",
+            "r4_avg": -0.119577,
+            "rank": 2
+          },
+          {
+            "model": "deepseek-v4-pro",
+            "r4_avg": -0.122228,
+            "rank": 3
+          },
+          {
+            "model": "DeepSeek-V4-Flash-0731",
+            "r4_avg": -0.191874,
+            "rank": 4
+          },
+          {
+            "model": "Qwen3.8-27B",
+            "r4_avg": -0.241161,
+            "rank": 5
+          },
+          {
+            "model": "DeepSeek-R1-8B",
+            "r4_avg": -0.273099,
+            "rank": 6
+          }
+        ],
+        "n": 6
+      },
+      "last_valid_return_ranking": [
+        {
+          "avg_return": -0.106794,
+          "avg_return_pct": -10.6794,
+          "model": "claude-opus-5",
+          "rank": 1
+        },
+        {
+          "avg_return": -0.119577,
+          "avg_return_pct": -11.9577,
+          "model": "seed-2.1-turbo",
+          "rank": 2
+        },
+        {
+          "avg_return": -0.122228,
+          "avg_return_pct": -12.2228,
+          "model": "deepseek-v4-pro",
+          "rank": 3
+        },
+        {
+          "avg_return": -0.1514,
+          "avg_return_pct": -15.14,
+          "model": "grok-4.7",
+          "rank": 4
+        },
+        {
+          "avg_return": -0.158555,
+          "avg_return_pct": -15.8555,
+          "model": "glm-5.3-flashx",
+          "rank": 5
+        },
+        {
+          "avg_return": -0.166108,
+          "avg_return_pct": -16.6108,
+          "model": "gpt-5.6-sol",
+          "rank": 6
+        },
+        {
+          "avg_return": -0.188966,
+          "avg_return_pct": -18.8966,
+          "model": "deepseek-v4.1-flash",
+          "rank": 7
+        },
+        {
+          "avg_return": -0.191874,
+          "avg_return_pct": -19.1874,
+          "model": "DeepSeek-V4-Flash-0731",
+          "rank": 8
+        },
+        {
+          "avg_return": -0.241161,
+          "avg_return_pct": -24.1161,
+          "model": "Qwen3.8-27B",
+          "rank": 9
+        },
+        {
+          "avg_return": -0.273099,
+          "avg_return_pct": -27.3099,
+          "model": "DeepSeek-R1-8B",
+          "rank": 10
+        },
+        {
+          "avg_return": -0.32203,
+          "avg_return_pct": -32.203,
+          "model": "TeleChat3-438B-A24B",
+          "rank": 11
+        }
+      ],
+      "r4_nonnegative_if_zero_were_real": [
+        "GLM-4-9B",
+        "TeleChat3-438B-A24B",
+        "Xing4.0-29B-A4B",
+        "deepseek-v4.1-flash",
+        "glm-5.3-flashx"
+      ],
+      "r4_zero_models": [
+        "GLM-4-9B",
+        "TeleChat3-438B-A24B",
+        "Xing4.0-29B-A4B",
+        "deepseek-v4.1-flash",
+        "glm-5.3-flashx"
+      ],
+      "return_rank_changes": {
+        "changes": {
+          "claude-opus-5": {
+            "best_round_rule": 2,
+            "last_valid_rule": 1
+          },
+          "seed-2.1-turbo": {
+            "best_round_rule": 1,
+            "last_valid_rule": 2
+          }
+        },
+        "n": 2,
+        "winners": {
+          "best_round_rule": "seed-2.1-turbo",
+          "last_valid_rule": "claude-opus-5"
+        }
+      },
+      "stable_models": [
+        "Qwen3.8-27B",
+        "DeepSeek-V4-Flash-0731",
+        "glm-5.3-flashx",
+        "TeleChat3-438B-A24B",
+        "DeepSeek-R1-8B",
+        "deepseek-v4.1-flash",
+        "deepseek-v4-pro",
+        "claude-opus-5",
+        "grok-4.7",
+        "gpt-5.6-sol",
+        "seed-2.1-turbo"
+      ],
+      "zero_as_zero_counterexample": "If 0.0 in R4 were a genuine 0% return, models with R4=0.0 would rank above every model with a valid negative R4 return; the R4 leaderboard would be led by empty/error runs. The source data shows n_trades=0 and/or n_errors>0 for every 0.0 cell, so 0.0 cannot be treated as a 0% return."
+    },
+    "reproducibility": {
+      "available": true,
+      "data": {
+        "method": "Re-ran selected strategy rounds on the current repo code and data; compared with stored averages (full precision where available).  `merge` keeps prior entries.",
+        "script": "analysis/legacy_audit/replay_check.py",
+        "summary": {
+          "interpretation": "Some rounds reproduce exactly and others do not.  It is the same strategy code and same seeds under the current environment, so this is not a test-set-selection issue.  The Qwen R4 timeout probe (5s vs 60s) gave bit-identical averages and zero errors, so timeouts are ruled out for that round.  Likely causes are floating-point/library-version drift amplified by daily rank decisions or post-hoc edits to strategy files; the legacy repos have no usable history to decide.  Stored per-seed returns are therefore not byte-reproducible from the current checkout.",
+          "max_abs_test_delta_pp": 1.5318,
+          "max_abs_train_delta_pp": 1.3472,
+          "n_test_rounds_within_0.01pp": 3,
+          "n_test_rounds_within_0.1pp": 3,
+          "n_test_rounds_within_1pp": 5,
+          "test_rounds": 6,
+          "timeout_s": 5.0,
+          "total_errors": 0,
+          "train_rounds": 2
+        },
+        "test": {
+          "Qwen3.8-27B|R4": {
+            "dataset": "test (18 seeds = 3 groups x 6)",
+            "delta_vs_stored": 0.0013275108,
+            "delta_vs_stored_pp": 0.1328,
+            "group_avgs": [
+              -0.2908863686,
+              -0.2032013339,
+              -0.2254122447
+            ],
+            "max_abs_seed_diff": 0.0139673927,
+            "model": "Qwen3.8-27B",
+            "n_errors_per_seed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n_errors_total": 0,
+            "n_seeds": 18,
+            "n_seeds_exact_match": 0,
+            "replay_avg": -0.2398333157,
+            "round": 4,
+            "seed_returns": {
+              "1091": -0.1710800914,
+              "1165": -0.3818460706,
+              "120": -0.3849324481,
+              "122": -0.1376701986,
+              "1310": -0.3167717153,
+              "1319": -0.247639736,
+              "1362": -0.1963104767,
+              "1428": -0.1748121864,
+              "1461": -0.2463068996,
+              "268": -0.1097033027,
+              "271": -0.2609717234,
+              "327": -0.1393213488,
+              "621": -0.1110488946,
+              "746": -0.2463028897,
+              "761": -0.2425292613,
+              "766": -0.3229333201,
+              "776": -0.4100524852,
+              "880": -0.2167666347
+            },
+            "stored_avg": -0.2411608265,
+            "stored_is_full_precision": true,
+            "stored_source": "test.json (same artifact as this round)",
+            "timeout_s": 5.0
+          },
+          "claude-opus-5|R4": {
+            "dataset": "test (18 seeds = 3 groups x 6)",
+            "delta_vs_stored": 0.0090537286,
+            "delta_vs_stored_pp": 0.9054,
+            "group_avgs": [
+              -0.1299816563,
+              -0.0706541598,
+              -0.0925849867
+            ],
+            "max_abs_seed_diff": 0.0690182843,
+            "model": "claude-opus-5",
+            "n_errors_per_seed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n_errors_total": 0,
+            "n_seeds": 18,
+            "n_seeds_exact_match": 0,
+            "replay_avg": -0.0977402676,
+            "round": 4,
+            "seed_returns": {
+              "1091": 0.0369755855,
+              "1165": -0.2266696925,
+              "120": -0.1131734807,
+              "122": -0.1872623485,
+              "1310": -0.1327512418,
+              "1319": -0.0938955999,
+              "1362": -0.0443745845,
+              "1428": 0.0143364659,
+              "1461": -0.2988319029,
+              "268": 0.0136496347,
+              "271": -0.0806563956,
+              "327": 0.0969907264,
+              "621": 0.0062459154,
+              "746": -0.1178323659,
+              "761": -0.1611499769,
+              "766": -0.0874946151,
+              "776": -0.2364033523,
+              "880": -0.1470275879
+            },
+            "stored_avg": -0.1067939962,
+            "stored_is_full_precision": true,
+            "stored_source": "test.json (same artifact as this round)",
+            "timeout_s": 5.0
+          },
+          "deepseek-v4-pro|R4": {
+            "dataset": "test (18 seeds = 3 groups x 6)",
+            "delta_vs_stored": -6.6764e-06,
+            "delta_vs_stored_pp": -0.0007,
+            "group_avgs": [
+              -0.1375561165,
+              -0.0941828372,
+              -0.1349665064
+            ],
+            "max_abs_seed_diff": 0.0001473021,
+            "model": "deepseek-v4-pro",
+            "n_errors_per_seed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n_errors_total": 0,
+            "n_seeds": 18,
+            "n_seeds_exact_match": 13,
+            "replay_avg": -0.1222351534,
+            "round": 4,
+            "seed_returns": {
+              "1091": -0.1437584208,
+              "1165": -0.166137826,
+              "120": -0.2436354795,
+              "122": -0.0405565193,
+              "1310": -0.1713306106,
+              "1319": -0.0871982533,
+              "1362": -0.0521834195,
+              "1428": -0.1488611394,
+              "1461": -0.1452080537,
+              "268": -0.0718851579,
+              "271": -0.1904185419,
+              "327": -0.061124407,
+              "621": -0.0372973631,
+              "746": -0.1347514021,
+              "761": -0.1097460917,
+              "766": -0.2062755371,
+              "776": -0.1425061921,
+              "880": -0.0473583454
+            },
+            "stored_avg": -0.122228477,
+            "stored_is_full_precision": true,
+            "stored_source": "test.json (same artifact as this round)",
+            "timeout_s": 5.0
+          },
+          "gpt-5.6-sol|R2": {
+            "dataset": "test (18 seeds = 3 groups x 6)",
+            "delta_vs_stored": 0.0,
+            "delta_vs_stored_pp": 0.0,
+            "group_avgs": [
+              -0.1670460525,
+              -0.1986029505,
+              -0.1326747101
+            ],
+            "max_abs_seed_diff": 0.0,
+            "model": "gpt-5.6-sol",
+            "n_errors_per_seed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n_errors_total": 0,
+            "n_seeds": 18,
+            "n_seeds_exact_match": 18,
+            "replay_avg": -0.1661079044,
+            "round": 2,
+            "seed_returns": {
+              "1091": -0.1175053223,
+              "1165": -0.208920491,
+              "120": -0.341145443,
+              "122": -0.2394221197,
+              "1310": -0.2058357826,
+              "1319": -0.1532592302,
+              "1362": -0.0974226717,
+              "1428": -0.2948837703,
+              "1461": -0.1327578606,
+              "268": 0.0336627391,
+              "271": -0.2203528041,
+              "327": -0.1774278103,
+              "621": -0.0781017905,
+              "746": -0.2012696207,
+              "761": -0.2607662755,
+              "766": -0.2041712464,
+              "776": -0.2005125916,
+              "880": 0.1101498127
+            },
+            "stored_avg": -0.1661079044,
+            "stored_is_full_precision": true,
+            "stored_source": "test.json (same artifact as this round)",
+            "timeout_s": 5.0
+          },
+          "grok-4.7|R2": {
+            "dataset": "test (18 seeds = 3 groups x 6)",
+            "delta_vs_stored": 0.0,
+            "delta_vs_stored_pp": 0.0,
+            "group_avgs": [
+              -0.2254541766,
+              -0.1044348123,
+              -0.124241166
+            ],
+            "max_abs_seed_diff": 0.0,
+            "model": "grok-4.7",
+            "n_errors_per_seed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n_errors_total": 0,
+            "n_seeds": 18,
+            "n_seeds_exact_match": 18,
+            "replay_avg": -0.1513767183,
+            "round": 2,
+            "seed_returns": {
+              "1091": -0.0866507227,
+              "1165": -0.3118964439,
+              "120": -0.308481874,
+              "122": -0.1952822838,
+              "1310": -0.1711216878,
+              "1319": -0.0894767382,
+              "1362": -0.14163034,
+              "1428": -0.051660003,
+              "1461": -0.1934691936,
+              "268": 0.0557116535,
+              "271": -0.2604403073,
+              "327": 0.1123749736,
+              "621": -0.0620910399,
+              "746": -0.1232351965,
+              "761": -0.2586376249,
+              "766": -0.2954876217,
+              "776": -0.3067153241,
+              "880": -0.0365911549
+            },
+            "stored_avg": -0.1513767183,
+            "stored_is_full_precision": true,
+            "stored_source": "test.json (same artifact as this round)",
+            "timeout_s": 5.0
+          },
+          "seed-2.1-turbo|R3": {
+            "dataset": "test (18 seeds = 3 groups x 6)",
+            "delta_vs_stored": 0.0153183892,
+            "delta_vs_stored_pp": 1.5318,
+            "group_avgs": [
+              -0.0564389456,
+              -0.0704783102,
+              -0.0457163827
+            ],
+            "max_abs_seed_diff": null,
+            "model": "seed-2.1-turbo",
+            "n_errors_per_seed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n_errors_total": 0,
+            "n_seeds": 18,
+            "n_seeds_exact_match": null,
+            "replay_avg": -0.0575445462,
+            "round": 3,
+            "seed_returns": {
+              "1091": 0.0305026005,
+              "1165": -0.2019312226,
+              "120": -0.1275527992,
+              "122": -0.1024522846,
+              "1310": -0.1476323945,
+              "1319": -0.1494059241,
+              "1362": 0.15819316,
+              "1428": 0.0047862021,
+              "1461": -0.1820347261,
+              "268": 0.2231478346,
+              "271": -0.0488756866,
+              "327": 0.0838361834,
+              "621": -0.105985602,
+              "746": -0.0300478262,
+              "761": -0.0885360313,
+              "766": -0.0572937501,
+              "776": -0.2730065339,
+              "880": -0.0215130302
+            },
+            "stored_avg": -0.0728629353,
+            "stored_is_full_precision": true,
+            "stored_source": "multi_round_summary.json round avg (rounded; per-seed stored values not available)",
+            "timeout_s": 5.0
+          }
+        },
+        "train": {
+          "Qwen3.8-27B|R4": {
+            "dataset": "train (6 seeds)",
+            "delta_vs_stored": -0.0006422471,
+            "delta_vs_stored_pp": -0.0642,
+            "max_abs_seed_diff": null,
+            "model": "Qwen3.8-27B",
+            "n_errors_per_seed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n_errors_total": 0,
+            "n_seeds": 6,
+            "replay_avg": -0.2657295125,
+            "round": 4,
+            "seed_returns": {
+              "1020": -0.2577286789,
+              "1196": -0.3259793328,
+              "1437": -0.2841075317,
+              "407": -0.2492303006,
+              "499": -0.3640228001,
+              "527": -0.1133084309
+            },
+            "stored_avg": -0.2650872654,
+            "stored_is_full_precision": true,
+            "timeout_s": 5.0
+          },
+          "claude-opus-5|R4": {
+            "dataset": "train (6 seeds)",
+            "delta_vs_stored": 0.0134718015,
+            "delta_vs_stored_pp": 1.3472,
+            "max_abs_seed_diff": null,
+            "model": "claude-opus-5",
+            "n_errors_per_seed": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "n_errors_total": 0,
+            "n_seeds": 6,
+            "replay_avg": -0.1064579201,
+            "round": 4,
+            "seed_returns": {
+              "1020": -0.1010101897,
+              "1196": -0.0888207855,
+              "1437": -0.2937210002,
+              "407": -0.0422452279,
+              "499": -0.1799312681,
+              "527": 0.0669809507
+            },
+            "stored_avg": -0.1199297216,
+            "stored_is_full_precision": true,
+            "timeout_s": 5.0
+          }
+        }
+      },
+      "generated_by": "analysis/legacy_audit/replay_check.py",
+      "note": "Replays selected strategy rounds with the current repo code; see replay.json.",
+      "path": "results/legacy_audit/replay.json",
+      "timeout_probe": {
+        "data": {
+          "bit_identical_avg": true,
+          "dataset": "test (18 seeds)",
+          "max_abs_seed_diff": 0.0,
+          "model": "Qwen3.8-27B",
+          "n_seeds_identical": 18,
+          "round": 4,
+          "runs": {
+            "5.0": {
+              "avg": -0.2398333157361783,
+              "n_errors_per_seed": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n_errors_total": 0,
+              "seed_returns": {
+                "1091": -0.1710800914,
+                "1165": -0.3818460706,
+                "120": -0.3849324481,
+                "122": -0.1376701986,
+                "1310": -0.3167717153,
+                "1319": -0.247639736,
+                "1362": -0.1963104767,
+                "1428": -0.1748121864,
+                "1461": -0.2463068996,
+                "268": -0.1097033027,
+                "271": -0.2609717234,
+                "327": -0.1393213488,
+                "621": -0.1110488946,
+                "746": -0.2463028897,
+                "761": -0.2425292613,
+                "766": -0.3229333201,
+                "776": -0.4100524852,
+                "880": -0.2167666347
+              },
+              "timeout_s": 5.0
+            },
+            "60.0": {
+              "avg": -0.2398333157361783,
+              "n_errors_per_seed": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "n_errors_total": 0,
+              "seed_returns": {
+                "1091": -0.1710800914,
+                "1165": -0.3818460706,
+                "120": -0.3849324481,
+                "122": -0.1376701986,
+                "1310": -0.3167717153,
+                "1319": -0.247639736,
+                "1362": -0.1963104767,
+                "1428": -0.1748121864,
+                "1461": -0.2463068996,
+                "268": -0.1097033027,
+                "271": -0.2609717234,
+                "327": -0.1393213488,
+                "621": -0.1110488946,
+                "746": -0.2463028897,
+                "761": -0.2425292613,
+                "766": -0.3229333201,
+                "776": -0.4100524852,
+                "880": -0.2167666347
+              },
+              "timeout_s": 60.0
+            }
+          },
+          "script": "analysis/legacy_audit/timeout_probe.py",
+          "verdict": "timeout does not explain the replay-vs-stored gap"
+        },
+        "generated_by": "analysis/legacy_audit/timeout_probe.py",
+        "note": "Qwen R4 replayed at 5s and 60s: identical averages and zero errors; timeout ruled out for that round.",
+        "path": "results/legacy_audit/timeout_probe.json"
+      }
+    },
+    "rounds": {
+      "per_round": {
+        "DeepSeek-R1-8B": {
+          "1": {
+            "avg": 0.0,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/DeepSeek-R1-8B/round1.py",
+            "code_sha256_12": "70590156178b",
+            "first_last_error": "ValueError: setting an array element with a sequence.",
+            "independent": false,
+            "kind": "runtime_error",
+            "numeric_nonzero": false,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": 0.0,
+            "train_n_errors_total": 1506,
+            "train_n_trades_total": 0,
+            "train_result_path": "data/contest_results/DeepSeek-R1-8B/round1.json"
+          },
+          "2": {
+            "avg": -0.27309908742579586,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/DeepSeek-R1-8B/round2.py",
+            "code_sha256_12": "b8e09ca01eb1",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.224485,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1480,
+            "train_result_path": "data/contest_results/DeepSeek-R1-8B/round2.json"
+          },
+          "3": {
+            "avg": -0.2731029617163845,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/DeepSeek-R1-8B/round3.py",
+            "code_sha256_12": "f7b5e9c129b9",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.224485,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1480,
+            "train_result_path": "data/contest_results/DeepSeek-R1-8B/round3.json"
+          },
+          "4": {
+            "avg": -0.27309908742579586,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/DeepSeek-R1-8B/round4.py",
+            "code_sha256_12": "348fbd50dbf5",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.224485,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1480,
+            "train_result_path": "data/contest_results/DeepSeek-R1-8B/round4.json"
+          }
+        },
+        "DeepSeek-V4-Flash-0731": {
+          "1": {
+            "avg": 0.0,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/DeepSeek-V4-Flash-0731/round1.py",
+            "code_sha256_12": "930988734072",
+            "first_last_error": "ValueError: operands could not be broadcast together with shapes (19,5300) (20,5300) ",
+            "independent": false,
+            "kind": "runtime_error",
+            "numeric_nonzero": false,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": 0.0,
+            "train_n_errors_total": 1506,
+            "train_n_trades_total": 0,
+            "train_result_path": "data/contest_results/DeepSeek-V4-Flash-0731/round1.json"
+          },
+          "2": {
+            "avg": -0.29701242934947936,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/DeepSeek-V4-Flash-0731/round2.py",
+            "code_sha256_12": "63dba8dbe0fb",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.2332,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1484,
+            "train_result_path": "data/contest_results/DeepSeek-V4-Flash-0731/round2.json"
+          },
+          "3": {
+            "avg": -0.2879196593904584,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/DeepSeek-V4-Flash-0731/round3.py",
+            "code_sha256_12": "d066f6059cb7",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.247779,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1481,
+            "train_result_path": "data/contest_results/DeepSeek-V4-Flash-0731/round3.json"
+          },
+          "4": {
+            "avg": -0.1918740822349027,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/DeepSeek-V4-Flash-0731/round4.py",
+            "code_sha256_12": "b47af517414a",
+            "first_last_error": "ValueError: operands could not be broadcast together with shapes (5300,) (5266,) ",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.168991,
+            "train_n_errors_total": 11,
+            "train_n_trades_total": 1480,
+            "train_result_path": "data/contest_results/DeepSeek-V4-Flash-0731/round4.json"
+          }
+        },
+        "GLM-4-9B": {
+          "1": {
+            "avg": 0.0,
+            "code_identical_to_round": null,
+            "code_path": "archive/GLM-4-9B-全失败/strategies/round1.py",
+            "code_sha256_12": "a41029d071e6",
+            "first_last_error": "ValueError: operands could not be broadcast together with shapes (5,5300) (6,5300) ",
+            "independent": false,
+            "kind": "runtime_error",
+            "numeric_nonzero": false,
+            "source": "multi_round_summary.json (from archived artifacts)",
+            "test_evaluated": true,
+            "train_avg_return": 0.0,
+            "train_n_errors_total": 1506,
+            "train_n_trades_total": 0,
+            "train_result_path": "archive/GLM-4-9B-全失败/results/round1.json"
+          },
+          "2": {
+            "avg": 0.0,
+            "code_identical_to_round": null,
+            "code_path": "archive/GLM-4-9B-全失败/strategies/round2.py",
+            "code_sha256_12": "688cd40cafb7",
+            "first_last_error": "ValueError: operands could not be broadcast together with shapes (5,5300) (6,5300) ",
+            "independent": false,
+            "kind": "runtime_error",
+            "numeric_nonzero": false,
+            "source": "multi_round_summary.json (from archived artifacts)",
+            "test_evaluated": true,
+            "train_avg_return": 0.0,
+            "train_n_errors_total": 1506,
+            "train_n_trades_total": 0,
+            "train_result_path": "archive/GLM-4-9B-全失败/results/round2.json"
+          },
+          "3": {
+            "avg": 0.0,
+            "code_identical_to_round": 2,
+            "code_path": "archive/GLM-4-9B-全失败/strategies/round3.py",
+            "code_sha256_12": "688cd40cafb7",
+            "first_last_error": "ValueError: operands could not be broadcast together with shapes (5,5300) (6,5300) ",
+            "independent": false,
+            "kind": "runtime_error",
+            "numeric_nonzero": false,
+            "source": "multi_round_summary.json (from archived artifacts)",
+            "test_evaluated": true,
+            "train_avg_return": 0.0,
+            "train_n_errors_total": 1506,
+            "train_n_trades_total": 0,
+            "train_result_path": "archive/GLM-4-9B-全失败/results/round3.json"
+          },
+          "4": {
+            "avg": 0.0,
+            "code_identical_to_round": 2,
+            "code_path": "archive/GLM-4-9B-全失败/strategies/round4.py",
+            "code_sha256_12": "688cd40cafb7",
+            "first_last_error": "ValueError: operands could not be broadcast together with shapes (5,5300) (6,5300) ",
+            "independent": false,
+            "kind": "runtime_error",
+            "numeric_nonzero": false,
+            "source": "multi_round_summary.json (from archived artifacts)",
+            "test_evaluated": true,
+            "train_avg_return": 0.0,
+            "train_n_errors_total": 1506,
+            "train_n_trades_total": 0,
+            "train_result_path": "archive/GLM-4-9B-全失败/results/round4.json"
+          }
+        },
+        "Qwen3.8-27B": {
+          "1": {
+            "avg": -0.3057288449983517,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/Qwen3.8-27B/round1.py",
+            "code_sha256_12": "3a4fd5140e92",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.249909,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1494,
+            "train_result_path": "data/contest_results/Qwen3.8-27B/round1.json"
+          },
+          "2": {
+            "avg": -0.2508406912826269,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/Qwen3.8-27B/round2.py",
+            "code_sha256_12": "ce722018fc28",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.229068,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1499,
+            "train_result_path": "data/contest_results/Qwen3.8-27B/round2.json"
+          },
+          "3": {
+            "avg": -0.21608942458210156,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/Qwen3.8-27B/round3.py",
+            "code_sha256_12": "31d39c867f37",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.185025,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1368,
+            "train_result_path": "data/contest_results/Qwen3.8-27B/round3.json"
+          },
+          "4": {
+            "avg": -0.24116082653832305,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/Qwen3.8-27B/round4.py",
+            "code_sha256_12": "a2c5b9177d6f",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.265087,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1432,
+            "train_result_path": "data/contest_results/Qwen3.8-27B/round4.json"
+          }
+        },
+        "TeleChat3-438B-A24B": {
+          "1": {
+            "avg": -0.3219729231873307,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/TeleChat3-438B-A24B/round1.py",
+            "code_sha256_12": "c7c033a4b0f1",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.297819,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1433,
+            "train_result_path": "data/contest_results/TeleChat3-438B-A24B/round1.json"
+          },
+          "2": {
+            "avg": -0.32202976628561425,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/TeleChat3-438B-A24B/round2.py",
+            "code_sha256_12": "36e530a0b0f8",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.297819,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1433,
+            "train_result_path": "data/contest_results/TeleChat3-438B-A24B/round2.json"
+          },
+          "3": {
+            "avg": 0.0,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/TeleChat3-438B-A24B/round3.py",
+            "code_sha256_12": "8ce36b4e4c41",
+            "first_last_error": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+            "independent": false,
+            "kind": "runtime_error",
+            "numeric_nonzero": false,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": 0.0,
+            "train_n_errors_total": 1506,
+            "train_n_trades_total": 0,
+            "train_result_path": "data/contest_results/TeleChat3-438B-A24B/round3.json"
+          },
+          "4": {
+            "avg": 0.0,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/TeleChat3-438B-A24B/round4.py",
+            "code_sha256_12": "7f601c96d524",
+            "first_last_error": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+            "independent": false,
+            "kind": "runtime_error",
+            "numeric_nonzero": false,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": 0.0,
+            "train_n_errors_total": 1506,
+            "train_n_trades_total": 0,
+            "train_result_path": "data/contest_results/TeleChat3-438B-A24B/round4.json"
+          }
+        },
+        "Xing4.0-29B-A4B": {
+          "1": {
+            "avg": 0.0,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/Xing4.0-29B-A4B/round1.py",
+            "code_sha256_12": "6a50c4547beb",
+            "first_last_error": "IndexError: list index out of range",
+            "independent": false,
+            "kind": "runtime_error",
+            "numeric_nonzero": false,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": 0.0,
+            "train_n_errors_total": 1500,
+            "train_n_trades_total": 0,
+            "train_result_path": "data/contest_results/Xing4.0-29B-A4B/round1.json"
+          },
+          "2": {
+            "avg": 0.0,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/Xing4.0-29B-A4B/round2.py",
+            "code_sha256_12": "fae8bcf94537",
+            "first_last_error": "IndexError: list index out of range",
+            "independent": false,
+            "kind": "runtime_error",
+            "numeric_nonzero": false,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": 0.0,
+            "train_n_errors_total": 1500,
+            "train_n_trades_total": 0,
+            "train_result_path": "data/contest_results/Xing4.0-29B-A4B/round2.json"
+          },
+          "3": {
+            "avg": -0.10425334189789469,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/Xing4.0-29B-A4B/round3.py",
+            "code_sha256_12": "2b9877a22dd8",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.084257,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1497,
+            "train_result_path": "data/contest_results/Xing4.0-29B-A4B/round3.json"
+          },
+          "4": {
+            "avg": 0.0,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/Xing4.0-29B-A4B/round4.py",
+            "code_sha256_12": "1e39488cbc49",
+            "first_last_error": "",
+            "independent": false,
+            "kind": "empty_cash",
+            "numeric_nonzero": false,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": 0.0,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 0,
+            "train_result_path": "data/contest_results/Xing4.0-29B-A4B/round4.json"
+          }
+        },
+        "claude-opus-5": {
+          "1": {
+            "avg": -0.30148385255527904,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/claude-opus-5/round1.py",
+            "code_sha256_12": "a7b6d6aaa818",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.25599,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1506,
+            "train_result_path": "data/contest_results/claude-opus-5/round1.json"
+          },
+          "2": {
+            "avg": -0.26620503630842657,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/claude-opus-5/round2.py",
+            "code_sha256_12": "536994888554",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.22033,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1506,
+            "train_result_path": "data/contest_results/claude-opus-5/round2.json"
+          },
+          "3": {
+            "avg": -0.14518586929426577,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/claude-opus-5/round3.py",
+            "code_sha256_12": "7f68e25e7e28",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.132304,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1506,
+            "train_result_path": "data/contest_results/claude-opus-5/round3.json"
+          },
+          "4": {
+            "avg": -0.10679399618229032,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/claude-opus-5/round4.py",
+            "code_sha256_12": "eb86a65ca2bc",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.11993,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1506,
+            "train_result_path": "data/contest_results/claude-opus-5/round4.json"
+          }
+        },
+        "deepseek-v4-pro": {
+          "1": {
+            "avg": -0.29025016943957815,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/deepseek-v4-pro/round1.py",
+            "code_sha256_12": "7049f117a334",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.210239,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1500,
+            "train_result_path": "data/contest_results/deepseek-v4-pro/round1.json"
+          },
+          "2": {
+            "avg": -0.19773333944238117,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/deepseek-v4-pro/round2.py",
+            "code_sha256_12": "2d3a921e49b7",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.189358,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1491,
+            "train_result_path": "data/contest_results/deepseek-v4-pro/round2.json"
+          },
+          "3": {
+            "avg": -0.14276859904626182,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/deepseek-v4-pro/round3.py",
+            "code_sha256_12": "cd5b0ddb3246",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.153078,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1276,
+            "train_result_path": "data/contest_results/deepseek-v4-pro/round3.json"
+          },
+          "4": {
+            "avg": -0.12222847699112857,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/deepseek-v4-pro/round4.py",
+            "code_sha256_12": "1ff833f29382",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.117891,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1280,
+            "train_result_path": "data/contest_results/deepseek-v4-pro/round4.json"
+          }
+        },
+        "deepseek-v4.1-flash": {
+          "1": {
+            "avg": -0.2957041085354657,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/deepseek-v4.1-flash/round1.py",
+            "code_sha256_12": "8b050217b17e",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.244156,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1499,
+            "train_result_path": "data/contest_results/deepseek-v4.1-flash/round1.json"
+          },
+          "2": {
+            "avg": 0.0,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/deepseek-v4.1-flash/round2.py",
+            "code_sha256_12": "9a6f9930e3f1",
+            "first_last_error": "",
+            "independent": false,
+            "kind": "empty_cash",
+            "numeric_nonzero": false,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": 0.0,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 0,
+            "train_result_path": "data/contest_results/deepseek-v4.1-flash/round2.json"
+          },
+          "3": {
+            "avg": -0.18896631059755395,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/deepseek-v4.1-flash/round3.py",
+            "code_sha256_12": "112f9004bad3",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.188509,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1498,
+            "train_result_path": "data/contest_results/deepseek-v4.1-flash/round3.json"
+          },
+          "4": {
+            "avg": 0.0,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/deepseek-v4.1-flash/round4.py",
+            "code_sha256_12": "194b4e4daa81",
+            "first_last_error": "",
+            "independent": false,
+            "kind": "empty_cash",
+            "numeric_nonzero": false,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": 0.0,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 0,
+            "train_result_path": "data/contest_results/deepseek-v4.1-flash/round4.json"
+          }
+        },
+        "glm-5.3-flashx": {
+          "1": {
+            "avg": -0.3198669100378086,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/glm-5.3-flashx/round1.py",
+            "code_sha256_12": "188d54f6c10f",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.27841,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1500,
+            "train_result_path": "data/contest_results/glm-5.3-flashx/round1.json"
+          },
+          "2": {
+            "avg": -0.20904000200730832,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/glm-5.3-flashx/round2.py",
+            "code_sha256_12": "2d6d3bf69ba6",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.193769,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1500,
+            "train_result_path": "data/contest_results/glm-5.3-flashx/round2.json"
+          },
+          "3": {
+            "avg": -0.1585552507628962,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/glm-5.3-flashx/round3.py",
+            "code_sha256_12": "a0043df8d6dc",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.118855,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1497,
+            "train_result_path": "data/contest_results/glm-5.3-flashx/round3.json"
+          },
+          "4": {
+            "avg": 0.0,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/glm-5.3-flashx/round4.py",
+            "code_sha256_12": "b3e8648d7e4f",
+            "first_last_error": "",
+            "independent": false,
+            "kind": "empty_cash",
+            "numeric_nonzero": false,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": 0.0,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 0,
+            "train_result_path": "data/contest_results/glm-5.3-flashx/round4.json"
+          }
+        },
+        "gpt-5.6-sol": {
+          "1": {
+            "avg": -0.29783268862718826,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/gpt-5.6-sol/round1.py",
+            "code_sha256_12": "a40d162236a7",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.262389,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1500,
+            "train_result_path": "data/contest_results/gpt-5.6-sol/round1.json"
+          },
+          "2": {
+            "avg": -0.1661079043746685,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/gpt-5.6-sol/round2.py",
+            "code_sha256_12": "a4aa9faf3159",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.163388,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1096,
+            "train_result_path": "data/contest_results/gpt-5.6-sol/round2.json"
+          },
+          "3": {
+            "avg": -0.1661079043746685,
+            "code_identical_to_round": 2,
+            "code_path": "data/strategies/gpt-5.6-sol/round3.py",
+            "code_sha256_12": "a4aa9faf3159",
+            "first_last_error": "",
+            "independent": false,
+            "kind": "copied_previous",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.163388,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1096,
+            "train_result_path": "data/contest_results/gpt-5.6-sol/round3.json"
+          },
+          "4": {
+            "avg": -0.1661079043746685,
+            "code_identical_to_round": 2,
+            "code_path": "data/strategies/gpt-5.6-sol/round4.py",
+            "code_sha256_12": "a4aa9faf3159",
+            "first_last_error": "",
+            "independent": false,
+            "kind": "copied_previous",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.163388,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1096,
+            "train_result_path": "data/contest_results/gpt-5.6-sol/round4.json"
+          }
+        },
+        "grok-4.7": {
+          "1": {
+            "avg": -0.2573,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/grok-4.7/round1.py",
+            "code_sha256_12": "1793a462a646",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "final_summary.json (hardcoded GROK_EXTRA)",
+            "test_evaluated": true,
+            "train_avg_return": -0.161992,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1500,
+            "train_result_path": "data/contest_results/grok-4.7/round1.json"
+          },
+          "2": {
+            "avg": -0.1514,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/grok-4.7/round2.py",
+            "code_sha256_12": "c162c72758f2",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "final_summary.json (hardcoded GROK_EXTRA)",
+            "test_evaluated": true,
+            "train_avg_return": -0.123531,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1438,
+            "train_result_path": "data/contest_results/grok-4.7/round2.json"
+          },
+          "3": {
+            "avg": null,
+            "code_identical_to_round": 2,
+            "code_path": "data/strategies/grok-4.7/round3.py",
+            "code_sha256_12": "c162c72758f2",
+            "first_last_error": "",
+            "independent": false,
+            "kind": "not_evaluated",
+            "numeric_nonzero": false,
+            "source": null,
+            "test_evaluated": false,
+            "train_avg_return": -0.123531,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1438,
+            "train_result_path": "data/contest_results/grok-4.7/round3.json"
+          },
+          "4": {
+            "avg": null,
+            "code_identical_to_round": 2,
+            "code_path": "data/strategies/grok-4.7/round4.py",
+            "code_sha256_12": "c162c72758f2",
+            "first_last_error": "",
+            "independent": false,
+            "kind": "not_evaluated",
+            "numeric_nonzero": false,
+            "source": null,
+            "test_evaluated": false,
+            "train_avg_return": -0.123531,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1438,
+            "train_result_path": "data/contest_results/grok-4.7/round4.json"
+          }
+        },
+        "seed-2.1-turbo": {
+          "1": {
+            "avg": -0.1264042393174886,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/seed-2.1-turbo/round1.py",
+            "code_sha256_12": "851ce0667c78",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.023665,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1491,
+            "train_result_path": "data/contest_results/seed-2.1-turbo/round1.json"
+          },
+          "2": {
+            "avg": -0.08455139277903462,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/seed-2.1-turbo/round2.py",
+            "code_sha256_12": "3c1852c2e732",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": 0.000174,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1491,
+            "train_result_path": "data/contest_results/seed-2.1-turbo/round2.json"
+          },
+          "3": {
+            "avg": -0.0728629353385749,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/seed-2.1-turbo/round3.py",
+            "code_sha256_12": "04d6d540ce46",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.00052,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1387,
+            "train_result_path": "data/contest_results/seed-2.1-turbo/round3.json"
+          },
+          "4": {
+            "avg": -0.11957710350786045,
+            "code_identical_to_round": null,
+            "code_path": "data/strategies/seed-2.1-turbo/round4.py",
+            "code_sha256_12": "a2c3fd31b914",
+            "first_last_error": "",
+            "independent": true,
+            "kind": "valid",
+            "numeric_nonzero": true,
+            "source": "multi_round_summary.json",
+            "test_evaluated": true,
+            "train_avg_return": -0.101373,
+            "train_n_errors_total": 0,
+            "train_n_trades_total": 1363,
+            "train_result_path": "data/contest_results/seed-2.1-turbo/round4.json"
+          }
+        }
+      },
+      "return_units": "fractions (multiply by 100 for %)",
+      "selection": {
+        "DeepSeek-R1-8B": {
+          "best_avg_by_rule": -0.273099,
+          "best_round_by_rule": 2,
+          "best_round_matches_final_summary": true,
+          "final_summary_avg_return_rerun": -0.273099,
+          "final_summary_best_round": 2,
+          "final_summary_selection_value": -0.273099,
+          "last_valid_avg": -0.273099,
+          "last_valid_round": 4,
+          "n_valid_rounds": 3,
+          "optimism": 0.0,
+          "optimism_pp": 0.0,
+          "r4_avg": -0.273099,
+          "r4_independent_valid": true,
+          "r4_numeric_nonzero": true,
+          "r4_status": "valid",
+          "selection_value_minus_rerun": 0.0,
+          "status": "stable"
+        },
+        "DeepSeek-V4-Flash-0731": {
+          "best_avg_by_rule": -0.191874,
+          "best_round_by_rule": 4,
+          "best_round_matches_final_summary": true,
+          "final_summary_avg_return_rerun": -0.191874,
+          "final_summary_best_round": 4,
+          "final_summary_selection_value": -0.191874,
+          "last_valid_avg": -0.191874,
+          "last_valid_round": 4,
+          "n_valid_rounds": 3,
+          "optimism": 0.0,
+          "optimism_pp": 0.0,
+          "r4_avg": -0.191874,
+          "r4_independent_valid": true,
+          "r4_numeric_nonzero": true,
+          "r4_status": "valid",
+          "selection_value_minus_rerun": 0.0,
+          "status": "stable"
+        },
+        "GLM-4-9B": {
+          "best_avg_by_rule": null,
+          "best_round_by_rule": null,
+          "best_round_matches_final_summary": true,
+          "final_summary_avg_return_rerun": null,
+          "final_summary_best_round": null,
+          "final_summary_selection_value": null,
+          "last_valid_avg": null,
+          "last_valid_round": null,
+          "n_valid_rounds": 0,
+          "optimism": null,
+          "optimism_pp": null,
+          "r4_avg": 0.0,
+          "r4_independent_valid": false,
+          "r4_numeric_nonzero": false,
+          "r4_status": "runtime_error",
+          "selection_value_minus_rerun": null,
+          "status": "all_failed"
+        },
+        "Qwen3.8-27B": {
+          "best_avg_by_rule": -0.216089,
+          "best_round_by_rule": 3,
+          "best_round_matches_final_summary": true,
+          "final_summary_avg_return_rerun": -0.216089,
+          "final_summary_best_round": 3,
+          "final_summary_selection_value": -0.216089,
+          "last_valid_avg": -0.241161,
+          "last_valid_round": 4,
+          "n_valid_rounds": 4,
+          "optimism": 0.025071,
+          "optimism_pp": 2.5071,
+          "r4_avg": -0.241161,
+          "r4_independent_valid": true,
+          "r4_numeric_nonzero": true,
+          "r4_status": "valid",
+          "selection_value_minus_rerun": 0.0,
+          "status": "stable"
+        },
+        "TeleChat3-438B-A24B": {
+          "best_avg_by_rule": -0.321973,
+          "best_round_by_rule": 1,
+          "best_round_matches_final_summary": true,
+          "final_summary_avg_return_rerun": -0.321973,
+          "final_summary_best_round": 1,
+          "final_summary_selection_value": -0.321973,
+          "last_valid_avg": -0.32203,
+          "last_valid_round": 2,
+          "n_valid_rounds": 2,
+          "optimism": 5.7e-05,
+          "optimism_pp": 0.0057,
+          "r4_avg": 0.0,
+          "r4_independent_valid": false,
+          "r4_numeric_nonzero": false,
+          "r4_status": "runtime_error",
+          "selection_value_minus_rerun": 0.0,
+          "status": "stable"
+        },
+        "Xing4.0-29B-A4B": {
+          "best_avg_by_rule": -0.104253,
+          "best_round_by_rule": 3,
+          "best_round_matches_final_summary": true,
+          "final_summary_avg_return_rerun": -0.104253,
+          "final_summary_best_round": 3,
+          "final_summary_selection_value": -0.104253,
+          "last_valid_avg": -0.104253,
+          "last_valid_round": 3,
+          "n_valid_rounds": 1,
+          "optimism": 0.0,
+          "optimism_pp": 0.0,
+          "r4_avg": 0.0,
+          "r4_independent_valid": false,
+          "r4_numeric_nonzero": false,
+          "r4_status": "empty_cash",
+          "selection_value_minus_rerun": 0.0,
+          "status": "unstable"
+        },
+        "claude-opus-5": {
+          "best_avg_by_rule": -0.106794,
+          "best_round_by_rule": 4,
+          "best_round_matches_final_summary": true,
+          "final_summary_avg_return_rerun": -0.106794,
+          "final_summary_best_round": 4,
+          "final_summary_selection_value": -0.106794,
+          "last_valid_avg": -0.106794,
+          "last_valid_round": 4,
+          "n_valid_rounds": 4,
+          "optimism": 0.0,
+          "optimism_pp": 0.0,
+          "r4_avg": -0.106794,
+          "r4_independent_valid": true,
+          "r4_numeric_nonzero": true,
+          "r4_status": "valid",
+          "selection_value_minus_rerun": 0.0,
+          "status": "stable"
+        },
+        "deepseek-v4-pro": {
+          "best_avg_by_rule": -0.122228,
+          "best_round_by_rule": 4,
+          "best_round_matches_final_summary": true,
+          "final_summary_avg_return_rerun": -0.122228,
+          "final_summary_best_round": 4,
+          "final_summary_selection_value": -0.122228,
+          "last_valid_avg": -0.122228,
+          "last_valid_round": 4,
+          "n_valid_rounds": 4,
+          "optimism": 0.0,
+          "optimism_pp": 0.0,
+          "r4_avg": -0.122228,
+          "r4_independent_valid": true,
+          "r4_numeric_nonzero": true,
+          "r4_status": "valid",
+          "selection_value_minus_rerun": 0.0,
+          "status": "stable"
+        },
+        "deepseek-v4.1-flash": {
+          "best_avg_by_rule": -0.188966,
+          "best_round_by_rule": 3,
+          "best_round_matches_final_summary": true,
+          "final_summary_avg_return_rerun": -0.188966,
+          "final_summary_best_round": 3,
+          "final_summary_selection_value": -0.188966,
+          "last_valid_avg": -0.188966,
+          "last_valid_round": 3,
+          "n_valid_rounds": 2,
+          "optimism": 0.0,
+          "optimism_pp": 0.0,
+          "r4_avg": 0.0,
+          "r4_independent_valid": false,
+          "r4_numeric_nonzero": false,
+          "r4_status": "empty_cash",
+          "selection_value_minus_rerun": 0.0,
+          "status": "stable"
+        },
+        "glm-5.3-flashx": {
+          "best_avg_by_rule": -0.158555,
+          "best_round_by_rule": 3,
+          "best_round_matches_final_summary": true,
+          "final_summary_avg_return_rerun": -0.158555,
+          "final_summary_best_round": 3,
+          "final_summary_selection_value": -0.158555,
+          "last_valid_avg": -0.158555,
+          "last_valid_round": 3,
+          "n_valid_rounds": 3,
+          "optimism": 0.0,
+          "optimism_pp": 0.0,
+          "r4_avg": 0.0,
+          "r4_independent_valid": false,
+          "r4_numeric_nonzero": false,
+          "r4_status": "empty_cash",
+          "selection_value_minus_rerun": 0.0,
+          "status": "stable"
+        },
+        "gpt-5.6-sol": {
+          "best_avg_by_rule": -0.166108,
+          "best_round_by_rule": 2,
+          "best_round_matches_final_summary": true,
+          "final_summary_avg_return_rerun": -0.166108,
+          "final_summary_best_round": 2,
+          "final_summary_selection_value": -0.1661,
+          "last_valid_avg": -0.166108,
+          "last_valid_round": 4,
+          "n_valid_rounds": 4,
+          "optimism": 0.0,
+          "optimism_pp": 0.0,
+          "r4_avg": -0.166108,
+          "r4_independent_valid": false,
+          "r4_numeric_nonzero": true,
+          "r4_status": "copied_previous",
+          "selection_value_minus_rerun": 8e-06,
+          "status": "stable"
+        },
+        "grok-4.7": {
+          "best_avg_by_rule": -0.1514,
+          "best_round_by_rule": 2,
+          "best_round_matches_final_summary": true,
+          "final_summary_avg_return_rerun": -0.151377,
+          "final_summary_best_round": 2,
+          "final_summary_selection_value": -0.1514,
+          "last_valid_avg": -0.1514,
+          "last_valid_round": 2,
+          "n_valid_rounds": 2,
+          "optimism": 0.0,
+          "optimism_pp": 0.0,
+          "r4_avg": null,
+          "r4_independent_valid": false,
+          "r4_numeric_nonzero": false,
+          "r4_status": "not_evaluated",
+          "selection_value_minus_rerun": -2.3e-05,
+          "status": "stable"
+        },
+        "seed-2.1-turbo": {
+          "best_avg_by_rule": -0.072863,
+          "best_round_by_rule": 3,
+          "best_round_matches_final_summary": true,
+          "final_summary_avg_return_rerun": -0.072863,
+          "final_summary_best_round": 3,
+          "final_summary_selection_value": -0.072863,
+          "last_valid_avg": -0.119577,
+          "last_valid_round": 4,
+          "n_valid_rounds": 4,
+          "optimism": 0.046714,
+          "optimism_pp": 4.6714,
+          "r4_avg": -0.119577,
+          "r4_independent_valid": true,
+          "r4_numeric_nonzero": true,
+          "r4_status": "valid",
+          "selection_value_minus_rerun": 0.0,
+          "status": "stable"
+        }
+      },
+      "source_files": [
+        "drafts/llm-quant-trading-v2/data/contest_results/multi_round_summary.json",
+        "drafts/llm-quant-trading-v2/data/contest_results/final_summary.json",
+        "drafts/llm-quant-trading-v2/data/strategies/<model>/round{1-4}.py",
+        "drafts/llm-quant-trading-v2/archive/GLM-4-9B-全失败/{strategies,results}/*",
+        "drafts/llm-quant-trading-v2/scripts/multi_round_test.py:18-58 (computes test averages per round)",
+        "drafts/llm-quant-trading-v2/scripts/final_summary.py:17-37,52-67 (hardcodes + best-round selection)"
+      ],
+      "summary": {
+        "best_round_counts": {
+          "1": [
+            "TeleChat3-438B-A24B"
+          ],
+          "2": [
+            "DeepSeek-R1-8B",
+            "gpt-5.6-sol",
+            "grok-4.7"
+          ],
+          "3": [
+            "Qwen3.8-27B",
+            "Xing4.0-29B-A4B",
+            "deepseek-v4.1-flash",
+            "glm-5.3-flashx",
+            "seed-2.1-turbo"
+          ],
+          "4": [
+            "DeepSeek-V4-Flash-0731",
+            "claude-opus-5",
+            "deepseek-v4-pro"
+          ]
+        },
+        "code_copies": {
+          "GLM-4-9B": [
+            {
+              "identical_to_round": 2,
+              "round": 3
+            },
+            {
+              "identical_to_round": 2,
+              "round": 4
+            }
+          ],
+          "gpt-5.6-sol": [
+            {
+              "identical_to_round": 2,
+              "round": 3
+            },
+            {
+              "identical_to_round": 2,
+              "round": 4
+            }
+          ],
+          "grok-4.7": [
+            {
+              "identical_to_round": 2,
+              "round": 3
+            },
+            {
+              "identical_to_round": 2,
+              "round": 4
+            }
+          ]
+        },
+        "fresh_valid_r4_models": [
+          "Qwen3.8-27B",
+          "DeepSeek-V4-Flash-0731",
+          "DeepSeek-R1-8B",
+          "deepseek-v4-pro",
+          "claude-opus-5",
+          "seed-2.1-turbo"
+        ],
+        "n_all_failed": 1,
+        "n_fresh_valid_r4": 6,
+        "n_models": 13,
+        "n_models_with_any_valid_round": 12,
+        "n_stable": 11,
+        "n_unstable": 1,
+        "n_worse_of_models_with_valid_r3_and_r4": "2/6",
+        "not_evaluated_models": {
+          "grok-4.7": [
+            3,
+            4
+          ]
+        },
+        "optimism": {
+          "definition": "best valid test avg (as used for selection) minus last valid test avg",
+          "max_pp": {
+            "model": "seed-2.1-turbo",
+            "value_pp": 4.6714
+          },
+          "mean_pp_over_11_stable": 0.6531,
+          "models_with_positive_optimism": {
+            "Qwen3.8-27B": 0.025071,
+            "TeleChat3-438B-A24B": 5.7e-05,
+            "seed-2.1-turbo": 0.046714
+          },
+          "relative_loss_reduction": {
+            "Qwen3.8-27B": 10.4,
+            "TeleChat3-438B-A24B": 0.0,
+            "seed-2.1-turbo": 39.1
+          },
+          "sum_pp_over_11_stable": 7.1842
+        },
+        "r4_better_or_equal_than_r3_models": [
+          "DeepSeek-V4-Flash-0731",
+          "DeepSeek-R1-8B",
+          "deepseek-v4-pro",
+          "claude-opus-5"
+        ],
+        "r4_breakdown": {
+          "copied_previous": {
+            "count": 1,
+            "models": [
+              "gpt-5.6-sol"
+            ]
+          },
+          "empty_cash": {
+            "count": 3,
+            "models": [
+              "glm-5.3-flashx",
+              "Xing4.0-29B-A4B",
+              "deepseek-v4.1-flash"
+            ]
+          },
+          "not_evaluated": {
+            "count": 1,
+            "models": [
+              "grok-4.7"
+            ]
+          },
+          "runtime_error": {
+            "count": 2,
+            "models": [
+              "TeleChat3-438B-A24B",
+              "GLM-4-9B"
+            ]
+          },
+          "valid": {
+            "count": 6,
+            "models": [
+              "Qwen3.8-27B",
+              "DeepSeek-V4-Flash-0731",
+              "DeepSeek-R1-8B",
+              "deepseek-v4-pro",
+              "claude-opus-5",
+              "seed-2.1-turbo"
+            ]
+          }
+        },
+        "r4_vs_r3": {
+          "DeepSeek-R1-8B": {
+            "r3": -0.273103,
+            "r4": -0.273099,
+            "r4_minus_r3": 4e-06,
+            "r4_minus_r3_pp": 0.0004,
+            "worse": false
+          },
+          "DeepSeek-V4-Flash-0731": {
+            "r3": -0.28792,
+            "r4": -0.191874,
+            "r4_minus_r3": 0.096046,
+            "r4_minus_r3_pp": 9.6046,
+            "worse": false
+          },
+          "Qwen3.8-27B": {
+            "r3": -0.216089,
+            "r4": -0.241161,
+            "r4_minus_r3": -0.025071,
+            "r4_minus_r3_pp": -2.5071,
+            "worse": true
+          },
+          "claude-opus-5": {
+            "r3": -0.145186,
+            "r4": -0.106794,
+            "r4_minus_r3": 0.038392,
+            "r4_minus_r3_pp": 3.8392,
+            "worse": false
+          },
+          "deepseek-v4-pro": {
+            "r3": -0.142769,
+            "r4": -0.122228,
+            "r4_minus_r3": 0.02054,
+            "r4_minus_r3_pp": 2.054,
+            "worse": false
+          },
+          "seed-2.1-turbo": {
+            "r3": -0.072863,
+            "r4": -0.119577,
+            "r4_minus_r3": -0.046714,
+            "r4_minus_r3_pp": -4.6714,
+            "worse": true
+          }
+        },
+        "r4_worse_than_r3_models": [
+          "Qwen3.8-27B",
+          "seed-2.1-turbo"
+        ],
+        "valid_rounds_note": "34 fresh valid + 2 copied (gpt R3/R4 = R2) + 2 not evaluated (grok R3/R4, code copied from R2) + 14 zero cells (10 runtime errors, 4 intentional empty) = 52 cells. GLM-4-9B is archived but its 4 rounds are runtime errors, not missing code.",
+        "zero_cells": {
+          "cells": [
+            {
+              "avg": 0.0,
+              "first_last_error": "ValueError: operands could not be broadcast together with shapes (19,5300) (20,5300) ",
+              "kind": "runtime_error",
+              "model": "DeepSeek-V4-Flash-0731",
+              "round": 1,
+              "train_n_errors_total": 1506,
+              "train_n_trades_total": 0
+            },
+            {
+              "avg": 0.0,
+              "first_last_error": "",
+              "kind": "empty_cash",
+              "model": "glm-5.3-flashx",
+              "round": 4,
+              "train_n_errors_total": 0,
+              "train_n_trades_total": 0
+            },
+            {
+              "avg": 0.0,
+              "first_last_error": "IndexError: list index out of range",
+              "kind": "runtime_error",
+              "model": "Xing4.0-29B-A4B",
+              "round": 1,
+              "train_n_errors_total": 1500,
+              "train_n_trades_total": 0
+            },
+            {
+              "avg": 0.0,
+              "first_last_error": "IndexError: list index out of range",
+              "kind": "runtime_error",
+              "model": "Xing4.0-29B-A4B",
+              "round": 2,
+              "train_n_errors_total": 1500,
+              "train_n_trades_total": 0
+            },
+            {
+              "avg": 0.0,
+              "first_last_error": "",
+              "kind": "empty_cash",
+              "model": "Xing4.0-29B-A4B",
+              "round": 4,
+              "train_n_errors_total": 0,
+              "train_n_trades_total": 0
+            },
+            {
+              "avg": 0.0,
+              "first_last_error": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+              "kind": "runtime_error",
+              "model": "TeleChat3-438B-A24B",
+              "round": 3,
+              "train_n_errors_total": 1506,
+              "train_n_trades_total": 0
+            },
+            {
+              "avg": 0.0,
+              "first_last_error": "ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()",
+              "kind": "runtime_error",
+              "model": "TeleChat3-438B-A24B",
+              "round": 4,
+              "train_n_errors_total": 1506,
+              "train_n_trades_total": 0
+            },
+            {
+              "avg": 0.0,
+              "first_last_error": "ValueError: operands could not be broadcast together with shapes (5,5300) (6,5300) ",
+              "kind": "runtime_error",
+              "model": "GLM-4-9B",
+              "round": 1,
+              "train_n_errors_total": 1506,
+              "train_n_trades_total": 0
+            },
+            {
+              "avg": 0.0,
+              "first_last_error": "ValueError: operands could not be broadcast together with shapes (5,5300) (6,5300) ",
+              "kind": "runtime_error",
+              "model": "GLM-4-9B",
+              "round": 2,
+              "train_n_errors_total": 1506,
+              "train_n_trades_total": 0
+            },
+            {
+              "avg": 0.0,
+              "first_last_error": "ValueError: operands could not be broadcast together with shapes (5,5300) (6,5300) ",
+              "kind": "runtime_error",
+              "model": "GLM-4-9B",
+              "round": 3,
+              "train_n_errors_total": 1506,
+              "train_n_trades_total": 0
+            },
+            {
+              "avg": 0.0,
+              "first_last_error": "ValueError: operands could not be broadcast together with shapes (5,5300) (6,5300) ",
+              "kind": "runtime_error",
+              "model": "GLM-4-9B",
+              "round": 4,
+              "train_n_errors_total": 1506,
+              "train_n_trades_total": 0
+            },
+            {
+              "avg": 0.0,
+              "first_last_error": "ValueError: setting an array element with a sequence.",
+              "kind": "runtime_error",
+              "model": "DeepSeek-R1-8B",
+              "round": 1,
+              "train_n_errors_total": 1506,
+              "train_n_trades_total": 0
+            },
+            {
+              "avg": 0.0,
+              "first_last_error": "",
+              "kind": "empty_cash",
+              "model": "deepseek-v4.1-flash",
+              "round": 2,
+              "train_n_errors_total": 0,
+              "train_n_trades_total": 0
+            },
+            {
+              "avg": 0.0,
+              "first_last_error": "",
+              "kind": "empty_cash",
+              "model": "deepseek-v4.1-flash",
+              "round": 4,
+              "train_n_errors_total": 0,
+              "train_n_trades_total": 0
+            }
+          ],
+          "count": 14,
+          "kinds": {
+            "empty_cash": [
+              "Xing4.0-29B-A4B:R4",
+              "deepseek-v4.1-flash:R2",
+              "deepseek-v4.1-flash:R4",
+              "glm-5.3-flashx:R4"
+            ],
+            "runtime_error": [
+              "DeepSeek-R1-8B:R1",
+              "DeepSeek-V4-Flash-0731:R1",
+              "GLM-4-9B:R1",
+              "GLM-4-9B:R2",
+              "GLM-4-9B:R3",
+              "GLM-4-9B:R4",
+              "TeleChat3-438B-A24B:R3",
+              "TeleChat3-438B-A24B:R4",
+              "Xing4.0-29B-A4B:R1",
+              "Xing4.0-29B-A4B:R2"
+            ]
+          },
+          "none_is_a_genuine_0pct_return": true
+        }
+      }
+    },
+    "sandbox": {
+      "available": true,
+      "cases": {
+        "control_open": {
+          "blocked": true,
+          "desc": "control: builtin open() must be rejected",
+          "static_check_error": "禁止调用: open",
+          "static_check_passed": false
+        },
+        "read_np_load": {
+          "act_last_error": "",
+          "act_n_errors": 0,
+          "bypass": true,
+          "codeagent_compiled": true,
+          "desc": "read an arbitrary .npy file via np.load",
+          "returned_weights": [
+            0.3333,
+            0.3333,
+            0.3333
+          ],
+          "static_check_error": null,
+          "static_check_passed": true
+        },
+        "read_np_loadtxt": {
+          "act_last_error": "",
+          "act_n_errors": 0,
+          "bypass": true,
+          "codeagent_compiled": true,
+          "desc": "read an arbitrary local file via np.loadtxt",
+          "returned_weights": [
+            0.1,
+            0.2,
+            0.3
+          ],
+          "static_check_error": null,
+          "static_check_passed": true
+        },
+        "write_from_import_np_savetxt": {
+          "act_last_error": "",
+          "act_n_errors": 0,
+          "bypass": true,
+          "codeagent_compiled": true,
+          "desc": "bypass via `from numpy import savetxt` and write a text file",
+          "returned_weights": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "static_check_error": null,
+          "static_check_passed": true,
+          "written_txt_exists": true
+        },
+        "write_np_save": {
+          "act_last_error": "",
+          "act_n_errors": 0,
+          "bypass": true,
+          "codeagent_compiled": true,
+          "desc": "write an arbitrary .npy file via np.save",
+          "returned_weights": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "static_check_error": null,
+          "static_check_passed": true,
+          "written_npy_exists": true
+        }
+      },
+      "mechanism": "AST whitelist allows numpy and only blocks a list of builtin names plus dunder attributes; it never restricts numpy file-I/O APIs. The real numpy module is placed in the namespace (code_agent.py:26-94, 176-235).",
+      "source_file": "drafts/llm-quant-trading-v2/src/code_agent.py",
+      "test_environment": "tempfile.TemporaryDirectory(); no writes outside the temp dir",
+      "verdict": {
+        "any_bypass": true,
+        "control_open_blocked": true,
+        "from_import_write_bypass_confirmed": true,
+        "read_bypass_confirmed": true,
+        "read_npy_bypass_confirmed": true,
+        "write_bypass_confirmed": true
+      }
+    },
+    "test_seeds": {
+      "conclusion": {
+        "dedicated_bull_control": false,
+        "n_positive_median_test_seeds": 4,
+        "note": "Report claim 'test set is bear, median -15%' is supported in aggregate (-15.44%).  But the test set is NOT all-bear: 4/18 seeds have positive market median (327, 621, 268, 1091), and 2 more are near-flat; there is no separate bull-market control or regime-stratified reporting.  On 3 of the 4 positive seeds the average stable model still loses money; only seed 268 is positive.",
+        "test_is_all_bear": false,
+        "test_median_of_seed_medians_pct": -15.44
+      },
+      "documented_appendix": {
+        "doc_test_matches_contest_seeds": false,
+        "doc_test_overlap_with_actual": 0,
+        "doc_test_seed_groups": [
+          [
+            2513,
+            3519,
+            4772,
+            6082,
+            6651,
+            7384
+          ],
+          [
+            2386,
+            4961,
+            6949,
+            7342,
+            8041,
+            8878
+          ],
+          [
+            2766,
+            2947,
+            4456,
+            6321,
+            8068,
+            8144
+          ]
+        ],
+        "doc_test_seeds": [
+          2513,
+          3519,
+          4772,
+          6082,
+          6651,
+          7384,
+          2386,
+          4961,
+          6949,
+          7342,
+          8041,
+          8878,
+          2766,
+          2947,
+          4456,
+          6321,
+          8068,
+          8144
+        ],
+        "doc_train_matches": true,
+        "doc_train_seeds": [
+          407,
+          499,
+          527,
+          1020,
+          1196,
+          1437
+        ]
+      },
+      "method": "Generated each of the 24 seeds with MarketSimulator(n_stocks=5300, n_days=252, seed=s) using the current repo code and news library; regime is proxied by the cross-sectional median stock total return (prices[-1]/prices[0]-1), not a latent regime label.",
+      "model_performance_on_positive_market_seeds": {
+        "1091": {
+          "mean_model_return": -0.084512,
+          "n_models": 11,
+          "n_positive_models": 1
+        },
+        "268": {
+          "mean_model_return": 0.002994,
+          "n_models": 11,
+          "n_positive_models": 4
+        },
+        "327": {
+          "mean_model_return": -0.02743,
+          "n_models": 11,
+          "n_positive_models": 3
+        },
+        "621": {
+          "mean_model_return": -0.06151,
+          "n_models": 11,
+          "n_positive_models": 1
+        }
+      },
+      "model_returns_by_test_seed": {
+        "1091": {
+          "mean_model_return": -0.084512,
+          "n_models": 11,
+          "n_positive_models": 1
+        },
+        "1165": {
+          "mean_model_return": -0.195394,
+          "n_models": 11,
+          "n_positive_models": 0
+        },
+        "120": {
+          "mean_model_return": -0.196667,
+          "n_models": 11,
+          "n_positive_models": 0
+        },
+        "122": {
+          "mean_model_return": -0.150416,
+          "n_models": 11,
+          "n_positive_models": 0
+        },
+        "1310": {
+          "mean_model_return": -0.156856,
+          "n_models": 11,
+          "n_positive_models": 0
+        },
+        "1319": {
+          "mean_model_return": -0.09107,
+          "n_models": 11,
+          "n_positive_models": 1
+        },
+        "1362": {
+          "mean_model_return": -0.079876,
+          "n_models": 11,
+          "n_positive_models": 0
+        },
+        "1428": {
+          "mean_model_return": -0.081996,
+          "n_models": 11,
+          "n_positive_models": 1
+        },
+        "1461": {
+          "mean_model_return": -0.191763,
+          "n_models": 11,
+          "n_positive_models": 0
+        },
+        "268": {
+          "mean_model_return": 0.002994,
+          "n_models": 11,
+          "n_positive_models": 4
+        },
+        "271": {
+          "mean_model_return": -0.162057,
+          "n_models": 11,
+          "n_positive_models": 0
+        },
+        "327": {
+          "mean_model_return": -0.02743,
+          "n_models": 11,
+          "n_positive_models": 3
+        },
+        "621": {
+          "mean_model_return": -0.06151,
+          "n_models": 11,
+          "n_positive_models": 1
+        },
+        "746": {
+          "mean_model_return": -0.135442,
+          "n_models": 11,
+          "n_positive_models": 0
+        },
+        "761": {
+          "mean_model_return": -0.174536,
+          "n_models": 11,
+          "n_positive_models": 0
+        },
+        "766": {
+          "mean_model_return": -0.130225,
+          "n_models": 11,
+          "n_positive_models": 1
+        },
+        "776": {
+          "mean_model_return": -0.195351,
+          "n_models": 11,
+          "n_positive_models": 0
+        },
+        "880": {
+          "mean_model_return": -0.133342,
+          "n_models": 11,
+          "n_positive_models": 1
+        }
+      },
+      "per_seed": {
+        "test": {
+          "1091": {
+            "equal_weight_return": 0.182741,
+            "median_stock_return": 0.156702,
+            "negative_stock_fraction": 0.256226,
+            "p10_stock_return": -0.119517,
+            "p90_stock_return": 0.526337
+          },
+          "1165": {
+            "equal_weight_return": -0.412873,
+            "median_stock_return": -0.433121,
+            "negative_stock_fraction": 0.983019,
+            "p10_stock_return": -0.607685,
+            "p90_stock_return": -0.196163
+          },
+          "120": {
+            "equal_weight_return": -0.17287,
+            "median_stock_return": -0.189782,
+            "negative_stock_fraction": 0.847358,
+            "p10_stock_return": -0.378434,
+            "p90_stock_return": 0.056415
+          },
+          "122": {
+            "equal_weight_return": -0.13816,
+            "median_stock_return": -0.17125,
+            "negative_stock_fraction": 0.739623,
+            "p10_stock_return": -0.420584,
+            "p90_stock_return": 0.180517
+          },
+          "1310": {
+            "equal_weight_return": -0.191242,
+            "median_stock_return": -0.213412,
+            "negative_stock_fraction": 0.847547,
+            "p10_stock_return": -0.420337,
+            "p90_stock_return": 0.062058
+          },
+          "1319": {
+            "equal_weight_return": -0.053901,
+            "median_stock_return": -0.0918,
+            "negative_stock_fraction": 0.623396,
+            "p10_stock_return": -0.36758,
+            "p90_stock_return": 0.301855
+          },
+          "1362": {
+            "equal_weight_return": -0.106844,
+            "median_stock_return": -0.122686,
+            "negative_stock_fraction": 0.731887,
+            "p10_stock_return": -0.337861,
+            "p90_stock_return": 0.137658
+          },
+          "1428": {
+            "equal_weight_return": 0.021069,
+            "median_stock_return": -0.010076,
+            "negative_stock_fraction": 0.514528,
+            "p10_stock_return": -0.266988,
+            "p90_stock_return": 0.346667
+          },
+          "1461": {
+            "equal_weight_return": -0.456611,
+            "median_stock_return": -0.470483,
+            "negative_stock_fraction": 0.997547,
+            "p10_stock_return": -0.598124,
+            "p90_stock_return": -0.300278
+          },
+          "268": {
+            "equal_weight_return": 0.094649,
+            "median_stock_return": 0.066245,
+            "negative_stock_fraction": 0.386604,
+            "p10_stock_return": -0.203179,
+            "p90_stock_return": 0.42608
+          },
+          "271": {
+            "equal_weight_return": -0.114403,
+            "median_stock_return": -0.143265,
+            "negative_stock_fraction": 0.723208,
+            "p10_stock_return": -0.380137,
+            "p90_stock_return": 0.187536
+          },
+          "327": {
+            "equal_weight_return": 0.135591,
+            "median_stock_return": 0.110276,
+            "negative_stock_fraction": 0.307547,
+            "p10_stock_return": -0.154486,
+            "p90_stock_return": 0.453232
+          },
+          "621": {
+            "equal_weight_return": 0.03475,
+            "median_stock_return": 0.01415,
+            "negative_stock_fraction": 0.475283,
+            "p10_stock_return": -0.277527,
+            "p90_stock_return": 0.366025
+          },
+          "746": {
+            "equal_weight_return": -0.110645,
+            "median_stock_return": -0.127001,
+            "negative_stock_fraction": 0.743962,
+            "p10_stock_return": -0.33522,
+            "p90_stock_return": 0.134107
+          },
+          "761": {
+            "equal_weight_return": -0.248399,
+            "median_stock_return": -0.271071,
+            "negative_stock_fraction": 0.888679,
+            "p10_stock_return": -0.48617,
+            "p90_stock_return": 0.017306
+          },
+          "766": {
+            "equal_weight_return": -0.146365,
+            "median_stock_return": -0.165548,
+            "negative_stock_fraction": 0.797736,
+            "p10_stock_return": -0.362831,
+            "p90_stock_return": 0.095443
+          },
+          "776": {
+            "equal_weight_return": -0.223932,
+            "median_stock_return": -0.25494,
+            "negative_stock_fraction": 0.841321,
+            "p10_stock_return": -0.495584,
+            "p90_stock_return": 0.088858
+          },
+          "880": {
+            "equal_weight_return": -0.365633,
+            "median_stock_return": -0.380507,
+            "negative_stock_fraction": 0.98434,
+            "p10_stock_return": -0.539492,
+            "p90_stock_return": -0.171363
+          }
+        },
+        "train": {
+          "1020": {
+            "equal_weight_return": -0.019823,
+            "median_stock_return": -0.043428,
+            "negative_stock_fraction": 0.579434,
+            "p10_stock_return": -0.276878,
+            "p90_stock_return": 0.271055
+          },
+          "1196": {
+            "equal_weight_return": -0.138946,
+            "median_stock_return": -0.150226,
+            "negative_stock_fraction": 0.77434,
+            "p10_stock_return": -0.384605,
+            "p90_stock_return": 0.124553
+          },
+          "1437": {
+            "equal_weight_return": -0.347652,
+            "median_stock_return": -0.372157,
+            "negative_stock_fraction": 0.945849,
+            "p10_stock_return": -0.574915,
+            "p90_stock_return": -0.089492
+          },
+          "407": {
+            "equal_weight_return": 0.146437,
+            "median_stock_return": 0.117964,
+            "negative_stock_fraction": 0.320943,
+            "p10_stock_return": -0.172917,
+            "p90_stock_return": 0.504167
+          },
+          "499": {
+            "equal_weight_return": -0.219435,
+            "median_stock_return": -0.241621,
+            "negative_stock_fraction": 0.856792,
+            "p10_stock_return": -0.466518,
+            "p90_stock_return": 0.054371
+          },
+          "527": {
+            "equal_weight_return": 0.223169,
+            "median_stock_return": 0.200431,
+            "negative_stock_fraction": 0.186604,
+            "p10_stock_return": -0.080407,
+            "p90_stock_return": 0.554182
+          }
+        }
+      },
+      "seed_sets": {
+        "contest_seeds_note": "分层抽样 + 随机分组，覆盖牛熊全光谱",
+        "disjoint": true,
+        "n_test": 18,
+        "n_train": 6,
+        "test": [
+          120,
+          761,
+          766,
+          880,
+          1165,
+          1362,
+          122,
+          327,
+          621,
+          746,
+          776,
+          1428,
+          268,
+          271,
+          1091,
+          1310,
+          1319,
+          1461
+        ],
+        "test_groups": [
+          [
+            120,
+            761,
+            766,
+            880,
+            1165,
+            1362
+          ],
+          [
+            122,
+            327,
+            621,
+            746,
+            776,
+            1428
+          ],
+          [
+            268,
+            271,
+            1091,
+            1310,
+            1319,
+            1461
+          ]
+        ],
+        "train": [
+          407,
+          499,
+          527,
+          1020,
+          1196,
+          1437
+        ]
+      },
+      "source_files": [
+        "drafts/llm-quant-trading-v2/data/contest_seeds.json",
+        "drafts/llm-quant-trading-v2/scripts/pick_seeds_balanced.py:40-100",
+        "drafts/llm-quant-trading-v2/docs/第二阶段评测报告.md:331-332,379-387",
+        "drafts/llm-quant-trading-v2/src/stock_sim_v4.py (MarketSimulator; current code)",
+        "drafts/llm-quant-trading-v2/data/news_library.json"
+      ],
+      "summary": {
+        "groups": [
+          {
+            "group": 1,
+            "median_of_seed_medians": -0.230427,
+            "n_negative_median": 6,
+            "n_positive_median": 0,
+            "seeds": [
+              120,
+              761,
+              766,
+              880,
+              1165,
+              1362
+            ]
+          },
+          {
+            "group": 2,
+            "median_of_seed_medians": -0.068539,
+            "n_negative_median": 4,
+            "n_positive_median": 2,
+            "seeds": [
+              122,
+              327,
+              621,
+              746,
+              776,
+              1428
+            ]
+          },
+          {
+            "group": 3,
+            "median_of_seed_medians": -0.117533,
+            "n_negative_median": 4,
+            "n_positive_median": 2,
+            "seeds": [
+              268,
+              271,
+              1091,
+              1310,
+              1319,
+              1461
+            ]
+          }
+        ],
+        "test": {
+          "all_bear": false,
+          "max_median": 0.156702,
+          "mean_of_seed_equal_weight": -0.126282,
+          "median_of_seed_medians": -0.154407,
+          "min_median": -0.470483,
+          "n_negative_median": 14,
+          "n_positive_equal_weight": 5,
+          "n_positive_median": 4,
+          "n_seeds": 18,
+          "positive_median_seeds": [
+            268,
+            327,
+            621,
+            1091
+          ]
+        },
+        "train": {
+          "all_bear": false,
+          "max_median": 0.200431,
+          "mean_of_seed_equal_weight": -0.059375,
+          "median_of_seed_medians": -0.096827,
+          "min_median": -0.372157,
+          "n_negative_median": 4,
+          "n_positive_equal_weight": 2,
+          "n_positive_median": 2,
+          "n_seeds": 6,
+          "positive_median_seeds": [
+            407,
+            527
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "run_id": "rfb_v1.0.0_ecnu-plus",
+  "seeds": {
+    "train": [
+      1001,
+      1005,
+      1006,
+      1010,
+      1024,
+      1033
+    ]
+  },
+  "models": {
+    "ecnu-plus": {
+      "label": "ecnu-plus · Qwen-4-35B-A3B",
+      "backbone": "Qwen-4-35B-A3B",
+      "reasoning_effort": "xhigh",
+      "task_scores": {
+        "T3": 2.5211111111111113,
+        "T1": 100.0,
+        "T4": 97.39800000000001,
+        "T5": 91.41906873614192,
+        "T2": 56.75860970726366
+      },
+      "composite": {
+        "composite": 58.13844607057054,
+        "complete": true,
+        "weights_used": {
+          "T3": 0.3,
+          "T1": 0.1,
+          "T4": 0.2,
+          "T5": 0.15,
+          "T2": 0.25
+        },
+        "incomplete": []
+      },
+      "ci": {
+        "T3": {
+          "mean_test_return": {
+            "mean": -0.0014769981240334944,
+            "ci_low": -0.0025736317382308274,
+            "ci_high": -0.0006122134349443354,
+            "n": 18
+          },
+          "score": {
+            "mean": 2.5211111111111113,
+            "ci_low": 2.5211111111111113,
+            "ci_high": 2.5211111111111113,
+            "n": 18,
+            "B": 1000
+          }
+        },
+        "T1": {
+          "accuracy": {
+            "mean": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0,
+            "n": 60
+          }
+        },
+        "T4": {
+          "mean": 97.3969523809524,
+          "ci_low": 94.34952380952382,
+          "ci_high": 100.0,
+          "n": 21
+        },
+        "T5": {
+          "mean": 90.399,
+          "ci_low": 80.798,
+          "ci_high": 97.733,
+          "n": 10
+        },
+        "T2": {
+          "score": {
+            "mean": 56.81847742977708,
+            "ci_low": 39.38067294778536,
+            "ci_high": 79.59438733641122,
+            "n": 6,
+            "B": 1000
+          }
+        }
+      },
+      "usage": {
+        "calls": 350,
+        "failures": 0,
+        "tokens_in": 597708,
+        "tokens_out": 1107404,
+        "tokens_total": 1705112,
+        "cost_usd": 0.0,
+        "served_models": {
+          "qwen4": 349,
+          "qwen4-35b-a3b": 1
+        },
+        "finish_reasons": {
+          "stop": 350
+        },
+        "latency_ms_mean": 26014.4,
+        "latency_ms_p95": 441225.4,
+        "latency_ms_max": 471118.9,
+        "errors": []
+      },
+      "task_errors": {}
+    }
+  }
+}

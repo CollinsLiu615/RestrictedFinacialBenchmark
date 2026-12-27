@@ -1,0 +1,373 @@
+{
+  "generated_by": "analysis/legacy_audit/claims.json (curated by hand; evidence keys are validated against audit.json by audit.py)",
+  "status_vocabulary": ["supported", "partly supported", "unsupported", "unverifiable"],
+  "notes": [
+    "Quote/label fields are shortened; the source field points to the exact file and line.",
+    "Supported = the cited number/statement is reproduced from committed data or source code.",
+    "Partly supported = the headline is true but a qualifier is false/misleading, or the evidence is only weak/indirect.",
+    "Unsupported = the data contradicts the claim, or the claimed number is not derivable and a different number is.",
+    "Unverifiable = no committed data in the repo can decide it (e.g. holdings, trade-level cost, subjective quality)."
+  ],
+  "claims": [
+    {
+      "id": "v2-01",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:5,11",
+      "claim": "共有 13 个主流 LLM 参与（含 1 个不稳定、1 个归档失败）。",
+      "status": "partly supported",
+      "evidence_keys": ["v2.artifacts.models_and_reports", "v2.artifacts.final_scores", "v2.artifacts.glm_4_9b_archive"],
+      "analysis": "报告口径确实是 13 个：final_summary 12 个（11 stable + Xing unstable）+ 归档的 GLM-4-9B。但 models_v4.py 配置了 15 个 endpoint；glm-5.3-flash 和 GLM-Z1-9B 各有 2 轮策略文件（R2 与 R1 完全相同），没有 contest_results，也没有出现在报告里，且无排除说明。"
+    },
+    {
+      "id": "v2-02",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:20",
+      "claim": "6 个训练种子 + 18 个测试种子，严格分离。",
+      "status": "partly supported",
+      "evidence_keys": ["v2.test_seeds.seed_sets", "v2.rounds.summary.optimism", "v2.rank_analysis.return_rank_changes", "v2.composite"],
+      "analysis": "种子集合确实不重叠（train 6 个、test 18 个，交集 0）且训练/测试市场分开生成。但每轮测试均值被用于选最佳轮次（final_summary.py:67），测试集参与了模型选择；best-round 相对 last-valid 平均抬高 0.653pp（seed 抬高 4.67pp，相当于把亏损改善 39.1%），并改变 raw return 的第 1/2 名。因此不是严格意义上的盲测 holdout。"
+    },
+    {
+      "id": "v2-03",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:26",
+      "claim": "Claude-Opus-5 以 87.0 分夺冠。",
+      "status": "supported",
+      "evidence_keys": ["v2.composite.published", "v2.composite.max_abs_diff_published_vs_recomputed", "v2.composite.n"],
+      "analysis": "用 final_scores.json 的 11 个 stable 模型与权重（ret 50、sharpe 20、dd 15、turnover 10、variance 5）逐项复算，11 个分数全部与公布值一致（最大差 0.0），Claude=87.0 排第一。注意这是 11 个模型池内的相对排名分，不是绝对收益能力分。"
+    },
+    {
+      "id": "v2-04",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:26",
+      "claim": "Claude 收益第二，但换手率最低、跨市场最稳定，综合最优。",
+      "status": "partly supported",
+      "evidence_keys": ["v2.composite.raw_vs_composite.rows", "v2.composite.published"],
+      "analysis": "收益第二（-10.68%，仅 seed 的 -7.29% 更高）成立；换手率最低（rank_to=1.0，turnover 1.82e8，第二低约 3.77e8）成立；综合第一成立。但“跨市场最稳定”不成立：Claude 三组极差 9.27pp，在 11 个模型中排第 8；seed 极差 2.35pp 最小；按方差 Claude 排第 6（rank_var=0.4）。"
+    },
+    {
+      "id": "v2-05",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:27",
+      "claim": "所有 AI 都亏钱。",
+      "status": "partly supported",
+      "evidence_keys": ["v2.rank_analysis.best_round_return_ranking", "v2.rounds.summary.zero_cells"],
+      "analysis": "11 个 stable 模型的最佳轮次收益全为负（-7.29% 到 -32.20%），Xing 也为负（-10.43%）。但 GLM-4-9B 是 0.0%，它是每日运行时报错（n_errors=251）而非亏损；另有 5 个 R4 为 0.0 的空仓/报错格。严格说“所有 AI 都亏钱”排除了无法计算收益的 GLM-4-9B。"
+    },
+    {
+      "id": "v2-06",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:27",
+      "claim": "测试集对应熊市（市场中位 -15%），最佳模型仅亏 7.3%，跑赢市场。",
+      "status": "supported",
+      "evidence_keys": ["v2.test_seeds.summary.test", "v2.rank_analysis.best_round_return_ranking", "v2.test_seeds.conclusion"],
+      "analysis": "用当前模拟器重生成 18 个测试种子：各市场 252 日中位个股收益的中位数为 -15.44%，与报告一致；最佳模型 seed 为 -7.29%。同口径的等权市场均值平均为 -12.63%，seed 也跑赢。注意把模型（等权选股组合）与中位个股比较不是完全同权重的基准比较。"
+    },
+    {
+      "id": "v2-07",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:28",
+      "claim": "4 轮迭代非单调——一半模型在中段（R3）达到峰值，R4 反而因“过度防守”退化为空仓。",
+      "status": "partly supported",
+      "evidence_keys": ["v2.rounds.summary.best_round_counts", "v2.rounds.summary.r4_breakdown", "v2.rounds.summary.optimism"],
+      "analysis": "非单调成立。best-round 在 11 个 stable 中的分布：R1=1、R2=3、R3=4（36%）、R4=3，不是“一半”；R3 峰值的 4 个是 Qwen、GLM-FlashX、Xing、Seed。R4 空仓只有 3 个（GLM-FlashX、Xing、DeepSeek-V4.1-Flash）；另外 R4 有 2 个报错（TeleChat、GLM-4-9B）、1 个复制（GPT）、3 个最佳轮（DS-V4-Flash、DS-V4-Pro、Claude）。“R4 普遍退化”主要是 best-round 选择造成的观感。"
+    },
+    {
+      "id": "v2-08",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:217",
+      "claim": "超过一半的模型在 R4 表现不如 R3（Qwen、GLM-FlashX、Seed、Xing、DeepSeek-V4.1-Flash）。",
+      "status": "unsupported",
+      "evidence_keys": ["v2.rounds.summary.r4_vs_r3", "v2.rounds.summary.r4_breakdown", "v2.rounds.summary.zero_cells"],
+      "analysis": "在 R3、R4 都是独立有效收益的 6 个模型中，只有 Qwen（-21.61%→-24.12%）和 Seed（-7.29%→-11.96%）两个 R4 更差，占 2/6，不是超过一半。报告点名的另外 3 个：GLM-FlashX、Xing、DeepSeek-V4.1-Flash 的 R4 是 0.0 的空仓（n_trades=0），没有可比较的 R4 收益；TeleChat 和 GLM-4-9B 的 R4 则是运行时报错。按全部 13 个模型算，R4 更差的是 2/13。"
+    },
+    {
+      "id": "v2-09",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:128,221",
+      "claim": "报告采用“最佳轮次”评分，规避 R4 退化这个评测漏洞。",
+      "status": "partly supported",
+      "evidence_keys": ["v2.rounds.summary.optimism", "v2.rank_analysis.return_rank_changes", "v2.rank_analysis.composite_rank_changes"],
+      "analysis": "实现属实：final_summary.py:52-67 只用非零测试收益选 max 轮。它确实避开了 R4 空仓导致的低分，但代价是用测试集选轮次，属于选择泄漏。11 个 stable 的平均 optimism 为 0.653pp，最大为 seed 的 4.67pp（best -7.29% vs last-valid -11.96%，把亏损缩小 39.1%）；该选择改变了 raw return 的冠军（seed→Claude）；若改用本审计预先固定的反事实规则 last-valid，综合分 Claude +5.0、Seed -7.0、Qwen -3.0、Grok +2.0，Grok/GLM-FlashX 互换第 4/5。"
+    },
+    {
+      "id": "v2-10",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:150",
+      "claim": "Xing4.0-29B-A4B 最佳轮次 R3 收益 -10.43%，但 R1/R2/R4 全部空仓，4 轮仅 1 轮有效。",
+      "status": "partly supported",
+      "evidence_keys": ["v2.rounds.summary.zero_cells", "v2.rounds.summary.r4_breakdown"],
+      "analysis": "“4 轮仅 1 轮有效”成立（只有 R3 有效，-10.43%）。“R1/R2/R4 全部空仓”不准确：R4 是空仓（n_trades=0、n_errors=0），但 R1/R2 是代码每日报错（n_errors=250）。"
+    },
+    {
+      "id": "v2-11",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:31",
+      "claim": "小模型彻底失败——GLM-4-9B 4 轮从未生成可执行代码。",
+      "status": "unsupported",
+      "evidence_keys": ["v2.artifacts.glm_4_9b_archive"],
+      "analysis": "归档中 4 轮策略代码都存在，R2/R3/R4 彼此字节相同（缓存复制，R1 略有不同）；代码通过 AST 检查，但每天运行时抛 ValueError: operands could not be broadcast together with shapes (5,5300) (6,5300)，每个训练种子 n_errors=251。它生成并执行了代码，只是运行时必崩；正确说法是“4 轮均未成功运行”，不是“从未生成可执行代码”。"
+    },
+    {
+      "id": "v2-12",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:213",
+      "claim": "TeleChat3-438B 全 0% 或 R3 后崩溃。",
+      "status": "partly supported",
+      "evidence_keys": ["v2.rounds.summary.zero_cells", "v2.rounds.summary.r4_breakdown"],
+      "analysis": "R3/R4 确实是运行时报错（n_errors=251），但 R1/R2 不是 0%：两轮测试平均均为 -32.20%（训练均值分别约 -32.20%）。"
+    },
+    {
+      "id": "v2-13",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:335",
+      "claim": "Grok 因超时、GPT 因额度，各只有 2 轮数据。",
+      "status": "partly supported",
+      "evidence_keys": ["v2.rounds.summary.code_copies", "v2.rounds.summary.not_evaluated_models", "v2.artifacts.final_summary_rounds_vs_multi_round_summary"],
+      "analysis": "两者各自只有 2 个独立轮次成立。但 4 轮的策略与结果文件都在：Grok R3/R4 是 R2 代码的复制，但没有做测试（final_summary 硬编码 GROK_EXTRA）；GPT R3/R4 也是 R2 的复制，推理与测试均直接复用 R2（GPT_EXTRA，R4 test.json 即 R2 值）。只能确认“2 个独立轮次”，超时/额度的原因无法从仓库证据核实（无 API 调用日志审计）。"
+    },
+    {
+      "id": "v2-14",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:345",
+      "claim": "GPT 只跑了 2 轮，R3/R4 沿用 R2 的代码。",
+      "status": "supported",
+      "evidence_keys": ["v2.rounds.summary.code_copies", "v2.artifacts.final_summary_rounds_vs_multi_round_summary"],
+      "analysis": "GPT round2/3/4.py 的 SHA-256 前 12 位相同（R3/R4 identical_to_round=2）；multi_round_summary 的 R3/R4 与 R2 数值相同；final_summary.py:23-27 硬编码 R2 值；GPT 的 test.json 平均收益 -16.61% 与 R2 一致。"
+    },
+    {
+      "id": "v2-15",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:126",
+      "claim": "排名归一化：每个指标在 12 个稳定模型里排名。",
+      "status": "unsupported",
+      "evidence_keys": ["v2.artifacts.final_scores", "v2.composite.n"],
+      "analysis": "实际参与排名的是 11 个 stable 模型（final_summary 有 11 个 status=stable；final_scores.json 也是 11 行；报告表 3.1 标题写“11 个稳定模型”）。报告自身第 126 行写 12、第 133 行写 11，前后矛盾。"
+    },
+    {
+      "id": "v2-16",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:331",
+      "claim": "测试集偏熊——18 个测试种子中位收益 -15%，限制了收益上限。",
+      "status": "supported",
+      "evidence_keys": ["v2.test_seeds.summary.test"],
+      "analysis": "重生成 18 个测试市场后，各市场个股中位收益的中位数为 -15.44%，14/18 个种子中位为负，与报告一致。但并非全部都熊：4/18 个种子中位为正（327、621、268、1091，最高 +15.67%）。"
+    },
+    {
+      "id": "v2-17",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:332",
+      "claim": "无牛市对照——所有模型在熊市中表现，缺少牛市样本。",
+      "status": "partly supported",
+      "evidence_keys": ["v2.test_seeds.summary.test", "v2.test_seeds.summary.groups", "v2.test_seeds.model_performance_on_positive_market_seeds"],
+      "analysis": "没有专门的牛市对照/分层报告，这一点成立。但“所有模型在熊市中表现”不准确：4 个测试种子的市场中位为正，且组 2、组 3 各含 2 个正收益种子；在这 4 个正种子中，11 个 stable 模型的平均收益仍有 3 个为负（仅 268 为 +0.30%）。因此不是“无牛市样本”，而是正收益种子占比低且没有分层分析；模型在正种子上的表现也说明问题不只是市场熊。"
+    },
+    {
+      "id": "v2-18",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:383-387",
+      "claim": "测试组 1/2/3 的种子分别为 2513…、2386…、2766…",
+      "status": "unsupported",
+      "evidence_keys": ["v2.test_seeds.documented_appendix", "v2.test_seeds.seed_sets"],
+      "analysis": "报告附录列的 18 个测试种子（2513, 3519, 4772, 6082, 6651, 7384, …）与实际 contest_seeds.json / 结果文件中的 18 个种子（120, 761, 766, 880, 1165, 1362, 122, 327, 621, 746, 776, 1428, 268, 271, 1091, 1310, 1319, 1461）完全不同，交集为 0；训练种子 407,499,527,1020,1196,1437 则对得上。"
+    },
+    {
+      "id": "v2-19",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:349",
+      "claim": "诊断反馈引导 AI 空仓，导致 R4 普遍退化。",
+      "status": "partly supported",
+      "evidence_keys": ["v2.rounds.summary.r4_breakdown", "v2.rounds.summary.zero_cells"],
+      "analysis": "机制存在：contest_prompts.py:94,107 的反馈会写“缺少熊市防守”，并建议“加入市场状态识别，熊市降仓”，因此 R4 出现空仓是合理的。但 3 个 R4 空仓模型（GLM-FlashX、Xing、DS-V4.1-Flash）都是 R3 仍有效、R4 突然变 0；Qwen/Seed 的 R4 仍在交易且更差；没有做“去掉该反馈”的对照实验，因果归因未被检验。"
+    },
+    {
+      "id": "v2-20",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:319",
+      "claim": "Claude 综合分 87.0（熊市亏 10.68%，跑赢市场）。",
+      "status": "supported",
+      "evidence_keys": ["v2.composite.published", "v2.test_seeds.summary.test"],
+      "analysis": "Claude 的测试均值为 -10.6794%，市场中位收益的中位数为 -15.44%，等权市场均值平均 -12.63%，两种口径下 Claude 都跑赢；87.0 可精确复算。"
+    },
+    {
+      "id": "v2-21",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:321",
+      "claim": "Claude 换手率最低——从失败中学习了。",
+      "status": "partly supported",
+      "evidence_keys": ["v2.composite.raw_vs_composite.rows", "v2.composite.last_valid_counterfactual"],
+      "analysis": "换手率最低成立：turnover 1.82e8，rank_to=1.0，约为第二低（DeepSeek-V4-Pro 约 3.77e8）的一半。“从失败中学习”是对着 v1 的对比解读，无法从 v2 数据直接验证；Claude 恰好是 v2 中唯一一个 R4 仍为最佳轮的模型之一（R4 最佳）。"
+    },
+    {
+      "id": "v2-22",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:359",
+      "claim": "src/models_v4.py — 13 个模型配置。",
+      "status": "unsupported",
+      "evidence_keys": ["v2.artifacts.models_and_reports"],
+      "analysis": "models_v4.py 中 MODELS_V4 有 15 个 endpoint，MODELS_ORDERED 只运行 12 个；加上归档的 GLM-4-9B，报告口径 13 个；数据目录共有 14 个策略目录（15 个模型含归档）。配置数不是 13。"
+    },
+    {
+      "id": "v2-23",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:91-92",
+      "claim": "安全沙箱：AST 白名单（只允许 numpy、math、标准内建），禁止文件读写、网络、双下划线属性。",
+      "status": "partly supported",
+      "evidence_keys": ["v2.sandbox.verdict", "v2.sandbox.cases"],
+      "analysis": "AST 白名单、允许的 import 仅 numpy/math、禁止双下划线属性均属实；open 被拦截（控制用例确认）。但“禁止文件读写”被绕过：np.loadtxt 可读任意本地文件、np.save/np.load/np.savetxt 可写任意路径（含 from numpy import savetxt），均通过静态检查并在 CodeAgent 内成功执行（沙箱仅检查 AST 名称与 dunder，不限制 numpy 的文件 I/O）。网络未被单独测试（socket/urllib 等 import 被白名单拦住）。"
+    },
+    {
+      "id": "v2-24",
+      "repo": "v2",
+      "source": "docs/第二阶段评测报告.md:29",
+      "claim": "13 个模型中 12 个把半导体与 AI 算力作为主力持仓，从未有模型重仓白酒、地产、券商、军工。",
+      "status": "unverifiable",
+      "evidence_keys": [],
+      "analysis": "需要逐日持仓数据或交易明细；本次审计没有读取/重建各模型每日持仓行业分布，因此无法证实或证伪。"
+    },
+    {
+      "id": "v1-01",
+      "repo": "v1",
+      "source": "docs/评测报告.md:9",
+      "claim": "所有六个模型均跑赢基线策略（随机 -14.81%、动量 -4.52%），平均收益在 +4.07% 至 +22.33% 之间。",
+      "status": "partly supported",
+      "evidence_keys": ["v1.claims_checks", "v1.report_vs_logs", "v1.baselines"],
+      "analysis": "从 data/logs 复算：6 个模型均值 +4.07%（GLM-5.3-Flash）到 +22.33%（DeepSeek-V4.1-Flash），与报告逐轮/均值完全一致；两点估计都高于随机（-14.81%）和动量（-4.52%）的均值。但样本只有 5 个模型 2 轮、Claude 1 轮，且基线均值来自另外的 2 轮运行，不是配对比较（Claude 的 1 轮运行里随机/动量是 -14.98%/-19.76%，且 Claude 自身回报是 +9.62% 而不是报告里的 +7.35%）。"
+    },
+    {
+      "id": "v1-02",
+      "repo": "v1",
+      "source": "docs/评测报告.md:97",
+      "claim": "六个 AI 模型全部跑赢随机策略和动量策略，产生显著 alpha。",
+      "status": "unsupported",
+      "evidence_keys": ["v1.statistics", "v1.sample_structure", "v1.claims_checks"],
+      "analysis": "5 个有 2 轮的模型，其 95% CI（t(1)=12.706）全部包含 0，也全部包含动量基线 -4.52%；Claude 只有 1 轮（+7.35%），没有 CI。没有假设检验、没有配对基线数据、也没有留出测试集，因此“显著 alpha”不成立；“全部跑赢”只是在点估计意义上成立。"
+    },
+    {
+      "id": "v1-03",
+      "repo": "v1",
+      "source": "docs/评测报告.md:250",
+      "claim": "LLM 具备真实 alpha 能力：六个模型全部跑赢随机与动量基线。",
+      "status": "unsupported",
+      "evidence_keys": ["v1.statistics", "v1.sample_structure"],
+      "analysis": "与 v1-02 相同：n=2（Claude n=1），无显著性检验，无测试集；95% CI 全部跨 0。把点估计的领先解释为“真实 alpha 能力”超出数据支持范围。"
+    },
+    {
+      "id": "v1-04",
+      "repo": "v1",
+      "source": "docs/评测报告.md:98",
+      "claim": "收益第一与第六相差 5.5 倍。",
+      "status": "supported",
+      "evidence_keys": ["v1.claims_checks", "v1.per_model"],
+      "analysis": "22.33 / 4.07 = 5.49，算术成立。但两者都只有 2 轮，且第 1 名 DeepSeek 两轮为 +5.65% / +39.01%，差异极大；这个倍数本身高度不稳定。"
+    },
+    {
+      "id": "v1-05",
+      "repo": "v1",
+      "source": "docs/评测报告.md:99",
+      "claim": "收益标准差与平均收益正相关——高收益往往伴随高波动。",
+      "status": "partly supported",
+      "evidence_keys": ["v1.claims_checks", "v1.per_model"],
+      "analysis": "在 5 个两轮模型上（Claude 只有 1 轮，无法算 std，故 n=5）均值与总体标准差（ddof=0，报告所用口径）的 Pearson=0.891、Spearman=0.700；方向确实为正。但 n=5、只是描述性相关，没有显著性检验；换成样本标准差排序不变但数值不同。"
+    },
+    {
+      "id": "v1-06",
+      "repo": "v1",
+      "source": "docs/评测报告.md:201,215",
+      "claim": "Claude 180 天累计调仓约 60 次，累计交易成本约 3.9%，超过总收益的一半（53%）。",
+      "status": "unverifiable",
+      "evidence_keys": ["v1.weights_turnover_proxy"],
+      "analysis": "日志没有逐笔交易/成本字段，只有每日 weights，无法精确核对“约 60 次”“3.9%”。用 weights 变化的代理指标：Claude 的 sum|Δw|/2 为 37.2 倍资金，在六模型中排第 3（Qwen3.8-27B/ecnu-plus 59.3、DeepSeek-V4-Flash-0731/ecnu-max 48.3），不是最频繁；Claude 每日权重变化>1e-6 的天数为 157/158，和“约 60 次”对不上（除非只数大幅调仓）。成本需交易级数据，未提交。"
+    },
+    {
+      "id": "v1-07",
+      "repo": "v1",
+      "source": "docs/评测报告.md:258",
+      "claim": "不要迷信单轮结果：两轮差异可达 30%+。",
+      "status": "supported",
+      "evidence_keys": ["v1.claims_checks", "v1.per_model"],
+      "analysis": "DeepSeek-V4.1-Flash 两轮 +5.65% vs +39.01%，差 33.36pp；GLM-5.3-FlashX 差 25.54pp。报告措辞在数量上成立，但恰好说明 n=2 的均值极不稳定（这也削弱所有排名结论）。"
+    },
+    {
+      "id": "v1-08",
+      "repo": "v1",
+      "source": "docs/评测报告.md:265",
+      "claim": "局限性：样本量有限——2 轮 × 180 天；Claude 仅 1 轮。",
+      "status": "supported",
+      "evidence_keys": ["v1.sample_structure", "v1.per_model"],
+      "analysis": "日志确认：5 个模型 2 轮，Claude 1 轮；每轮 179 条决策（t=0..178，180 个价格点）。报告自己承认样本有限；本审计认为这比报告其他地方的显著性表述更准确。"
+    },
+    {
+      "id": "v1-09",
+      "repo": "v1",
+      "source": "docs/评测报告.md:268",
+      "claim": "Claude 仅 1 轮（因平台额度限制）。",
+      "status": "supported",
+      "evidence_keys": ["v1.per_model", "v1.sample_structure"],
+      "analysis": "CC-Claude-Sonnet-5.jsonl 只有 179 行、1 个 episode；其余 5 个模型各 2 个 episode。"
+    },
+    {
+      "id": "v1-10",
+      "repo": "v1",
+      "source": "README.md:24",
+      "claim": "完整决策日志：6 模型 × 358 条决策，全部记录理由。",
+      "status": "unsupported",
+      "evidence_keys": ["v1.sample_structure", "v1.per_model"],
+      "analysis": "实际总行数 1969 = 5×358 + 1×179；6×358=2148。Claude 只有 1 轮，所以不是 358 条。决策理由字段确实存在。"
+    },
+    {
+      "id": "v1-11",
+      "repo": "v1",
+      "source": "docs/评测报告.md:10",
+      "claim": "DeepSeek-V4.1-Flash 以 +22.33% 平均收益夺冠，标准差 16.68，第 2 轮单轮收益 +39.01%。",
+      "status": "supported",
+      "evidence_keys": ["v1.per_model", "v1.report_vs_logs"],
+      "analysis": "由 data/logs 复算：第 1 轮 +5.65%、第 2 轮 +39.01%、均值 +22.33%、总体标准差 16.68（ddof=0）；与报告表格逐项一致。注意 16.68 是总体标准差，样本标准差为 23.59；n=2 下均值+CI 几乎无信息（95% CI [-189.6%, +234.3%]）。"
+    },
+    {
+      "id": "v1-12",
+      "repo": "v1",
+      "source": "docs/评测报告.md:11",
+      "claim": "DeepSeek 官方 V4.1（+22.33%）是 DeepSeek-V4-Flash-0731（+8.05%）的 2.8 倍。",
+      "status": "supported",
+      "evidence_keys": ["v1.per_model"],
+      "analysis": "22.33 / 8.05 = 2.77，四舍五入为 2.8 倍；两者分别对应 data/logs 的 deepseek-v4.1-flash 与 ecnu-max（映射由逐轮收益唯一匹配得到，也与报告 §2.4 一致）。"
+    },
+    {
+      "id": "v1-13",
+      "repo": "v1",
+      "source": "docs/评测报告.md:13",
+      "claim": "Claude-Sonnet-5 的技术分析理由最专业。",
+      "status": "unverifiable",
+      "evidence_keys": [],
+      "analysis": "“最专业”是主观判断。日志中确实有 reason 字段，但本次审计没有做文本质量评分；即使做，也缺少客观标准。"
+    },
+    {
+      "id": "v1-14",
+      "repo": "v1",
+      "source": "docs/评测报告.md:9,92",
+      "claim": "随机基线 -14.81%、动量基线 -4.52%（各 ±0.24 / ±21.55）。",
+      "status": "partly supported",
+      "evidence_keys": ["v1.baselines"],
+      "analysis": "这两个值与 run_ds2.log / run_ecnu.log 的两轮基线输出一致；但基线没有作为逐轮数据落盘，只有控制台日志。run_cc_full.log 的一轮运行给出随机 -14.98%、动量 -19.76%，与报告不同；Claude 的 1 轮成功运行（+9.62%）用的就是这套基线，而报告里的 Claude 行（+7.35%）来自另一份日志。因此基线数值可复现于某次 2 轮运行，但没有与 Claude 配对，且不是数据文件。"
+    },
+    {
+      "id": "v1-15",
+      "repo": "v1",
+      "source": "docs/评测报告.md:5",
+      "claim": "对六个模型进行为期 180 个交易日、两轮独立市场的量化交易能力评测。",
+      "status": "supported",
+      "evidence_keys": ["v1.sample_structure", "v1.per_model"],
+      "analysis": "报告与日志一致：5 模型各 2 轮、Claude 1 轮，每轮 179 条决策来自 180 个价格点。源码 benchmark() 默认 base_seed=1000、按 episode i 使用 seed 1000+i，故两轮种子可推断为 1000/1001；但日志本身不记录 seed，这一点是源码推断而非实测。"
+    },
+    {
+      "id": "v1-16",
+      "repo": "v1",
+      "source": "docs/评测报告.md:13,254",
+      "claim": "Claude 因频繁交易导致收益被交易成本侵蚀；交易成本决定长期胜败。",
+      "status": "partly supported",
+      "evidence_keys": ["v1.weights_turnover_proxy", "v1.per_model"],
+      "analysis": "用每日 weights 变化的代理指标，Claude 的换手排第 3（37.2x），高于 DeepSeek-V4.1-Flash（28.1x）但低于 Qwen3.8-27B（59.3x）和 DeepSeek-V4-Flash-0731（48.3x）。换手更高的 DeepSeek-V4-Flash-0731 收益 +8.05%，反而高于 Claude 的 +7.35%；换手与收益并非单调负相关，因此“成本是 Claude 收益被侵蚀的主因”缺乏支持。逐笔成本未落盘（见 v1-06），“成本决定长期胜败”无法检验。"
+    }
+  ]
+}

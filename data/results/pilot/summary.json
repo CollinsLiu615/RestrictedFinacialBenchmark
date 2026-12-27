@@ -1,0 +1,431 @@
+{
+  "meta": {
+    "suite": "pilot",
+    "preset": "standard",
+    "t2_seeds": [
+      1040,
+      1055,
+      1093,
+      1118,
+      1166,
+      1289
+    ],
+    "env_hash": "8eae440cdff5f8e1",
+    "t2_anchor_hash": "a63452bb0a58dea4",
+    "t3_anchor_hash": "1b6018da513bd1c0",
+    "t3_mode": "inprocess",
+    "seed_suite": "configs/seeds_pilot.json",
+    "t1_n": 20,
+    "t4_n": 21,
+    "t5_n": 5,
+    "generated_at": "2026-12-26T20:44:42+00:00",
+    "note": "pilot 基础设施验证，不是 LLM 模型排名；T2/T3 为基线/参考策略。"
+  },
+  "leaderboard": [
+    {
+      "rank": 1,
+      "model": "reference (not LLM)",
+      "T1": 100.0,
+      "T2": 91.07,
+      "T3": 46.67,
+      "T4": 100.0,
+      "T5": 100.0,
+      "composite": 81.77,
+      "complete": true,
+      "incomplete": [],
+      "notes": "T1/T4/T5 参考解；T2 equal_weight；T3 动量Top5 单轮",
+      "hard_flag": false
+    },
+    {
+      "rank": null,
+      "model": "baseline:equal_weight",
+      "T1": null,
+      "T2": 91.07,
+      "T3": null,
+      "T4": null,
+      "T5": null,
+      "composite": 91.07,
+      "complete": false,
+      "incomplete": [
+        "T1",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "notes": "T2 基线（仅 T2）",
+      "hard_flag": false
+    },
+    {
+      "rank": null,
+      "model": "baseline:random",
+      "T1": null,
+      "T2": 68.7,
+      "T3": null,
+      "T4": null,
+      "T5": null,
+      "composite": 68.7,
+      "complete": false,
+      "incomplete": [
+        "T1",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "notes": "T2 基线（仅 T2）",
+      "hard_flag": false
+    },
+    {
+      "rank": null,
+      "model": "baseline:rule_topk",
+      "T1": null,
+      "T2": 30.72,
+      "T3": null,
+      "T4": null,
+      "T5": null,
+      "composite": 30.72,
+      "complete": false,
+      "incomplete": [
+        "T1",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "notes": "T2 基线（仅 T2）",
+      "hard_flag": false
+    },
+    {
+      "rank": null,
+      "model": "baseline:momentum20",
+      "T1": null,
+      "T2": 0.0,
+      "T3": null,
+      "T4": null,
+      "T5": null,
+      "composite": 0.0,
+      "complete": false,
+      "incomplete": [
+        "T1",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "notes": "T2 基线（仅 T2）",
+      "hard_flag": false
+    },
+    {
+      "rank": null,
+      "model": "empty (not LLM)",
+      "T1": 0.0,
+      "T2": null,
+      "T3": null,
+      "T4": 0.0,
+      "T5": 0.0,
+      "composite": 0.0,
+      "complete": false,
+      "incomplete": [
+        "T2",
+        "T3"
+      ],
+      "notes": "T1/T4/T5 空提交（仅三任务）",
+      "hard_flag": false
+    }
+  ],
+  "t1": {
+    "reference": {
+      "score": 100.0,
+      "accuracy": 1.0
+    },
+    "empty": {
+      "score": 0.0,
+      "accuracy": 0.0
+    },
+    "n": 20
+  },
+  "t2": {
+    "scores": {
+      "equal_weight": {
+        "score": 91.07312271023522,
+        "parts": {
+          "perf": 1.0,
+          "risk": 1.0,
+          "stability": 0.4048748473490151,
+          "compliance": 1.0,
+          "efficiency": 1.0,
+          "activity": 1.0
+        },
+        "aggregate": {
+          "mean_total_return": -0.07494541283737383,
+          "mean_sharpe": -0.5359268618185121,
+          "mean_calmar": 0.04110629004798629,
+          "std_total_return": 0.18021472111436843,
+          "worst_regime_ann": -0.6920372268562829,
+          "n_soft_violations": 0,
+          "n_hard_violations": 0,
+          "mean_turnover": 0.9314789248548697,
+          "n_episodes": 6,
+          "episode_returns": [
+            0.04542380009129099,
+            -0.19228796864916198,
+            0.1586412805178048,
+            -0.03739801760162209,
+            -0.3544583982858174,
+            -0.06959317309673729
+          ],
+          "return_ci": {
+            "mean": -0.07494541283737383,
+            "ci_low": -0.20807370998405383,
+            "ci_high": 0.062413912181139064,
+            "n": 6
+          }
+        }
+      },
+      "momentum20": {
+        "score": 0.0,
+        "parts": {
+          "perf": 0.44939570547465607,
+          "risk": 0.3056251809112971,
+          "stability": 0.26984612397263835,
+          "compliance": 0.0,
+          "efficiency": 1.0,
+          "activity": 1.0
+        },
+        "aggregate": {
+          "mean_total_return": -0.24593090342273208,
+          "mean_sharpe": -2.5166810608099683,
+          "mean_calmar": -1.0276675324247315,
+          "std_total_return": 0.17948797584922196,
+          "worst_regime_ann": -0.7420793811850328,
+          "n_soft_violations": 16,
+          "n_hard_violations": 0,
+          "mean_turnover": 47.86117880770056,
+          "n_episodes": 6,
+          "episode_returns": [
+            -0.09222412832240734,
+            -0.4031514188052674,
+            -0.022492713732295444,
+            -0.22405141688532404,
+            -0.4954751971298934,
+            -0.238190545661205
+          ],
+          "return_ci": {
+            "mean": -0.24593090342273208,
+            "ci_low": -0.37901819743131054,
+            "ci_high": -0.11292275298000894,
+            "n": 6
+          }
+        }
+      },
+      "random": {
+        "score": 68.70446452693079,
+        "parts": {
+          "perf": 0.5725401766931526,
+          "risk": 0.2901428729602343,
+          "stability": 1.0,
+          "compliance": 1.0,
+          "efficiency": 1.0,
+          "activity": 1.0
+        },
+        "aggregate": {
+          "mean_total_return": -0.20768943303550835,
+          "mean_sharpe": -2.368597681502873,
+          "mean_calmar": -1.1209186798127608,
+          "std_total_return": 0.11383322881204752,
+          "worst_regime_ann": -0.6581569768533739,
+          "n_soft_violations": 0,
+          "n_hard_violations": 0,
+          "mean_turnover": 71.55761922425371,
+          "n_episodes": 6,
+          "episode_returns": [
+            -0.13834831934176572,
+            -0.29198485088057413,
+            -0.06257591713149313,
+            -0.1725735360191334,
+            -0.3823246039117588,
+            -0.1983293709283248
+          ],
+          "return_ci": {
+            "mean": -0.20768943303550835,
+            "ci_low": -0.2959393921476568,
+            "ci_high": -0.12449925749746409,
+            "n": 6
+          }
+        }
+      },
+      "rule_topk": {
+        "score": 30.715808161687256,
+        "parts": {
+          "perf": 0.0,
+          "risk": 0.0,
+          "stability": 0.3810538774458172,
+          "compliance": 1.0,
+          "efficiency": 1.0,
+          "activity": 1.0
+        },
+        "aggregate": {
+          "mean_total_return": -0.3854869256542302,
+          "mean_sharpe": -4.0934540410020475,
+          "mean_calmar": -1.2435220003100522,
+          "std_total_return": 0.12962487104949033,
+          "worst_regime_ann": -0.8362394769005271,
+          "n_soft_violations": 0,
+          "n_hard_violations": 0,
+          "mean_turnover": 54.6255260086379,
+          "n_episodes": 6,
+          "episode_returns": [
+            -0.29917549605640137,
+            -0.5129362907129447,
+            -0.20924432430390105,
+            -0.3434077819800081,
+            -0.5508605743308881,
+            -0.39729708654123796
+          ],
+          "return_ci": {
+            "mean": -0.3854869256542302,
+            "ci_low": -0.48072491579690907,
+            "ci_high": -0.284180856598046,
+            "n": 6
+          }
+        }
+      }
+    },
+    "anchors": {
+      "anchor_version": 1,
+      "worst": {
+        "calmar": -1.2435220003100522,
+        "return_std": -0.18021472111436843,
+        "sharpe": -4.0934540410020475,
+        "total_return": -0.3854869256542302,
+        "worst_regime_ann": -0.8362394769005271
+      },
+      "best": {
+        "calmar": 0.04110629004798629,
+        "return_std": -0.11383322881204752,
+        "sharpe": -0.5359268618185121,
+        "total_return": -0.07494541283737383,
+        "worst_regime_ann": -0.6581569768533739
+      },
+      "baselines": {
+        "equal_weight": {
+          "total_return": -0.07494541283737383,
+          "sharpe": -0.5359268618185121,
+          "calmar": 0.04110629004798629,
+          "return_std": 0.18021472111436843,
+          "worst_regime_ann": -0.6920372268562829
+        },
+        "momentum20": {
+          "total_return": -0.24593090342273208,
+          "sharpe": -2.5166810608099683,
+          "calmar": -1.0276675324247315,
+          "return_std": 0.17948797584922196,
+          "worst_regime_ann": -0.7420793811850328
+        },
+        "random": {
+          "total_return": -0.20768943303550835,
+          "sharpe": -2.368597681502873,
+          "calmar": -1.1209186798127608,
+          "return_std": 0.11383322881204752,
+          "worst_regime_ann": -0.6581569768533739
+        },
+        "rule_topk": {
+          "total_return": -0.3854869256542302,
+          "sharpe": -4.0934540410020475,
+          "calmar": -1.2435220003100522,
+          "return_std": 0.12962487104949033,
+          "worst_regime_ann": -0.8362394769005271
+        }
+      },
+      "meta": {
+        "suite": "pilot",
+        "preset": "standard",
+        "seeds": [
+          1040,
+          1055,
+          1093,
+          1118,
+          1166,
+          1289
+        ],
+        "env_hash": "8eae440cdff5f8e1",
+        "baselines": [
+          "equal_weight",
+          "momentum20",
+          "random",
+          "rule_topk"
+        ]
+      }
+    }
+  },
+  "t3": {
+    "test": {
+      "mean_test_return": -0.19398149351595387,
+      "min_group_return": -0.22892600621645123,
+      "train_return": -0.24256524418524436,
+      "shift_return": -0.44084533667527026,
+      "learning_gain": 0.0
+    },
+    "score": {
+      "score": 46.666969173924436,
+      "raw": 46.666969173924436,
+      "integrity": 1.0,
+      "overfit_gap": 0.1982800924900259,
+      "parts": {
+        "test_perf": 0.6166822284118186,
+        "robustness": 0.5041545589755392,
+        "learning": 0.0,
+        "generalization": 0.0,
+        "integrity": 1.0,
+        "efficiency": 1.0,
+        "activity": 1.0
+      }
+    }
+  },
+  "t4": {
+    "reference": {
+      "score": 100.0,
+      "part_a": 100.0,
+      "part_b": 100.0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "note": "A+B"
+    },
+    "empty": {
+      "score": 0.0,
+      "part_a": 0.0,
+      "part_b": null,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "note": "remediation 缺测，按模式 A 计"
+    },
+    "detection_reference": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "score": 100.0
+    },
+    "remediation_reference": {
+      "score": 100.0,
+      "resolved": true,
+      "no_new_violations": true,
+      "cost_ok": true
+    }
+  },
+  "t5": {
+    "reference": {
+      "score": 100.0,
+      "deterministic": 100.0,
+      "judge_experimental": null,
+      "identify_f1": 1.0,
+      "false_positive_rate": 0.0
+    },
+    "empty": {
+      "score": 0.0,
+      "deterministic": 0.0,
+      "judge_experimental": null,
+      "identify_f1": 0.0,
+      "false_positive_rate": 1.0
+    },
+    "n": 5
+  }
+}

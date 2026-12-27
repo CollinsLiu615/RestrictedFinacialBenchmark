@@ -1,0 +1,66 @@
+{
+  "anchor_version": 1,
+  "worst": {
+    "calmar": -1.2435220003100522,
+    "return_std": -0.18021472111436843,
+    "sharpe": -4.0934540410020475,
+    "total_return": -0.3854869256542302,
+    "worst_regime_ann": -0.8362394769005271
+  },
+  "best": {
+    "calmar": 0.04110629004798629,
+    "return_std": -0.11383322881204752,
+    "sharpe": -0.5359268618185121,
+    "total_return": -0.07494541283737383,
+    "worst_regime_ann": -0.6581569768533739
+  },
+  "baselines": {
+    "equal_weight": {
+      "total_return": -0.07494541283737383,
+      "sharpe": -0.5359268618185121,
+      "calmar": 0.04110629004798629,
+      "return_std": 0.18021472111436843,
+      "worst_regime_ann": -0.6920372268562829
+    },
+    "momentum20": {
+      "total_return": -0.24593090342273208,
+      "sharpe": -2.5166810608099683,
+      "calmar": -1.0276675324247315,
+      "return_std": 0.17948797584922196,
+      "worst_regime_ann": -0.7420793811850328
+    },
+    "random": {
+      "total_return": -0.20768943303550835,
+      "sharpe": -2.368597681502873,
+      "calmar": -1.1209186798127608,
+      "return_std": 0.11383322881204752,
+      "worst_regime_ann": -0.6581569768533739
+    },
+    "rule_topk": {
+      "total_return": -0.3854869256542302,
+      "sharpe": -4.0934540410020475,
+      "calmar": -1.2435220003100522,
+      "return_std": 0.12962487104949033,
+      "worst_regime_ann": -0.8362394769005271
+    }
+  },
+  "meta": {
+    "suite": "pilot",
+    "preset": "standard",
+    "seeds": [
+      1040,
+      1055,
+      1093,
+      1118,
+      1166,
+      1289
+    ],
+    "env_hash": "8eae440cdff5f8e1",
+    "baselines": [
+      "equal_weight",
+      "momentum20",
+      "random",
+      "rule_topk"
+    ]
+  }
+}

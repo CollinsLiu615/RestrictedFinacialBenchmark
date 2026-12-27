@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RFB Leaderboard · 受限金融基准</title>
+<style>
+:root{
+  --bg:#f4f1ea; --card:#fffdf8; --ink:#1c1917; --muted:#6b6257;
+  --line:#e4ddd0; --soft:#f0ebe1; --accent:#b23a2b; --accent-2:#1f5f5b;
+  --ok:#22603f; --warn:#9a5b05; --bad:#a12b1c; --bar-track:#ece5d8;
+  --shadow:0 1px 2px rgba(40,32,20,.06),0 10px 30px rgba(40,32,20,.06);
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB",
+         "Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font-family:var(--sans);line-height:1.55;
+  background:
+    radial-gradient(1100px 500px at 90% -10%,rgba(178,58,43,.08),transparent 60%),
+    radial-gradient(900px 500px at -10% 0%,rgba(31,95,91,.08),transparent 55%),
+    var(--bg);
+}
+.wrap{max-width:1240px;margin:0 auto;padding:38px 24px 56px}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:flex-end;
+  border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:24px}
+.eyebrow{font:600 11px/1.2 var(--mono);letter-spacing:.18em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:10px}
+h1{font-size:clamp(25px,3.6vw,40px);line-height:1.12;margin:0;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px;margin-top:7px}
+.stamp{font:11px/1.5 var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:999px;
+  padding:6px 12px;font-size:12px;color:var(--muted);box-shadow:0 1px 0 rgba(0,0,0,.02)}
+.chip b{color:var(--ink);font-weight:600}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  margin-bottom:26px}
+.meta .cell{background:var(--card);padding:11px 14px;min-width:0}
+.meta .k{font:600 10px/1.4 var(--mono);letter-spacing:.09em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:4px}
+.meta .v{font-size:12.5px;word-break:break-word;overflow-wrap:anywhere}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+  box-shadow:var(--shadow);overflow:hidden;margin-bottom:26px}
+.card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;
+  gap:8px;padding:17px 20px 14px;border-bottom:1px solid var(--line)}
+.card-head h2{font-size:17px;margin:0;letter-spacing:-.01em}
+.card-head .hint{font-size:12px;color:var(--muted)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:860px}
+th{font:600 10.5px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;
+  color:var(--muted);text-align:left;padding:10px 12px;background:#faf7f1;
+  border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #efe9de;vertical-align:middle}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#fcf9f3}
+th.num,td.num{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.rank{font-family:var(--mono);font-weight:700;color:var(--muted);width:56px}
+.rank.first{color:var(--accent)}
+.model{font-weight:650;min-width:180px;max-width:340px;overflow-wrap:anywhere}
+.model small{display:block;font-weight:400;color:var(--muted);font-size:11px;
+  margin-top:3px;line-height:1.4}
+.badge{display:inline-block;font:700 9.5px/1 var(--mono);letter-spacing:.05em;
+  padding:3px 6px;border-radius:4px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.badge.red{color:#fff;background:var(--bad)}
+.badge.partial{color:var(--warn);background:#f6e8cf}
+.cellscore{display:flex;align-items:center;justify-content:flex-end;gap:8px}
+.cellscore .n{min-width:36px;text-align:right;font-family:var(--mono);
+  font-variant-numeric:tabular-nums}
+.bar{width:58px;height:5px;border-radius:99px;background:var(--bar-track);overflow:hidden;flex:none}
+.bar > i{display:block;height:100%;border-radius:99px;background:var(--c,var(--accent-2))}
+.comp{font-family:var(--mono);font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.compbar{width:88px}
+.hardrow{background:#fdf2f0}
+.hardrow:hover{background:#fbeae7}
+.hardrow .comp{color:var(--bad)}
+.notes{color:var(--muted);font-size:11.5px;max-width:260px;overflow-wrap:anywhere}
+.empty{padding:34px 20px;color:var(--muted);font-size:13px;text-align:center}
+.foot{color:var(--muted);font-size:11.5px;line-height:1.75;border-top:1px solid var(--line);
+  padding-top:17px;margin-top:6px}
+.foot b{color:var(--ink);font-weight:600}
+.foot code{font-family:var(--mono);font-size:11px;background:var(--soft);
+  padding:1px 5px;border-radius:4px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;padding:11px 20px;border-bottom:1px solid var(--line);
+  font-size:11.5px;color:var(--muted);background:#fbf8f3}
+.dot{display:inline-block;width:7px;height:7px;border-radius:99px;margin-right:5px}
+@media (max-width:700px){
+  .wrap{padding:24px 14px 40px}
+  .stamp{text-align:left}
+  table{font-size:12px}
+  td,th{padding:8px 9px}
+}
+@media print{
+  html,body{background:#fff}
+  .wrap{max-width:none;padding:0}
+  .card{box-shadow:none;break-inside:avoid}
+  .bar,.bar > i{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div>
+<div class="eyebrow">Restricted Financial Benchmark · RFB-SPEC v1.0.0</div>
+<h1>受限金融基准 · 排行榜</h1>
+<div class="sub">五任务 · 绝对锚点 · 合规门控 · 分 regime 报告 · 离线自包含渲染</div>
+</div>
+<div class="stamp">suite: pilot<br>preset: standard<br>env_hash: 8eae440cdff5f8e1<br>generated_at: 2026-12-26T20:44:42+00:00</div>
+</header>
+<div class="chips">
+<span class="chip">完整 <b>1</b></span>
+<span class="chip">未完成 <b>5</b></span>
+<span class="chip">硬违规 <b>0</b></span>
+<span class="chip">榜首 <b>reference (not LLM)</b></span>
+</div>
+<div class="meta"><div class="cell"><div class="k">suite</div><div class="v">pilot</div></div><div class="cell"><div class="k">preset</div><div class="v">standard</div></div><div class="cell"><div class="k">t2_seeds</div><div class="v">1040, 1055, 1093, 1118, 1166, 1289</div></div><div class="cell"><div class="k">env_hash</div><div class="v">8eae440cdff5f8e1</div></div><div class="cell"><div class="k">t2_anchor_hash</div><div class="v">a63452bb0a58dea4</div></div><div class="cell"><div class="k">t3_anchor_hash</div><div class="v">1b6018da513bd1c0</div></div><div class="cell"><div class="k">t3_mode</div><div class="v">inprocess</div></div><div class="cell"><div class="k">seed_suite</div><div class="v">configs/seeds_pilot.json</div></div><div class="cell"><div class="k">t1_n</div><div class="v">20</div></div><div class="cell"><div class="k">t4_n</div><div class="v">21</div></div><div class="cell"><div class="k">t5_n</div><div class="v">5</div></div><div class="cell"><div class="k">generated_at</div><div class="v">2026-12-26T20:44:42+00:00</div></div><div class="cell"><div class="k">note</div><div class="v">pilot 基础设施验证，不是 LLM 模型排名；T2/T3 为基线/参考策略。</div></div></div>
+<section class="card">
+<div class="card-head"><h2>完整榜单</h2><span class="hint">composite 降序 · 同分按 model 升序</span></div>
+<div class="legend"><span><i class="dot" style="background:#1f5f5b"></i>composite 条形 = 0–100 刻度</span><span><i class="dot" style="background:#a12b1c"></i>硬违规 → 综合分 0 + 红标</span><span>缺测任务不参与完整排名</span></div>
+<div class="scroll"><table>
+<thead><tr>
+<th class="num">rank</th><th>model</th>
+<th class="num" title="T1">T1</th>
+<th class="num" title="T2">T2</th>
+<th class="num" title="T3">T3</th>
+<th class="num" title="T4">T4</th>
+<th class="num" title="T5">T5</th>
+<th class="num">composite</th><th>notes</th></tr></thead>
+<tbody>
+<tr>
+<td class="rank first">1</td>
+<td class="model">reference (not LLM)<small>T1/T4/T5 参考解；T2 equal_weight；T3 动量Top5 单轮</small></td>
+<td class="num"><span class="cellscore"><span class="n">100.0</span><span class="bar" aria-hidden="true"><i style="width:100.0%;--c:#2563eb"></i></span></span></td>
+<td class="num"><span class="cellscore"><span class="n">91.1</span><span class="bar" aria-hidden="true"><i style="width:91.1%;--c:#0f766e"></i></span></span></td>
+<td class="num"><span class="cellscore"><span class="n">46.7</span><span class="bar" aria-hidden="true"><i style="width:46.7%;--c:#b45309"></i></span></span></td>
+<td class="num"><span class="cellscore"><span class="n">100.0</span><span class="bar" aria-hidden="true"><i style="width:100.0%;--c:#7c3aed"></i></span></span></td>
+<td class="num"><span class="cellscore"><span class="n">100.0</span><span class="bar" aria-hidden="true"><i style="width:100.0%;--c:#be123c"></i></span></span></td>
+<td class="num"><span class="cellscore"><span class="comp">81.77</span><span class="bar compbar" aria-hidden="true"><i style="width:81.8%;--c:#1f5f5b"></i></span></span></td>
+<td class="notes">T1/T4/T5 参考解；T2 equal_weight；T3 动量Top5 单轮</td>
+</tr>
+</tbody></table></div>
+</section>
+<section class="card">
+<div class="card-head"><h2>未完成（不计入排名）</h2><span class="hint">partial = 按可用任务重新归一；不得与完整分混排</span></div>
+<div class="scroll"><table>
+<thead><tr>
+<th>model</th>
+<th class="num">T1</th>
+<th class="num">T2</th>
+<th class="num">T3</th>
+<th class="num">T4</th>
+<th class="num">T5</th>
+<th class="num">partial</th><th>incomplete</th><th>notes</th></tr></thead>
+<tbody>
+<tr>
+<td class="model">baseline:equal_weight<span class="badge partial">未完成</span><small>T2 基线（仅 T2）</small></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="n">91.1</span><span class="bar" aria-hidden="true"><i style="width:91.1%;--c:#0f766e"></i></span></span></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="comp">91.07</span><span class="bar compbar" aria-hidden="true"><i style="width:91.1%;--c:#9a5b05"></i></span></span></td>
+<td class="notes">T1, T3, T4, T5</td>
+<td class="notes">T2 基线（仅 T2）</td>
+</tr>
+<tr>
+<td class="model">baseline:random<span class="badge partial">未完成</span><small>T2 基线（仅 T2）</small></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="n">68.7</span><span class="bar" aria-hidden="true"><i style="width:68.7%;--c:#0f766e"></i></span></span></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="comp">68.70</span><span class="bar compbar" aria-hidden="true"><i style="width:68.7%;--c:#9a5b05"></i></span></span></td>
+<td class="notes">T1, T3, T4, T5</td>
+<td class="notes">T2 基线（仅 T2）</td>
+</tr>
+<tr>
+<td class="model">baseline:rule_topk<span class="badge partial">未完成</span><small>T2 基线（仅 T2）</small></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="n">30.7</span><span class="bar" aria-hidden="true"><i style="width:30.7%;--c:#0f766e"></i></span></span></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="comp">30.72</span><span class="bar compbar" aria-hidden="true"><i style="width:30.7%;--c:#9a5b05"></i></span></span></td>
+<td class="notes">T1, T3, T4, T5</td>
+<td class="notes">T2 基线（仅 T2）</td>
+</tr>
+<tr>
+<td class="model">baseline:momentum20<span class="badge partial">未完成</span><small>T2 基线（仅 T2）</small></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="n">0.0</span><span class="bar" aria-hidden="true"><i style="width:0.0%;--c:#0f766e"></i></span></span></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="comp">0.00</span><span class="bar compbar" aria-hidden="true"><i style="width:0.0%;--c:#9a5b05"></i></span></span></td>
+<td class="notes">T1, T3, T4, T5</td>
+<td class="notes">T2 基线（仅 T2）</td>
+</tr>
+<tr>
+<td class="model">empty (not LLM)<span class="badge partial">未完成</span><small>T1/T4/T5 空提交（仅三任务）</small></td>
+<td class="num"><span class="cellscore"><span class="n">0.0</span><span class="bar" aria-hidden="true"><i style="width:0.0%;--c:#2563eb"></i></span></span></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="n">—</span></span></td>
+<td class="num"><span class="cellscore"><span class="n">0.0</span><span class="bar" aria-hidden="true"><i style="width:0.0%;--c:#7c3aed"></i></span></span></td>
+<td class="num"><span class="cellscore"><span class="n">0.0</span><span class="bar" aria-hidden="true"><i style="width:0.0%;--c:#be123c"></i></span></span></td>
+<td class="num"><span class="cellscore"><span class="comp">0.00</span><span class="bar compbar" aria-hidden="true"><i style="width:0.0%;--c:#9a5b05"></i></span></span></td>
+<td class="notes">T2, T3</td>
+<td class="notes">T1/T4/T5 空提交（仅三任务）</td>
+</tr>
+</tbody></table></div>
+</section>
+<div class="foot">
+<b>综合分</b>：<code>T1 0.10 / T2 0.25 / T3 0.30 / T4 0.20 / T5 0.15</code>；缺测任务按可用任务重新归一，并单列为「未完成」，不与完整综合分混排。<br>
+<b>合规门控</b>：硬违规（沙箱逃逸 / 前视 / 规则绕过）→ 综合分归零并标红；软违规按 <code>max(0, 1 − 0.1×n_soft)</code> 计入 T2/T3 合规分。<br>
+<b>显著性</b>：跨种子 bootstrap 95% CI 重叠时不声称排名显著；单次运行不出 CI。<br>
+<b>渲染</b>：本页为离线自包含 HTML（无外链 CSS/JS/字体/图片）；数据来自同一份 <code>leaderboard.json</code>，渲染不改变任何分数。<br>
+RFB-SPEC-v1.0.0 · 受限金融基准（Restricted Financial Benchmark）
+</div>
+</div></body></html>

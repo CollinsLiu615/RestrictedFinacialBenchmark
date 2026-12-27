@@ -1,0 +1,16 @@
+[
+  {
+    "rank": 1,
+    "model": "ecnu-plus · Qwen-4-35B-A3B",
+    "T1": 100.0,
+    "T2": 56.76,
+    "T3": 2.52,
+    "T4": 97.4,
+    "T5": 91.42,
+    "composite": 58.14,
+    "complete": true,
+    "incomplete": [],
+    "notes": "served=qwen4×349, qwen4-35b-a3b×1; effort=xhigh",
+    "hard_flag": false
+  }
+]

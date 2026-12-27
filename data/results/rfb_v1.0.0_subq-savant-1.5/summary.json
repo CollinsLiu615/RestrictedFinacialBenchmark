@@ -1,0 +1,105 @@
+{
+  "run_id": "rfb_v1.0.0_subq-savant-1.5",
+  "seeds": {
+    "train": [
+      1001,
+      1005,
+      1006,
+      1010,
+      1024,
+      1033
+    ]
+  },
+  "models": {
+    "subq-savant-1.5": {
+      "label": "subq-savant-1.5 · SubQ Savant 1.5",
+      "backbone": "SubQ Savant 1.5",
+      "reasoning_effort": "max",
+      "task_scores": {
+        "T3": 37.36187665916046,
+        "T1": 96.66666666666667,
+        "T4": 98.402,
+        "T5": 94.0952380952381,
+        "T2": 27.86864921921211
+      },
+      "composite": {
+        "composite": 61.63707768350355,
+        "complete": true,
+        "weights_used": {
+          "T3": 0.3,
+          "T1": 0.1,
+          "T4": 0.2,
+          "T5": 0.15,
+          "T2": 0.25
+        },
+        "incomplete": []
+      },
+      "ci": {
+        "T3": {
+          "mean_test_return": {
+            "mean": -0.31270485526015857,
+            "ci_low": -0.3372443463579914,
+            "ci_high": -0.28606826565938953,
+            "n": 18
+          },
+          "score": {
+            "mean": 36.482607126706206,
+            "ci_low": 31.929783681725585,
+            "ci_high": 41.12582465466218,
+            "n": 18,
+            "B": 1000
+          }
+        },
+        "T1": {
+          "accuracy": {
+            "mean": 0.9666666666666667,
+            "ci_low": 0.9166666666666666,
+            "ci_high": 1.0,
+            "n": 60
+          }
+        },
+        "T4": {
+          "mean": 98.03190476190477,
+          "ci_low": 95.04800000000002,
+          "ci_high": 100.0,
+          "n": 21
+        },
+        "T5": {
+          "mean": 92.666,
+          "ci_low": 81.66499999999999,
+          "ci_high": 100.0,
+          "n": 10
+        },
+        "T2": {
+          "score": {
+            "mean": 32.42315611307849,
+            "ci_low": 24.13143514223608,
+            "ci_high": 56.405457985792985,
+            "n": 6,
+            "B": 1000
+          }
+        }
+      },
+      "usage": {
+        "calls": 352,
+        "failures": 0,
+        "tokens_in": 550126,
+        "tokens_out": 3955819,
+        "tokens_total": 4505945,
+        "cost_usd": 0.0,
+        "served_models": {
+          "subq-savant-1.5": 352
+        },
+        "finish_reasons": {
+          "stop": 340,
+          "length": 12
+        },
+        "latency_ms_mean": 78257.7,
+        "latency_ms_p95": 579547.1,
+        "latency_ms_max": 662212.2,
+        "errors": []
+      },
+      "task_errors": {}
+    }
+  }
+}

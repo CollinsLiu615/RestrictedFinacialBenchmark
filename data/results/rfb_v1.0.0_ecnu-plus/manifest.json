@@ -1,0 +1,54 @@
+{
+  "generated_at": "2026-12-26T20:45:15+00:00",
+  "rfb_version": "1.0.0",
+  "kind": "score",
+  "suite": {
+    "suite": "suite_v1",
+    "suite_version": "1.0.0",
+    "spec_version": "1.0.0"
+  },
+  "benchmark_version": "1.0.0",
+  "models": {
+    "ecnu-plus": {
+      "base_url": "https://chat.ecnu.edu.cn/open/api/v1",
+      "model_id": "ecnu-plus",
+      "api_key_env": "ECNU_API_KEY",
+      "provider": "openai_compatible",
+      "display_name": "Qwen-4-35B-A3B",
+      "backbone": "Qwen-4-35B-A3B",
+      "extra": {
+        "reasoning_effort": "xhigh",
+        "max_tokens": 16384,
+        "timeout_seconds": 600,
+        "max_retries": 4,
+        "retry_backoff_seconds": 1.0
+      },
+      "tags": [
+        "ecnu",
+        "qwen",
+        "reasoning",
+        "openai-compatible"
+      ]
+    }
+  },
+  "train_seeds": [
+    1001,
+    1005,
+    1006,
+    1010,
+    1024,
+    1033
+  ],
+  "t2_seeds": [
+    1001,
+    1005,
+    1006,
+    1010,
+    1024,
+    1033
+  ],
+  "t2_anchors_file": "configs/anchors_T2_smoke_0fa3e40f.json",
+  "t2_anchors_hash": "3c1a55dd8bbe79fa",
+  "key_file": "api-Key/Key.txt",
+  "elapsed_sec": 1190.6
+}

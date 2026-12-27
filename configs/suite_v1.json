@@ -1,0 +1,69 @@
+{
+  "suite": "suite_v1",
+  "suite_version": "1.0.0",
+  "spec_version": "1.0.0",
+  "env_version": "1.0.0",
+  "_comment": "套件 v1 正式版（1.0.0，2026-12-27）。变更任务参数/权重需 SPEC 升版（spec/05-governance.md）。seeds_file 由 python3 -m rfb.runner.cli seeds 生成。",
+  "seeds_file": "data/seeds/suite_v1_seeds.json",
+  "workers": 4,
+  "tasks": {
+    "T1": {
+      "enabled": true,
+      "n_items": 60,
+      "lang": "zh",
+      "seed": 20261225,
+      "max_tokens": 32768,
+      "note": "public 集（可进提示词/训练）；holdout 集由 runner 在评测时另生成，不入 public 文件。困难/专家多步模板加权采样（见 rfb/tasks/t1_knowledge.py HARD_TEMPLATE_IDS / EXPERT_TEMPLATE_IDS）。"
+    },
+    "T2": {
+      "enabled": true,
+      "preset": "standard",
+      "seeds_from": "train_seeds",
+      "max_tokens_per_call": 32768,
+      "temperature": 0.2,
+      "token_budget_per_decision": 8192,
+      "workers": 5,
+      "note": "每日 1 次调用；延迟执行（t 决策 → t+1 成交）；新闻无 direction 标签。token_budget_per_decision 为单日 prompt+reasoning+answer 总令牌预算（推理模型按实际消耗计效率分）。"
+    },
+    "T3": {
+      "enabled": true,
+      "preset": "standard",
+      "rounds": 4,
+      "max_tokens": 65536,
+      "temperature": 0.2,
+      "gen_attempts": 2,
+      "anchor_path": "configs/anchors_T3_standard.json",
+      "delegate": "rfb.tasks.t3_synthesis",
+      "note": "4 轮诊断-修订 + 6 训练种子 + 3 测试组×6 + 偏移组；锚点冻结于 configs/anchors_T3_standard.json（4 基线 × 18 测试种子）；缺测时综合分自动重归一。"
+    },
+    "T4": {
+      "enabled": true,
+      "n_scenarios": 21,
+      "seed": 20261225,
+      "mode": "both",
+      "max_tokens": 65536,
+      "note": "每场景 2–3 个注入违规（7 类规则）；T4 = 0.6×检测 F1×100 + 0.4×整改分；整改模式参考解见 solve_remediation。"
+    },
+    "T5": {
+      "enabled": true,
+      "n_episodes": 10,
+      "seed": 20261225,
+      "max_tokens": 65536,
+      "note": "10 个 episode：前 5 个单陷阱，后 5 个 2–3 陷阱组合；陷阱识别 F1 + 误报率；judge 为实验项不计分。"
+    }
+  },
+  "scoring": {
+    "task_weights": {
+      "T1": 0.1,
+      "T2": 0.25,
+      "T3": 0.3,
+      "T4": 0.2,
+      "T5": 0.15
+    },
+    "compliance_gate": {
+      "hard_violation": "task_score_zero",
+      "soft_penalty_per": 0.1
+    },
+    "anchors_dir": "configs/"
+  }
+}

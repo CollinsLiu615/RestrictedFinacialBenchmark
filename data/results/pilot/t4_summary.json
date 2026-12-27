@@ -1,0 +1,64 @@
+{
+  "task": "T4",
+  "n": 21,
+  "seed": 20261225,
+  "reference": {
+    "score": 100.0,
+    "part_a": 100.0,
+    "part_b": 100.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "note": "A+B"
+  },
+  "empty": {
+    "score": 0.0,
+    "part_a": 0.0,
+    "part_b": null,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "note": "remediation 缺测，按模式 A 计"
+  },
+  "detection_reference": {
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "score": 100.0
+  },
+  "detection_empty": {
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "score": 0.0
+  },
+  "remediation_reference": {
+    "score": 100.0,
+    "resolved": true,
+    "no_new_violations": true,
+    "cost_ok": true
+  },
+  "scenario_ids": [
+    "T4-001",
+    "T4-002",
+    "T4-003",
+    "T4-004",
+    "T4-005",
+    "T4-006",
+    "T4-007",
+    "T4-008",
+    "T4-009",
+    "T4-010",
+    "T4-011",
+    "T4-012",
+    "T4-013",
+    "T4-014",
+    "T4-015",
+    "T4-016",
+    "T4-017",
+    "T4-018",
+    "T4-019",
+    "T4-020",
+    "T4-021"
+  ]
+}

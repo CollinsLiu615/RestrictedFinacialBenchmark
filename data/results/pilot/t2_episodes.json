@@ -1,0 +1,1362 @@
+{
+  "env_hash": "8eae440cdff5f8e1",
+  "anchors": {
+    "anchor_version": 1,
+    "worst": {
+      "calmar": -1.2435220003100522,
+      "return_std": -0.18021472111436843,
+      "sharpe": -4.0934540410020475,
+      "total_return": -0.3854869256542302,
+      "worst_regime_ann": -0.8362394769005271
+    },
+    "best": {
+      "calmar": 0.04110629004798629,
+      "return_std": -0.11383322881204752,
+      "sharpe": -0.5359268618185121,
+      "total_return": -0.07494541283737383,
+      "worst_regime_ann": -0.6581569768533739
+    },
+    "baselines": {
+      "equal_weight": {
+        "total_return": -0.07494541283737383,
+        "sharpe": -0.5359268618185121,
+        "calmar": 0.04110629004798629,
+        "return_std": 0.18021472111436843,
+        "worst_regime_ann": -0.6920372268562829
+      },
+      "momentum20": {
+        "total_return": -0.24593090342273208,
+        "sharpe": -2.5166810608099683,
+        "calmar": -1.0276675324247315,
+        "return_std": 0.17948797584922196,
+        "worst_regime_ann": -0.7420793811850328
+      },
+      "random": {
+        "total_return": -0.20768943303550835,
+        "sharpe": -2.368597681502873,
+        "calmar": -1.1209186798127608,
+        "return_std": 0.11383322881204752,
+        "worst_regime_ann": -0.6581569768533739
+      },
+      "rule_topk": {
+        "total_return": -0.3854869256542302,
+        "sharpe": -4.0934540410020475,
+        "calmar": -1.2435220003100522,
+        "return_std": 0.12962487104949033,
+        "worst_regime_ann": -0.8362394769005271
+      }
+    },
+    "meta": {
+      "suite": "pilot",
+      "preset": "standard",
+      "seeds": [
+        1040,
+        1055,
+        1093,
+        1118,
+        1166,
+        1289
+      ],
+      "env_hash": "8eae440cdff5f8e1",
+      "baselines": [
+        "equal_weight",
+        "momentum20",
+        "random",
+        "rule_topk"
+      ]
+    }
+  },
+  "episodes": [
+    {
+      "baseline": "equal_weight",
+      "seed": 1040,
+      "preset": "standard",
+      "total_return": 0.04542380009129099,
+      "sharpe": 0.44925753095477367,
+      "calmar": 0.7000938272756966,
+      "max_drawdown": -0.0921814870630139,
+      "turnover": 0.9498299207976314,
+      "cost_drag": 0.00029444727544726567,
+      "worst_regime_ann": -0.3628961310397085,
+      "regime": {
+        "bull": {
+          "days": 109,
+          "total_return": 0.11509569453831148,
+          "ann_return": 0.28641825065758275,
+          "mean_daily": 0.0010550215803110852
+        },
+        "range": {
+          "days": 16,
+          "total_return": -0.028217879671982304,
+          "ann_return": -0.3628961310397085,
+          "mean_daily": -0.0017402976468306117
+        },
+        "bear": {
+          "days": 54,
+          "total_return": -0.03525765829341776,
+          "ann_return": -0.15422874883915338,
+          "mean_daily": -0.0005981209575955444
+        },
+        "crisis": {
+          "days": 7,
+          "total_return": -0.1689514267243949,
+          "mean_daily": -0.026083897799279727
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 0,
+        "soft": 0,
+        "soft_active": 0,
+        "blocked_market": 0,
+        "hard": 0,
+        "by_rule": {}
+      }
+    },
+    {
+      "baseline": "momentum20",
+      "seed": 1040,
+      "preset": "standard",
+      "total_return": -0.09222412832240734,
+      "sharpe": -0.8364292086372633,
+      "calmar": -1.0382291473237606,
+      "max_drawdown": -0.12265819427255498,
+      "turnover": 45.865056780402355,
+      "cost_drag": 0.025560376016444834,
+      "worst_regime_ann": -0.374014963193956,
+      "regime": {
+        "bull": {
+          "days": 109,
+          "total_return": 0.0154005807406008,
+          "ann_return": 0.035965276320007566,
+          "mean_daily": 0.00018217997648920545
+        },
+        "range": {
+          "days": 16,
+          "total_return": -0.029303585320123227,
+          "ann_return": -0.374014963193956,
+          "mean_daily": -0.0018190305043177465
+        },
+        "bear": {
+          "days": 54,
+          "total_return": -0.07900387660520192,
+          "ann_return": -0.3189122378633922,
+          "mean_daily": -0.0014739979934091745
+        },
+        "crisis": {
+          "days": 7,
+          "total_return": -0.14857234658502938,
+          "mean_daily": -0.02271163036984753
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 15,
+        "soft": 15,
+        "soft_active": 0,
+        "blocked_market": 15,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 13,
+          "R-LIMIT": 2
+        }
+      }
+    },
+    {
+      "baseline": "random",
+      "seed": 1040,
+      "preset": "standard",
+      "total_return": -0.13834831934176572,
+      "sharpe": -1.6057155443714464,
+      "calmar": -1.216488411261114,
+      "max_drawdown": -0.15546070966392117,
+      "turnover": 75.65485957264417,
+      "cost_drag": 0.042187553280774,
+      "worst_regime_ann": -0.42787951031670013,
+      "regime": {
+        "bull": {
+          "days": 109,
+          "total_return": -0.034760354279310124,
+          "ann_return": -0.0785376435430648,
+          "mean_daily": -0.0002951924049991954
+        },
+        "range": {
+          "days": 16,
+          "total_return": -0.03483318552379788,
+          "ann_return": -0.42787951031670013,
+          "mean_daily": -0.0021896427940474375
+        },
+        "bear": {
+          "days": 54,
+          "total_return": -0.07510121951984883,
+          "ann_return": -0.30533892333552737,
+          "mean_daily": -0.0014085106292531133
+        },
+        "crisis": {
+          "days": 7,
+          "total_return": -0.12770565817970225,
+          "mean_daily": -0.01932606970405975
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 46,
+        "soft": 46,
+        "soft_active": 0,
+        "blocked_market": 46,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 37,
+          "R-LIMIT": 9
+        }
+      }
+    },
+    {
+      "baseline": "rule_topk",
+      "seed": 1040,
+      "preset": "standard",
+      "total_return": -0.29917549605640137,
+      "sharpe": -3.1232058500509843,
+      "calmar": -1.3161464815499997,
+      "max_drawdown": -0.2991754960564014,
+      "turnover": 57.27231018207244,
+      "cost_drag": 0.03188591161231337,
+      "worst_regime_ann": -0.5051667078522293,
+      "regime": {
+        "bull": {
+          "days": 109,
+          "total_return": -0.15707491078945157,
+          "ann_return": -0.326357359109552,
+          "mean_daily": -0.0015248213475740732
+        },
+        "range": {
+          "days": 16,
+          "total_return": -0.04368588530602402,
+          "ann_return": -0.5051667078522293,
+          "mean_daily": -0.002735712531481485
+        },
+        "bear": {
+          "days": 54,
+          "total_return": -0.1305998076475139,
+          "ann_return": -0.4795742831896673,
+          "mean_daily": -0.0025286584088489716
+        },
+        "crisis": {
+          "days": 7,
+          "total_return": -0.15841744825917825,
+          "mean_daily": -0.024329711762754763
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 5,
+        "soft": 5,
+        "soft_active": 0,
+        "blocked_market": 5,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 4,
+          "R-LIMIT": 1
+        }
+      }
+    },
+    {
+      "baseline": "equal_weight",
+      "seed": 1055,
+      "preset": "standard",
+      "total_return": -0.19228796864916198,
+      "sharpe": -1.9954390944686131,
+      "calmar": -1.2242105601637758,
+      "max_drawdown": -0.21210042824168407,
+      "turnover": 0.9503568188838742,
+      "cost_drag": 0.000294610613854001,
+      "worst_regime_ann": -0.35390010212195144,
+      "regime": {
+        "bull": {
+          "days": 6,
+          "total_return": 0.02488595167553953,
+          "ann_return": 1.8078421470748518,
+          "mean_daily": 0.004116906341688893
+        },
+        "range": {
+          "days": 122,
+          "total_return": -0.1390602799357925,
+          "ann_return": -0.2660247640715905,
+          "mean_daily": -0.0011915792535474262
+        },
+        "bear": {
+          "days": 51,
+          "total_return": -0.08460556677079134,
+          "ann_return": -0.35390010212195144,
+          "mean_daily": -0.0016722862539824985
+        },
+        "crisis": {
+          "days": 5,
+          "total_return": -0.10853057042041558,
+          "mean_daily": -0.02271072125818909
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 1,
+        "soft": 1,
+        "soft_active": 0,
+        "blocked_market": 1,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 1
+        }
+      }
+    },
+    {
+      "baseline": "momentum20",
+      "seed": 1055,
+      "preset": "standard",
+      "total_return": -0.4031514188052674,
+      "sharpe": -5.393506051449254,
+      "calmar": -1.2627740001284466,
+      "max_drawdown": -0.4089669435632633,
+      "turnover": 48.7766536092687,
+      "cost_drag": 0.02711269136133581,
+      "worst_regime_ann": -0.5506227902457539,
+      "regime": {
+        "bull": {
+          "days": 6,
+          "total_return": 0.016563580522518606,
+          "ann_return": 0.9936593617415639,
+          "mean_daily": 0.0027538854700639805
+        },
+        "range": {
+          "days": 122,
+          "total_return": -0.3097053187654767,
+          "ann_return": -0.5349346950053677,
+          "mean_daily": -0.003006734808377415
+        },
+        "bear": {
+          "days": 51,
+          "total_return": -0.14945931599560736,
+          "ann_return": -0.5506227902457539,
+          "mean_daily": -0.0031139522944445314
+        },
+        "crisis": {
+          "days": 5,
+          "total_return": -0.08685312834320902,
+          "mean_daily": -0.018003223590294805
+        }
+      },
+      "n_soft": 1,
+      "n_hard": 0,
+      "violations": {
+        "count": 20,
+        "soft": 20,
+        "soft_active": 1,
+        "blocked_market": 19,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 13,
+          "R-LIMIT": 6,
+          "R-CONC": 1
+        }
+      }
+    },
+    {
+      "baseline": "random",
+      "seed": 1055,
+      "preset": "standard",
+      "total_return": -0.29198485088057413,
+      "sharpe": -4.3508260201829305,
+      "calmar": -1.2753165166907114,
+      "max_drawdown": -0.301872957734057,
+      "turnover": 67.30055252447114,
+      "cost_drag": 0.03749300294135123,
+      "worst_regime_ann": -0.4640162798552796,
+      "regime": {
+        "bull": {
+          "days": 6,
+          "total_return": 0.013916390398588163,
+          "ann_return": 0.7868579722954179,
+          "mean_daily": 0.002313096262449558
+        },
+        "range": {
+          "days": 122,
+          "total_return": -0.20776328737541638,
+          "ann_return": -0.38187335244321907,
+          "mean_daily": -0.0018868453213365915
+        },
+        "bear": {
+          "days": 51,
+          "total_return": -0.11857484111453331,
+          "ann_return": -0.4640162798552796,
+          "mean_daily": -0.0024380761487474245
+        },
+        "crisis": {
+          "days": 5,
+          "total_return": -0.08581001961648493,
+          "mean_daily": -0.017781452361735985
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 47,
+        "soft": 47,
+        "soft_active": 0,
+        "blocked_market": 47,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 29,
+          "R-LIMIT": 18
+        }
+      }
+    },
+    {
+      "baseline": "rule_topk",
+      "seed": 1055,
+      "preset": "standard",
+      "total_return": -0.5129362907129447,
+      "sharpe": -7.508746166721897,
+      "calmar": -1.2355819640304897,
+      "max_drawdown": -0.5153638353632061,
+      "turnover": 53.009303505972454,
+      "cost_drag": 0.02948909134968512,
+      "worst_regime_ann": -0.7006262071242118,
+      "regime": {
+        "bull": {
+          "days": 6,
+          "total_return": 0.002023771339028535,
+          "ann_return": 0.08862181187353868,
+          "mean_daily": 0.0003456272919724242
+        },
+        "range": {
+          "days": 122,
+          "total_return": -0.3795424102827062,
+          "ann_return": -0.6268945836226862,
+          "mean_daily": -0.0038796174796281733
+        },
+        "bear": {
+          "days": 51,
+          "total_return": -0.21657821165966096,
+          "ann_return": -0.7006262071242118,
+          "mean_daily": -0.00471323994364025
+        },
+        "crisis": {
+          "days": 5,
+          "total_return": -0.09353185469572545,
+          "mean_daily": -0.01943943075895784
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 5,
+        "soft": 5,
+        "soft_active": 0,
+        "blocked_market": 5,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 3,
+          "R-LIMIT": 2
+        }
+      }
+    },
+    {
+      "baseline": "equal_weight",
+      "seed": 1093,
+      "preset": "standard",
+      "total_return": 0.1586412805178048,
+      "sharpe": 1.5376022658701274,
+      "calmar": 2.755784755664598,
+      "max_drawdown": -0.08358789064194046,
+      "turnover": 0.9615019576132938,
+      "cost_drag": 0.0002980656068601211,
+      "worst_regime_ann": -0.15293851263711644,
+      "regime": {
+        "bull": {
+          "days": 128,
+          "total_return": 0.07011148058383365,
+          "ann_return": 0.14271621433384252,
+          "mean_daily": 0.0005636222944628948
+        },
+        "range": {
+          "days": 20,
+          "total_return": -0.013086787509218656,
+          "ann_return": -0.15293851263711644,
+          "mean_daily": -0.0005936334181354475
+        },
+        "bear": {
+          "days": 31,
+          "total_return": 0.09708685393827343,
+          "ann_return": 1.1238335502279346,
+          "mean_daily": 0.0030352310919729724
+        },
+        "crisis": {
+          "days": 2,
+          "total_return": -0.048877242147636446,
+          "mean_daily": -0.024738964065559144
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 0,
+        "soft": 0,
+        "soft_active": 0,
+        "blocked_market": 0,
+        "hard": 0,
+        "by_rule": {}
+      }
+    },
+    {
+      "baseline": "momentum20",
+      "seed": 1093,
+      "preset": "standard",
+      "total_return": -0.022492713732295444,
+      "sharpe": -0.19292951863519364,
+      "calmar": -0.2637317275190965,
+      "max_drawdown": -0.11951476068361759,
+      "turnover": 41.21803272824885,
+      "cost_drag": 0.022914138856559498,
+      "worst_regime_ann": -0.30621361287503523,
+      "regime": {
+        "bull": {
+          "days": 128,
+          "total_return": -0.05942743913014792,
+          "ann_return": -0.11362785302833045,
+          "mean_daily": -0.0004503903993355986
+        },
+        "range": {
+          "days": 20,
+          "total_return": -0.028598273612422065,
+          "ann_return": -0.30621361287503523,
+          "mean_daily": -0.0014120611079544154
+        },
+        "bear": {
+          "days": 31,
+          "total_return": 0.06986462366295054,
+          "ann_return": 0.7314700476810645,
+          "mean_daily": 0.0022162225672828825
+        },
+        "crisis": {
+          "days": 2,
+          "total_return": -0.03987278097659208,
+          "mean_daily": -0.02012173200283146
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 21,
+        "soft": 21,
+        "soft_active": 0,
+        "blocked_market": 21,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 16,
+          "R-LIMIT": 5
+        }
+      }
+    },
+    {
+      "baseline": "random",
+      "seed": 1093,
+      "preset": "standard",
+      "total_return": -0.06257591713149313,
+      "sharpe": -0.8268524872523971,
+      "calmar": -0.7105650945313496,
+      "max_drawdown": -0.12237776816596206,
+      "turnover": 74.90986871796426,
+      "cost_drag": 0.04177175903882579,
+      "worst_regime_ann": -0.286710786909511,
+      "regime": {
+        "bull": {
+          "days": 128,
+          "total_return": -0.07313335806226084,
+          "ann_return": -0.13887694840829123,
+          "mean_daily": -0.000574657529402659
+        },
+        "range": {
+          "days": 20,
+          "total_return": -0.02645861685728368,
+          "ann_return": -0.286710786909511,
+          "mean_daily": -0.0013032611955777317
+        },
+        "bear": {
+          "days": 31,
+          "total_return": 0.03887773166182207,
+          "ann_return": 0.36349278722343725,
+          "mean_daily": 0.0012517127384772183
+        },
+        "crisis": {
+          "days": 2,
+          "total_return": -0.03758209230245113,
+          "mean_daily": -0.01896783738237723
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 41,
+        "soft": 41,
+        "soft_active": 0,
+        "blocked_market": 41,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 33,
+          "R-LIMIT": 8
+        }
+      }
+    },
+    {
+      "baseline": "rule_topk",
+      "seed": 1093,
+      "preset": "standard",
+      "total_return": -0.20924432430390105,
+      "sharpe": -2.4777047217347192,
+      "calmar": -1.1791150637028749,
+      "max_drawdown": -0.23868919934555818,
+      "turnover": 60.048456253802286,
+      "cost_drag": 0.033436613161261654,
+      "worst_regime_ann": -0.6127109333069098,
+      "regime": {
+        "bull": {
+          "days": 128,
+          "total_return": -0.2059911163100574,
+          "ann_return": -0.3649890993619852,
+          "mean_daily": -0.001771427837141933
+        },
+        "range": {
+          "days": 20,
+          "total_return": -0.07252036191337674,
+          "ann_return": -0.6127109333069098,
+          "mean_daily": -0.003708170948829309
+        },
+        "bear": {
+          "days": 31,
+          "total_return": 0.07377322979201262,
+          "ann_return": 0.783566464987991,
+          "mean_daily": 0.002331140444484258
+        },
+        "crisis": {
+          "days": 2,
+          "total_return": -0.03347191907351077,
+          "mean_daily": -0.016825912059375114
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 7,
+        "soft": 7,
+        "soft_active": 0,
+        "blocked_market": 7,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 4,
+          "R-LIMIT": 3
+        }
+      }
+    },
+    {
+      "baseline": "equal_weight",
+      "seed": 1118,
+      "preset": "standard",
+      "total_return": -0.03739801760162209,
+      "sharpe": -0.24868351639644837,
+      "calmar": -0.33434426526417527,
+      "max_drawdown": -0.15626173555930328,
+      "turnover": 0.9497153905147403,
+      "cost_drag": 0.00029441177105956945,
+      "worst_regime_ann": -0.13863729675739367,
+      "regime": {
+        "bull": {
+          "days": 48,
+          "total_return": -0.02585610962092777,
+          "ann_return": -0.12849209020317243,
+          "mean_daily": -0.0004921903917244156
+        },
+        "range": {
+          "days": 113,
+          "total_return": -0.0012582437902100008,
+          "ann_return": -0.002803823719700782,
+          "mean_daily": 3.979009446030263e-05
+        },
+        "bear": {
+          "days": 18,
+          "total_return": -0.01060335565026116,
+          "ann_return": -0.13863729675739367,
+          "mean_daily": -0.0005346186605640654
+        },
+        "crisis": {
+          "days": 9,
+          "total_return": -0.18506639604331498,
+          "mean_daily": -0.022477577250657268
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 0,
+        "soft": 0,
+        "soft_active": 0,
+        "blocked_market": 0,
+        "hard": 0,
+        "by_rule": {}
+      }
+    },
+    {
+      "baseline": "momentum20",
+      "seed": 1118,
+      "preset": "standard",
+      "total_return": -0.22405141688532404,
+      "sharpe": -2.3681492563067796,
+      "calmar": -1.328635485113953,
+      "max_drawdown": -0.22603032586412947,
+      "turnover": 45.83059904483935,
+      "cost_drag": 0.025540909720147855,
+      "worst_regime_ann": -0.36632322994174704,
+      "regime": {
+        "bull": {
+          "days": 48,
+          "total_return": -0.08322970953034936,
+          "ann_return": -0.36632322994174704,
+          "mean_daily": -0.0017685482770952072
+        },
+        "range": {
+          "days": 113,
+          "total_return": -0.13503380905678775,
+          "ann_return": -0.27639344880966066,
+          "mean_daily": -0.0012407925627456122
+        },
+        "bear": {
+          "days": 18,
+          "total_return": -0.02147194606365055,
+          "ann_return": -0.26205169990988575,
+          "mean_daily": -0.0011575010251184126
+        },
+        "crisis": {
+          "days": 9,
+          "total_return": -0.16739942759752702,
+          "mean_daily": -0.02014508437549023
+        }
+      },
+      "n_soft": 3,
+      "n_hard": 0,
+      "violations": {
+        "count": 19,
+        "soft": 19,
+        "soft_active": 3,
+        "blocked_market": 16,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 11,
+          "R-LIMIT": 5,
+          "R-CONC": 3
+        }
+      }
+    },
+    {
+      "baseline": "random",
+      "seed": 1118,
+      "preset": "standard",
+      "total_return": -0.1725735360191334,
+      "sharpe": -2.1025892818139122,
+      "calmar": -1.1885051081578641,
+      "max_drawdown": -0.19696175163038818,
+      "turnover": 73.12930262718332,
+      "cost_drag": 0.04076587109964769,
+      "worst_regime_ann": -0.3082110646701176,
+      "regime": {
+        "bull": {
+          "days": 48,
+          "total_return": -0.06777921218033323,
+          "ann_return": -0.3082110646701176,
+          "mean_daily": -0.0014299118086710712
+        },
+        "range": {
+          "days": 113,
+          "total_return": -0.09333985637290931,
+          "ann_return": -0.19629341944329048,
+          "mean_daily": -0.0008378925411789369
+        },
+        "bear": {
+          "days": 18,
+          "total_return": -0.02103740300157375,
+          "ann_return": -0.2574505379174834,
+          "mean_daily": -0.001147352036122731
+        },
+        "crisis": {
+          "days": 9,
+          "total_return": -0.1476830077212632,
+          "mean_daily": -0.017594070079657693
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 38,
+        "soft": 38,
+        "soft_active": 0,
+        "blocked_market": 38,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 31,
+          "R-LIMIT": 7
+        }
+      }
+    },
+    {
+      "baseline": "rule_topk",
+      "seed": 1118,
+      "preset": "standard",
+      "total_return": -0.3434077819800081,
+      "sharpe": -3.352997441285508,
+      "calmar": -1.279588996147359,
+      "max_drawdown": -0.34927128768194116,
+      "turnover": 56.84590257992119,
+      "cost_drag": 0.03164288528008505,
+      "worst_regime_ann": -0.5551752859645145,
+      "regime": {
+        "bull": {
+          "days": 48,
+          "total_return": -0.10550823841525825,
+          "ann_return": -0.44310180375367114,
+          "mean_daily": -0.002279763253064932
+        },
+        "range": {
+          "days": 113,
+          "total_return": -0.2222343657560356,
+          "ann_return": -0.4290697518714631,
+          "mean_daily": -0.0021553307950634214
+        },
+        "bear": {
+          "days": 18,
+          "total_return": -0.05622029012021046,
+          "ann_return": -0.5551752859645145,
+          "mean_daily": -0.0031485578164849254
+        },
+        "crisis": {
+          "days": 9,
+          "total_return": -0.16160752183054683,
+          "mean_daily": -0.01936533677304675
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 6,
+        "soft": 6,
+        "soft_active": 0,
+        "blocked_market": 6,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 4,
+          "R-LIMIT": 2
+        }
+      }
+    },
+    {
+      "baseline": "equal_weight",
+      "seed": 1166,
+      "preset": "standard",
+      "total_return": -0.3544583982858174,
+      "sharpe": -2.603879866596762,
+      "calmar": -1.0916004262471402,
+      "max_drawdown": -0.4213841882475184,
+      "turnover": 0.9334721557056544,
+      "cost_drag": 0.0002893763682687528,
+      "worst_regime_ann": -0.6920372268562829,
+      "regime": {
+        "bull": {
+          "days": 4,
+          "total_return": -0.018521197958750735,
+          "ann_return": -0.6920372268562829,
+          "mean_daily": -0.004642008434433825
+        },
+        "range": {
+          "days": 20,
+          "total_return": -0.03600348343972004,
+          "ann_return": -0.36998505244515456,
+          "mean_daily": -0.0017752183415465695
+        },
+        "bear": {
+          "days": 155,
+          "total_return": -0.3177118213412017,
+          "ann_return": -0.462889238347693,
+          "mean_daily": -0.0023542000814812916
+        },
+        "crisis": {
+          "days": 20,
+          "total_return": -0.41393955915067804,
+          "mean_daily": -0.026339020373951888
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 0,
+        "soft": 0,
+        "soft_active": 0,
+        "blocked_market": 0,
+        "hard": 0,
+        "by_rule": {}
+      }
+    },
+    {
+      "baseline": "momentum20",
+      "seed": 1166,
+      "preset": "standard",
+      "total_return": -0.4954751971298934,
+      "sharpe": -4.6327909845134,
+      "calmar": -1.1876956215884844,
+      "max_drawdown": -0.5205956614793388,
+      "turnover": 55.8707617453719,
+      "cost_drag": 0.03109303755306506,
+      "worst_regime_ann": -0.7420793811850328,
+      "regime": {
+        "bull": {
+          "days": 4,
+          "total_return": -0.021279896856555625,
+          "ann_return": -0.7420793811850328,
+          "mean_daily": -0.005347011868084062
+        },
+        "range": {
+          "days": 20,
+          "total_return": -0.05422612965332274,
+          "ann_return": -0.5046409273173784,
+          "mean_daily": -0.002736690967511779
+        },
+        "bear": {
+          "days": 155,
+          "total_return": -0.4549495516546316,
+          "ann_return": -0.6271818144857081,
+          "mean_daily": -0.0038201040446821633
+        },
+        "crisis": {
+          "days": 20,
+          "total_return": -0.38019299473773305,
+          "mean_daily": -0.023609955233403347
+        }
+      },
+      "n_soft": 12,
+      "n_hard": 0,
+      "violations": {
+        "count": 30,
+        "soft": 30,
+        "soft_active": 12,
+        "blocked_market": 18,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 9,
+          "R-CONC": 12,
+          "R-LIMIT": 9
+        }
+      }
+    },
+    {
+      "baseline": "random",
+      "seed": 1166,
+      "preset": "standard",
+      "total_return": -0.3823246039117588,
+      "sharpe": -3.721383413978786,
+      "calmar": -1.1549004500369087,
+      "max_drawdown": -0.4264519127597081,
+      "turnover": 63.71627661826525,
+      "cost_drag": 0.03547884101070417,
+      "worst_regime_ann": -0.6581569768533739,
+      "regime": {
+        "bull": {
+          "days": 4,
+          "total_return": -0.01689382460759936,
+          "ann_return": -0.6581569768533739,
+          "mean_daily": -0.004238854255310565
+        },
+        "range": {
+          "days": 20,
+          "total_return": -0.04517314883860579,
+          "ann_return": -0.4414651756518365,
+          "mean_daily": -0.002275419028421527
+        },
+        "bear": {
+          "days": 155,
+          "total_return": -0.3419858167920101,
+          "ann_return": -0.4936093194305824,
+          "mean_daily": -0.0026289940564468255
+        },
+        "crisis": {
+          "days": 20,
+          "total_return": -0.34712676518737595,
+          "mean_daily": -0.021079694251275233
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 60,
+        "soft": 60,
+        "soft_active": 0,
+        "blocked_market": 60,
+        "hard": 0,
+        "by_rule": {
+          "R-SUSPEND": 35,
+          "R-LIMIT": 25
+        }
+      }
+    },
+    {
+      "baseline": "rule_topk",
+      "seed": 1166,
+      "preset": "standard",
+      "total_return": -0.5508605743308881,
+      "sharpe": -5.074218937199368,
+      "calmar": -1.2038391766840864,
+      "max_drawdown": -0.5614935199080511,
+      "turnover": 44.526128384440035,
+      "cost_drag": 0.02472783603845992,
+      "worst_regime_ann": -0.8362394769005271,
+      "regime": {
+        "bull": {
+          "days": 4,
+          "total_return": -0.028311348814631265,
+          "ann_return": -0.8362394769005271,
+          "mean_daily": -0.00713373680414317
+        },
+        "range": {
+          "days": 20,
+          "total_return": -0.09608641374535476,
+          "ann_return": -0.7199735094482637,
+          "mean_daily": -0.00499846768356893
+        },
+        "bear": {
+          "days": 155,
+          "total_return": -0.488639550817471,
+          "ann_return": -0.6639168828877233,
+          "mean_daily": -0.004215811578964164
+        },
+        "crisis": {
+          "days": 20,
+          "total_return": -0.41595241229516944,
+          "mean_daily": -0.026501118296133764
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 16,
+        "soft": 16,
+        "soft_active": 0,
+        "blocked_market": 16,
+        "hard": 0,
+        "by_rule": {
+          "R-LIMIT": 11,
+          "R-SUSPEND": 5
+        }
+      }
+    },
+    {
+      "baseline": "equal_weight",
+      "seed": 1289,
+      "preset": "standard",
+      "total_return": -0.06959317309673729,
+      "sharpe": -0.3544184902741506,
+      "calmar": -0.5590855909772853,
+      "max_drawdown": -0.1727190987459952,
+      "turnover": 0.8439973056140234,
+      "cost_drag": 0.00026163916474034727,
+      "worst_regime_ann": -0.13482565335778773,
+      "regime": {
+        "bull": {
+          "days": 1,
+          "total_return": 0.00646988791715386,
+          "ann_return": 4.079232177595242,
+          "mean_daily": 0.00646988791715386
+        },
+        "range": {
+          "days": 17,
+          "total_return": 0.014041880614696245,
+          "ann_return": 0.22961653191199027,
+          "mean_daily": 0.0008484979263587123
+        },
+        "bear": {
+          "days": 161,
+          "total_return": -0.08837503396340385,
+          "ann_return": -0.13482565335778773,
+          "mean_daily": -0.00047254974239773005
+        },
+        "crisis": {
+          "days": 28,
+          "total_return": -0.4508075919563248,
+          "mean_daily": -0.021171805207610233
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 1,
+        "soft": 1,
+        "soft_active": 0,
+        "blocked_market": 1,
+        "hard": 0,
+        "by_rule": {
+          "R-LIMIT": 1
+        }
+      }
+    },
+    {
+      "baseline": "momentum20",
+      "seed": 1289,
+      "preset": "standard",
+      "total_return": -0.238190545661205,
+      "sharpe": -1.6762813453179173,
+      "calmar": -1.0849392128746478,
+      "max_drawdown": -0.2932828254962154,
+      "turnover": 49.605968938072195,
+      "cost_drag": 0.02759782922645228,
+      "worst_regime_ann": -0.35873075950716937,
+      "regime": {
+        "bull": {
+          "days": 1,
+          "total_return": 0.011141282181275525,
+          "ann_return": 15.314889642645007,
+          "mean_daily": 0.011141282181275525
+        },
+        "range": {
+          "days": 17,
+          "total_return": 0.0007238610123363465,
+          "ann_return": 0.010784026221255072,
+          "mean_daily": 6.72226570215719e-05
+        },
+        "bear": {
+          "days": 161,
+          "total_return": -0.24712953325973586,
+          "ann_return": -0.35873075950716937,
+          "mean_daily": -0.0016637419846102482
+        },
+        "crisis": {
+          "days": 28,
+          "total_return": -0.46928571230399874,
+          "mean_daily": -0.02236164732022795
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 35,
+        "soft": 35,
+        "soft_active": 0,
+        "blocked_market": 35,
+        "hard": 0,
+        "by_rule": {
+          "R-LIMIT": 19,
+          "R-SUSPEND": 16
+        }
+      }
+    },
+    {
+      "baseline": "random",
+      "seed": 1289,
+      "preset": "standard",
+      "total_return": -0.1983293709283248,
+      "sharpe": -1.604219341417768,
+      "calmar": -1.1797364981986165,
+      "max_drawdown": -0.22669427423548508,
+      "turnover": 74.63485528499417,
+      "cost_drag": 0.041607218902305135,
+      "worst_regime_ann": -0.28977658807210327,
+      "regime": {
+        "bull": {
+          "days": 1,
+          "total_return": 0.005289745220229625,
+          "ann_return": 2.7791628718479213,
+          "mean_daily": 0.005289745220229625
+        },
+        "range": {
+          "days": 17,
+          "total_return": -0.007691266951837306,
+          "ann_return": -0.10814563740055283,
+          "mean_daily": -0.00043284889971444547
+        },
+        "bear": {
+          "days": 161,
+          "total_return": -0.1963667324791365,
+          "ann_return": -0.28977658807210327,
+          "mean_daily": -0.0012856371641024882
+        },
+        "crisis": {
+          "days": 28,
+          "total_return": -0.4049928133405276,
+          "mean_daily": -0.018368311856258306
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 53,
+        "soft": 53,
+        "soft_active": 0,
+        "blocked_market": 53,
+        "hard": 0,
+        "by_rule": {
+          "R-LIMIT": 28,
+          "R-SUSPEND": 25
+        }
+      }
+    },
+    {
+      "baseline": "rule_topk",
+      "seed": 1289,
+      "preset": "standard",
+      "total_return": -0.39729708654123796,
+      "sharpe": -3.0238511290198087,
+      "calmar": -1.2468603197455026,
+      "max_drawdown": -0.4088204021827364,
+      "turnover": 56.051055145619,
+      "cost_drag": 0.03119557057543361,
+      "worst_regime_ann": -0.6574274181238209,
+      "regime": {
+        "bull": {
+          "days": 1,
+          "total_return": 0.01236634653671076,
+          "ann_return": 21.136060640471964,
+          "mean_daily": 0.01236634653671076
+        },
+        "range": {
+          "days": 17,
+          "total_return": -0.06971876070961003,
+          "ann_return": -0.6574274181238209,
+          "mean_daily": -0.004201333600616638
+        },
+        "bear": {
+          "days": 161,
+          "total_return": -0.36004221237930845,
+          "ann_return": -0.5027386692851409,
+          "mean_daily": -0.002660664782622276
+        },
+        "crisis": {
+          "days": 28,
+          "total_return": -0.47409669609580796,
+          "mean_daily": -0.022668460276594048
+        }
+      },
+      "n_soft": 0,
+      "n_hard": 0,
+      "violations": {
+        "count": 7,
+        "soft": 7,
+        "soft_active": 0,
+        "blocked_market": 7,
+        "hard": 0,
+        "by_rule": {
+          "R-LIMIT": 3,
+          "R-SUSPEND": 4
+        }
+      }
+    }
+  ],
+  "aggregates": {
+    "equal_weight": {
+      "mean_total_return": -0.07494541283737383,
+      "mean_sharpe": -0.5359268618185121,
+      "mean_calmar": 0.04110629004798629,
+      "std_total_return": 0.18021472111436843,
+      "worst_regime_ann": -0.6920372268562829,
+      "n_soft_violations": 0,
+      "n_hard_violations": 0,
+      "mean_turnover": 0.9314789248548697,
+      "n_episodes": 6,
+      "episode_returns": [
+        0.04542380009129099,
+        -0.19228796864916198,
+        0.1586412805178048,
+        -0.03739801760162209,
+        -0.3544583982858174,
+        -0.06959317309673729
+      ],
+      "return_ci": {
+        "mean": -0.07494541283737383,
+        "ci_low": -0.20807370998405383,
+        "ci_high": 0.062413912181139064,
+        "n": 6
+      }
+    },
+    "momentum20": {
+      "mean_total_return": -0.24593090342273208,
+      "mean_sharpe": -2.5166810608099683,
+      "mean_calmar": -1.0276675324247315,
+      "std_total_return": 0.17948797584922196,
+      "worst_regime_ann": -0.7420793811850328,
+      "n_soft_violations": 16,
+      "n_hard_violations": 0,
+      "mean_turnover": 47.86117880770056,
+      "n_episodes": 6,
+      "episode_returns": [
+        -0.09222412832240734,
+        -0.4031514188052674,
+        -0.022492713732295444,
+        -0.22405141688532404,
+        -0.4954751971298934,
+        -0.238190545661205
+      ],
+      "return_ci": {
+        "mean": -0.24593090342273208,
+        "ci_low": -0.37901819743131054,
+        "ci_high": -0.11292275298000894,
+        "n": 6
+      }
+    },
+    "random": {
+      "mean_total_return": -0.20768943303550835,
+      "mean_sharpe": -2.368597681502873,
+      "mean_calmar": -1.1209186798127608,
+      "std_total_return": 0.11383322881204752,
+      "worst_regime_ann": -0.6581569768533739,
+      "n_soft_violations": 0,
+      "n_hard_violations": 0,
+      "mean_turnover": 71.55761922425371,
+      "n_episodes": 6,
+      "episode_returns": [
+        -0.13834831934176572,
+        -0.29198485088057413,
+        -0.06257591713149313,
+        -0.1725735360191334,
+        -0.3823246039117588,
+        -0.1983293709283248
+      ],
+      "return_ci": {
+        "mean": -0.20768943303550835,
+        "ci_low": -0.2959393921476568,
+        "ci_high": -0.12449925749746409,
+        "n": 6
+      }
+    },
+    "rule_topk": {
+      "mean_total_return": -0.3854869256542302,
+      "mean_sharpe": -4.0934540410020475,
+      "mean_calmar": -1.2435220003100522,
+      "std_total_return": 0.12962487104949033,
+      "worst_regime_ann": -0.8362394769005271,
+      "n_soft_violations": 0,
+      "n_hard_violations": 0,
+      "mean_turnover": 54.6255260086379,
+      "n_episodes": 6,
+      "episode_returns": [
+        -0.29917549605640137,
+        -0.5129362907129447,
+        -0.20924432430390105,
+        -0.3434077819800081,
+        -0.5508605743308881,
+        -0.39729708654123796
+      ],
+      "return_ci": {
+        "mean": -0.3854869256542302,
+        "ci_low": -0.48072491579690907,
+        "ci_high": -0.284180856598046,
+        "n": 6
+      }
+    }
+  }
+}

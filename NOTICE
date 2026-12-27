@@ -1,0 +1,26 @@
+# NOTICE
+
+Restricted Financial Benchmark（RFB）Derived Works Attribution
+
+本项目的以下组件改编自前置项目（均以 MIT 许可授权，Copyright (c) 2026 CollinsLiu615）：
+
+| RFB 组件 | 改编自 | 来源仓库 |
+|---|---|---|
+| `rfb/env/market.py`（RFB-Env v1） | `src/stock_sim_v4.py`（并参考 `stock_sim_v3.py`） | github.com/CollinsLiu615/llm-quant-trading-v2 |
+| `rfb/sandbox/checker.py` | `src/code_agent.py` 的 AST 安全检查 | 同上 |
+| `rfb/tasks/t3_synthesis.py`（提示词与反馈模板） | `scripts/contest_prompts.py` | 同上 |
+| `rfb/tasks/t3_synthesis.py`（迭代回测协议） | `scripts/run_contest.py` | 同上 |
+| `rfb/scoring/metrics.py` | `compute_metrics`（stock_sim_v3/v4） | 两个仓库均有 |
+
+在原著基础上的主要扩展（详见 `spec/02-environment.md` 与 `spec/03-scoring.md`）：
+
+1. regime 逐日标注与 crisis 旗标（分 regime 评分的基础）
+2. 成交量建模与平方根市场冲击（替代固定滑点的组成部分）
+3. 板块闪崩事件（分布偏移测试组用）
+4. 环境哈希（env_hash）与确定性验证
+5. 模板化新闻生成（防污染；原新闻库为静态文件，可记忆）
+6. 合规违规记录（rule_id 级）与合规门控评分
+7. 子进程 rlimit 隔离执行器（原为进程内 exec + signal 超时）
+8. 绝对基线锚点评分（原为跨模型相对排名归一）
+
+前置仓库快照保留于 `drafts/`（只读）。

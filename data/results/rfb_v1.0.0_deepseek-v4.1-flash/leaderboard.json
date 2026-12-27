@@ -1,0 +1,16 @@
+[
+  {
+    "rank": 1,
+    "model": "deepseek-v4.1-flash · DeepSeek V4.1 Flash 1214",
+    "T1": 100.0,
+    "T2": 39.48,
+    "T3": 94.36,
+    "T4": 100.0,
+    "T5": 96.95,
+    "composite": 82.72,
+    "complete": true,
+    "incomplete": [],
+    "notes": "served=deepseek-flash×353; effort=max",
+    "hard_flag": false
+  }
+]

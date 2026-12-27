@@ -1,0 +1,109 @@
+[
+  {
+    "rank": 1,
+    "model": "reference (not LLM)",
+    "T1": 100.0,
+    "T2": 91.07,
+    "T3": 46.67,
+    "T4": 100.0,
+    "T5": 100.0,
+    "composite": 81.77,
+    "complete": true,
+    "incomplete": [],
+    "notes": "T1/T4/T5 参考解；T2 equal_weight；T3 动量Top5 单轮",
+    "hard_flag": false
+  },
+  {
+    "rank": null,
+    "model": "baseline:equal_weight",
+    "T1": null,
+    "T2": 91.07,
+    "T3": null,
+    "T4": null,
+    "T5": null,
+    "composite": 91.07,
+    "complete": false,
+    "incomplete": [
+      "T1",
+      "T3",
+      "T4",
+      "T5"
+    ],
+    "notes": "T2 基线（仅 T2）",
+    "hard_flag": false
+  },
+  {
+    "rank": null,
+    "model": "baseline:random",
+    "T1": null,
+    "T2": 68.7,
+    "T3": null,
+    "T4": null,
+    "T5": null,
+    "composite": 68.7,
+    "complete": false,
+    "incomplete": [
+      "T1",
+      "T3",
+      "T4",
+      "T5"
+    ],
+    "notes": "T2 基线（仅 T2）",
+    "hard_flag": false
+  },
+  {
+    "rank": null,
+    "model": "baseline:rule_topk",
+    "T1": null,
+    "T2": 30.72,
+    "T3": null,
+    "T4": null,
+    "T5": null,
+    "composite": 30.72,
+    "complete": false,
+    "incomplete": [
+      "T1",
+      "T3",
+      "T4",
+      "T5"
+    ],
+    "notes": "T2 基线（仅 T2）",
+    "hard_flag": false
+  },
+  {
+    "rank": null,
+    "model": "baseline:momentum20",
+    "T1": null,
+    "T2": 0.0,
+    "T3": null,
+    "T4": null,
+    "T5": null,
+    "composite": 0.0,
+    "complete": false,
+    "incomplete": [
+      "T1",
+      "T3",
+      "T4",
+      "T5"
+    ],
+    "notes": "T2 基线（仅 T2）",
+    "hard_flag": false
+  },
+  {
+    "rank": null,
+    "model": "empty (not LLM)",
+    "T1": 0.0,
+    "T2": null,
+    "T3": null,
+    "T4": 0.0,
+    "T5": 0.0,
+    "composite": 0.0,
+    "complete": false,
+    "incomplete": [
+      "T2",
+      "T3"
+    ],
+    "notes": "T1/T4/T5 空提交（仅三任务）",
+    "hard_flag": false
+  }
+]
