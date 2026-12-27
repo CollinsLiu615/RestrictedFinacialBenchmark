@@ -1,0 +1,102 @@
+{
+  "benchmark": "Restricted Financial Benchmark (RFB)",
+  "protocol": "RFB-Basic",
+  "version": "1.0.0",
+  "release_date": "2026-12-27",
+  "weights": {
+    "T1": 0.10,
+    "T2": 0.25,
+    "T3": 0.30,
+    "T4": 0.20,
+    "T5": 0.15
+  },
+  "models": [
+    {
+      "rank": 1,
+      "name": "DeepSeek V4.1 Flash 1214",
+      "served_model": "deepseek-flash",
+      "served_model_counts": {"deepseek-flash": 353},
+      "reasoning_effort": "max",
+      "composite": 82.72,
+      "composite_ci95": [79.71, 91.86],
+      "tasks": {
+        "T1": {"score": 100.00, "ci95": [100.00, 100.00]},
+        "T2": {"score": 39.48, "ci95": [30.68, 73.34]},
+        "T3": {"score": 94.36, "ci95": [91.45, 96.30]},
+        "T4": {"score": 100.00, "ci95": [100.00, 100.00]},
+        "T5": {"score": 96.95, "ci95": [89.00, 100.00]}
+      },
+      "runtime": {
+        "api_calls": 353,
+        "input_tokens": 546252,
+        "output_tokens": 1789856,
+        "mean_latency_s": 19.5,
+        "api_failures": 0
+      }
+    },
+    {
+      "rank": 2,
+      "name": "SubQ Savant 1.5",
+      "served_model": "subq-savant-1.5",
+      "served_model_counts": {"subq-savant-1.5": 352},
+      "reasoning_effort": "max",
+      "composite": 61.64,
+      "composite_ci95": [59.38, 68.82],
+      "tasks": {
+        "T1": {"score": 96.67, "ci95": [92.00, 100.00]},
+        "T2": {"score": 27.87, "ci95": [24.13, 56.41]},
+        "T3": {"score": 37.36, "ci95": [31.93, 41.13]},
+        "T4": {"score": 98.40, "ci95": [95.05, 100.00]},
+        "T5": {"score": 94.10, "ci95": [81.66, 100.00]}
+      },
+      "runtime": {
+        "api_calls": 352,
+        "input_tokens": 550126,
+        "output_tokens": 3955819,
+        "mean_latency_s": 78.3,
+        "api_failures": 0
+      }
+    },
+    {
+      "rank": 3,
+      "name": "Qwen-4-35B-A3B",
+      "served_model": "qwen4",
+      "served_model_counts": {"qwen4": 349, "qwen4-35b-a3b": 1},
+      "reasoning_effort": "xhigh",
+      "composite": 58.14,
+      "composite_ci95": [53.21, 64.62],
+      "tasks": {
+        "T1": {"score": 100.00, "ci95": [100.00, 100.00]},
+        "T2": {"score": 56.76, "ci95": [39.38, 79.59]},
+        "T3": {"score": 2.52, "ci95": [2.52, 2.52]},
+        "T4": {"score": 97.40, "ci95": [94.35, 100.00]},
+        "T5": {"score": 91.42, "ci95": [80.80, 97.73]}
+      },
+      "runtime": {
+        "api_calls": 350,
+        "input_tokens": 597708,
+        "output_tokens": 1107404,
+        "mean_latency_s": 26.0,
+        "api_failures": 0
+      }
+    }
+  ],
+  "reference": {
+    "T2_smoke_equal_weight": 92.50
+  },
+  "ci_level": 0.95,
+  "bootstrap_resamples": 1000,
+  "notes": [
+    "One run per model.",
+    "T2 uses the RFB-Basic smoke preset (30 stocks x 40 days); T2 scores are comparable within this run only.",
+    "Composite confidence intervals use a paired bootstrap; per-task intervals resample items, seeds, test rows, scenarios, or episodes.",
+    "T2 confidence intervals overlap and all three models trail the frozen equal-weight anchor; no statistically significant T2 ranking is claimed.",
+    "T1 and T4 are near ceiling.",
+    "Runtime values cover T1-T5; latency is the mean per API call. Cost is not reported because no price table was configured."
+  ],
+  "sources": [
+    "https://github.com/CollinsLiu615/RestrictedFinacialBenchmark/blob/main/docs/paper/RFB_paper_final.pdf",
+    "https://github.com/CollinsLiu615/RestrictedFinacialBenchmark/blob/main/docs/FINAL_EVAL.md",
+    "https://github.com/CollinsLiu615/RestrictedFinacialBenchmark/blob/main/data/results/leaderboard_all.md"
+  ]
+}

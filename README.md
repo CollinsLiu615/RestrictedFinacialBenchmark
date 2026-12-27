@@ -12,6 +12,7 @@
 **Email:** 10265701413@stu.ecnu.edu.cn
 **Version:** RFB v1.0.0 (Suite v1.0.0 / Specification v1.0.0) · 27 December 2026
 **Paper:** [`docs/paper/RFB_paper_final.md`](docs/paper/RFB_paper_final.md) · [`docs/paper/RFB_paper_final.pdf`](docs/paper/RFB_paper_final.pdf)
+**Leaderboard:** [RFB-Basic three-model leaderboard](https://collinsliu615.github.io/RestrictedFinacialBenchmark/#leaderboard)
 **Evaluation report (Chinese):** [`docs/FINAL_EVAL.md`](docs/FINAL_EVAL.md) · **Pilot (Chinese):** [`docs/PILOT.md`](docs/PILOT.md)
 
 RFB evaluates LLM decision-making under real financial constraints rather than financial knowledge recall.

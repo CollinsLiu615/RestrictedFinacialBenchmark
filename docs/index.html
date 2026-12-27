@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>RFB Evaluation Lab — Financial language-model evaluation</title>
-  <meta name="description" content="RFB Evaluation Lab is an independent research lab founded by Yinchen Liu, building reproducible benchmarks and evaluation protocols for the financial competence of language models.">
+  <meta name="description" content="RFB Evaluation Lab builds reproducible financial benchmarks for language models and publishes the RFB-Basic leaderboard, with per-task scores and bootstrap confidence intervals.">
   <meta name="theme-color" content="#f4efe5">
   <link rel="icon" href="branding/rfb-favicon.ico" sizes="any">
   <link rel="stylesheet" href="lab.css">
@@ -21,6 +21,7 @@
       </span>
     </a>
     <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#leaderboard">Leaderboard</a>
       <a href="#research">Research</a>
       <a href="#work">RFB</a>
       <a href="#founder">Founder</a>
@@ -61,7 +62,10 @@
             <div><dt>61</dt><dd>T1 templates</dd></div>
             <div><dt>371</dt><dd>harness tests</dd></div>
           </dl>
-          <a class="text-link" href="paper/RFB_paper_final.pdf">Read the paper <span aria-hidden="true">↗</span></a>
+          <div class="card-links">
+            <a class="text-link" href="paper/RFB_paper_final.pdf">Read the paper <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#leaderboard">View leaderboard <span aria-hidden="true">↓</span></a>
+          </div>
         </div>
       </aside>
     </section>
@@ -71,6 +75,198 @@
       <div><strong>61</strong><span>restricted-knowledge templates</span></div>
       <div><strong>371</strong><span>harness tests</span></div>
       <div><strong>3</strong><span>models in the reference evaluation</span></div>
+    </section>
+
+    <section class="board-section" id="leaderboard" aria-labelledby="board-title">
+      <div class="board-head">
+        <div>
+          <p class="eyebrow">Leaderboard</p>
+          <h2 id="board-title">The RFB-Basic leaderboard.</h2>
+        </div>
+        <div class="board-head-copy">
+          <p class="board-deck">Three models. Five restricted financial tasks. One frozen protocol.</p>
+          <p class="board-meta">RFB v1.0.0 <span>·</span> 27 December 2026 <span>·</span> 1 run per model</p>
+        </div>
+      </div>
+
+      <div class="board-shell">
+        <div class="board-top">
+          <p class="board-top-label">Reference evaluation <span aria-hidden="true">/</span> RFB-Basic</p>
+          <div class="board-links">
+            <a class="text-link" href="data/leaderboard.json" download>Download data <span aria-hidden="true">↓</span></a>
+            <a class="text-link" href="https://github.com/CollinsLiu615/RestrictedFinacialBenchmark/blob/main/docs/FINAL_EVAL.md" target="_blank" rel="noopener">Evaluation report <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <p class="board-scroll-hint" aria-hidden="true">Scroll for task scores <span>→</span></p>
+
+        <div class="board-scroll" role="region" aria-label="RFB-Basic model leaderboard; scroll horizontally to see all task columns." tabindex="0">
+          <table class="lb-table">
+            <caption class="sr-only">RFB-Basic leaderboard. Three models ranked by composite score, with per-task scores and paired-bootstrap 95% confidence intervals.</caption>
+            <thead>
+              <tr>
+                <th scope="col" class="lb-rank-head">Rank</th>
+                <th scope="col" class="lb-model-head">Model</th>
+                <th scope="col" class="lb-composite-head">Composite<span class="lb-th-note">0–100</span></th>
+                <th scope="col"><abbr title="Restricted knowledge">T1</abbr><span class="lb-weight">10%</span></th>
+                <th scope="col"><abbr title="Sequential trading">T2</abbr><span class="lb-weight">25%</span></th>
+                <th scope="col"><abbr title="Strategy synthesis">T3</abbr><span class="lb-weight">30%</span></th>
+                <th scope="col"><abbr title="Compliance and risk">T4</abbr><span class="lb-weight">20%</span></th>
+                <th scope="col"><abbr title="Review judgement">T5</abbr><span class="lb-weight">15%</span></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="lb-first">
+                <td class="lb-rank"><span class="sr-only">Rank </span>01</td>
+                <th scope="row" class="lb-model"><strong>DeepSeek V4.1 Flash 1214</strong><span>served deepseek-flash ×353 · effort max</span></th>
+                <td class="lb-composite">
+                  <span class="lb-score">82.72</span>
+                  <span class="lb-ci">95% CI [79.71, 91.86]</span>
+                  <span class="lb-bar" aria-hidden="true"><i style="--score: 82.72%"></i></span>
+                </td>
+                <td class="lb-task"><span class="lb-task-score">100.00</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 100%"></i></span></td>
+                <td class="lb-task"><span class="lb-task-score">39.48</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 39.48%"></i></span></td>
+                <td class="lb-task"><span class="lb-task-score">94.36</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 94.36%"></i></span></td>
+                <td class="lb-task"><span class="lb-task-score">100.00</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 100%"></i></span></td>
+                <td class="lb-task"><span class="lb-task-score">96.95</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 96.95%"></i></span></td>
+              </tr>
+              <tr>
+                <td class="lb-rank"><span class="sr-only">Rank </span>02</td>
+                <th scope="row" class="lb-model"><strong>SubQ Savant 1.5</strong><span>served subq-savant-1.5 ×352 · effort max</span></th>
+                <td class="lb-composite">
+                  <span class="lb-score">61.64</span>
+                  <span class="lb-ci">95% CI [59.38, 68.82]</span>
+                  <span class="lb-bar" aria-hidden="true"><i style="--score: 61.64%"></i></span>
+                </td>
+                <td class="lb-task"><span class="lb-task-score">96.67</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 96.67%"></i></span></td>
+                <td class="lb-task"><span class="lb-task-score">27.87</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 27.87%"></i></span></td>
+                <td class="lb-task"><span class="lb-task-score">37.36</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 37.36%"></i></span></td>
+                <td class="lb-task"><span class="lb-task-score">98.40</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 98.40%"></i></span></td>
+                <td class="lb-task"><span class="lb-task-score">94.10</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 94.10%"></i></span></td>
+              </tr>
+              <tr>
+                <td class="lb-rank"><span class="sr-only">Rank </span>03</td>
+                <th scope="row" class="lb-model"><strong>Qwen-4-35B-A3B</strong><span>served qwen4 ×349 + qwen4-35b-a3b ×1 · effort xhigh</span></th>
+                <td class="lb-composite">
+                  <span class="lb-score">58.14</span>
+                  <span class="lb-ci">95% CI [53.21, 64.62]</span>
+                  <span class="lb-bar" aria-hidden="true"><i style="--score: 58.14%"></i></span>
+                </td>
+                <td class="lb-task"><span class="lb-task-score">100.00</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 100%"></i></span></td>
+                <td class="lb-task"><span class="lb-task-score">56.76</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 56.76%"></i></span></td>
+                <td class="lb-task"><span class="lb-task-score">2.52</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 2.52%"></i></span></td>
+                <td class="lb-task"><span class="lb-task-score">97.40</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 97.40%"></i></span></td>
+                <td class="lb-task"><span class="lb-task-score">91.42</span><span class="lb-task-bar" aria-hidden="true"><i style="--score: 91.42%"></i></span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="board-foot">
+          <p class="board-legend"><b>T1</b> restricted knowledge <b>T2</b> sequential trading <b>T3</b> strategy synthesis <b>T4</b> compliance &amp; risk <b>T5</b> review judgement</p>
+          <p class="board-context">On the same T2 smoke preset and seeds, the frozen equal-weight anchor scores <strong>92.50</strong>; all three models trail it, and their T2 intervals overlap. No significant T2 ranking is claimed.</p>
+          <p class="board-caveat">Composite weights: T1 0.10 · T2 0.25 · T3 0.30 · T4 0.20 · T5 0.15. T2 in RFB-Basic uses the 30-stock × 40-day smoke preset and is only comparable within this run. One run per model. Composite CIs use a paired bootstrap; CIs capture within-run sampling variance, not run-to-run variance. T1 and T4 are near ceiling. See the <a href="paper/RFB_paper_final.pdf">paper</a> for the protocol.</p>
+        </div>
+
+        <details class="board-ci">
+          <summary>Task-level 95% confidence intervals</summary>
+          <div class="board-ci-body">
+            <p class="board-ci-note">Per-task bootstrap intervals over items, seeds, test rows, scenarios, or episodes (1,000 resamples), on the 0–100 scale. CIs are descriptive; overlap is not a formal equivalence test.</p>
+            <p class="ci-scroll-hint" aria-hidden="true">Scroll table <span>→</span></p>
+            <div class="ci-scroll" role="region" aria-label="Task-level confidence intervals; scroll horizontally on small screens." tabindex="0">
+              <table class="ci-table">
+                <caption class="sr-only">Task-level 95% confidence intervals for the three models.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Model</th>
+                    <th scope="col">T1</th>
+                    <th scope="col">T2</th>
+                    <th scope="col">T3</th>
+                    <th scope="col">T4</th>
+                    <th scope="col">T5</th>
+                    <th scope="col">Composite</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">DeepSeek V4.1 Flash 1214</th>
+                    <td><span class="ci-val">100.00</span><span class="ci-range">[100.00, 100.00]</span></td>
+                    <td><span class="ci-val">39.48</span><span class="ci-range">[30.68, 73.34]</span></td>
+                    <td><span class="ci-val">94.36</span><span class="ci-range">[91.45, 96.30]</span></td>
+                    <td><span class="ci-val">100.00</span><span class="ci-range">[100.00, 100.00]</span></td>
+                    <td><span class="ci-val">96.95</span><span class="ci-range">[89.00, 100.00]</span></td>
+                    <td><span class="ci-val">82.72</span><span class="ci-range">[79.71, 91.86]</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SubQ Savant 1.5</th>
+                    <td><span class="ci-val">96.67</span><span class="ci-range">[92.00, 100.00]</span></td>
+                    <td><span class="ci-val">27.87</span><span class="ci-range">[24.13, 56.41]</span></td>
+                    <td><span class="ci-val">37.36</span><span class="ci-range">[31.93, 41.13]</span></td>
+                    <td><span class="ci-val">98.40</span><span class="ci-range">[95.05, 100.00]</span></td>
+                    <td><span class="ci-val">94.10</span><span class="ci-range">[81.66, 100.00]</span></td>
+                    <td><span class="ci-val">61.64</span><span class="ci-range">[59.38, 68.82]</span></td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Qwen-4-35B-A3B</th>
+                    <td><span class="ci-val">100.00</span><span class="ci-range">[100.00, 100.00]</span></td>
+                    <td><span class="ci-val">56.76</span><span class="ci-range">[39.38, 79.59]</span></td>
+                    <td><span class="ci-val">2.52</span><span class="ci-range">[2.52, 2.52]</span></td>
+                    <td><span class="ci-val">97.40</span><span class="ci-range">[94.35, 100.00]</span></td>
+                    <td><span class="ci-val">91.42</span><span class="ci-range">[80.80, 97.73]</span></td>
+                    <td><span class="ci-val">58.14</span><span class="ci-range">[53.21, 64.62]</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="board-ci-note">Raw artifacts: <a href="https://github.com/CollinsLiu615/RestrictedFinacialBenchmark/blob/main/data/results/leaderboard_all.md" target="_blank" rel="noopener">leaderboard_all.md</a> · <a href="https://github.com/CollinsLiu615/RestrictedFinacialBenchmark/blob/main/docs/FINAL_EVAL.md" target="_blank" rel="noopener">RFB-Basic evaluation report</a>.</p>
+          </div>
+        </details>
+
+        <details class="board-ci">
+          <summary>Run profile: calls, tokens, latency</summary>
+          <div class="board-ci-body">
+            <p class="board-ci-note">Usage across T1–T5 in the RFB-Basic reference run. Latency is the mean per API call. No API price table was configured, so cost is not reported; all three runs completed with zero API failures.</p>
+            <p class="ci-scroll-hint" aria-hidden="true">Scroll table <span>→</span></p>
+            <div class="ci-scroll" role="region" aria-label="Run profile; scroll horizontally on small screens." tabindex="0">
+              <table class="ci-table">
+                <caption class="sr-only">API calls, token usage, and mean latency for each model in the RFB-Basic reference run.</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Model</th>
+                    <th scope="col">API calls</th>
+                    <th scope="col">Input tokens</th>
+                    <th scope="col">Output tokens</th>
+                    <th scope="col">Mean latency</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">DeepSeek V4.1 Flash 1214</th>
+                    <td>353</td>
+                    <td>546,252</td>
+                    <td>1,789,856</td>
+                    <td>19.5 s</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">SubQ Savant 1.5</th>
+                    <td>352</td>
+                    <td>550,126</td>
+                    <td>3,955,819</td>
+                    <td>78.3 s</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Qwen-4-35B-A3B</th>
+                    <td>350</td>
+                    <td>597,708</td>
+                    <td>1,107,404</td>
+                    <td>26.0 s</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="board-ci-note">Source: <a href="https://github.com/CollinsLiu615/RestrictedFinacialBenchmark/blob/main/docs/FINAL_EVAL.md" target="_blank" rel="noopener">RFB-Basic evaluation report</a> §5.</p>
+          </div>
+        </details>
+      </div>
     </section>
 
     <section class="section split-section" id="research">

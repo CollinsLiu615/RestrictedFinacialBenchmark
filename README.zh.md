@@ -11,6 +11,7 @@
 **邮箱：** 10265701413@stu.ecnu.edu.cn
 **版本：** RFB v1.0.0（Suite v1.0.0 / Specification v1.0.0）· 2026-12-27
 **论文：** [`docs/paper/RFB_paper_final.md`](docs/paper/RFB_paper_final.md) · [`docs/paper/RFB_paper_final.pdf`](docs/paper/RFB_paper_final.pdf)
+**排行榜：** [RFB-Basic 三模型排行榜](https://collinsliu615.github.io/RestrictedFinacialBenchmark/#leaderboard)
 **评测报告：** [`docs/FINAL_EVAL.md`](docs/FINAL_EVAL.md) · **Pilot：** [`docs/PILOT.md`](docs/PILOT.md)
 
 RFB 评测 LLM 在真实金融约束下做决策的能力，而不是金融知识背诵。它由本项目的两个前置原型演化而来
