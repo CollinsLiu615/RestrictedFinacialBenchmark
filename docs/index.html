@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RFB Evaluation Lab — Financial language-model evaluation</title>
+  <meta name="description" content="RFB Evaluation Lab is an independent research lab founded by Yinchen Liu, building reproducible benchmarks and evaluation protocols for the financial competence of language models.">
+  <meta name="theme-color" content="#f4efe5">
+  <link rel="icon" href="branding/rfb-favicon.ico" sizes="any">
+  <link rel="stylesheet" href="lab.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="RFB Evaluation Lab home">
+      <img class="brand-mark" src="branding/rfb-logo-black.png" alt="" width="58" height="58">
+      <span class="brand-copy">
+        <span class="brand-name">RFB Evaluation Lab</span>
+        <span class="brand-sub">Independent research</span>
+      </span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#research">Research</a>
+      <a href="#work">RFB</a>
+      <a href="#founder">Founder</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">Independent research lab <span aria-hidden="true">/</span> Est. 2026</p>
+        <h1 id="hero-title">Financial language models, measured under constraints.</h1>
+        <p class="lede">
+          RFB Evaluation Lab builds reproducible benchmarks and evaluation protocols for the
+          financial competence of language models. We treat information, market rules,
+          executable actions, and resource budgets as part of the measurement problem.
+        </p>
+        <div class="actions">
+          <a class="button button-primary" href="paper/RFB_paper_final.pdf">Read the RFB paper <span aria-hidden="true">↗</span></a>
+          <a class="button button-quiet" href="https://github.com/CollinsLiu615/RestrictedFinacialBenchmark" target="_blank" rel="noopener">Code &amp; artifacts <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+
+      <aside class="lab-card" aria-label="Current release">
+        <div class="lab-card-top">
+          <img src="branding/rfb-logo-black.png" alt="RFB mark" width="178" height="178">
+          <span class="release-tag">Current release</span>
+        </div>
+        <div class="lab-card-body">
+          <p class="card-kicker">Restricted Financial Benchmark</p>
+          <h2>RFB v1.0.0</h2>
+          <p>
+            Five tasks for restricted financial competence: knowledge, sequential trading,
+            strategy synthesis, compliance, and review judgement.
+          </p>
+          <dl class="inline-stats">
+            <div><dt>5</dt><dd>tasks</dd></div>
+            <div><dt>61</dt><dd>T1 templates</dd></div>
+            <div><dt>371</dt><dd>harness tests</dd></div>
+          </dl>
+          <a class="text-link" href="paper/RFB_paper_final.pdf">Read the paper <span aria-hidden="true">↗</span></a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="stat-strip" aria-label="RFB at a glance">
+      <div><strong>5</strong><span>evaluation tasks</span></div>
+      <div><strong>61</strong><span>restricted-knowledge templates</span></div>
+      <div><strong>371</strong><span>harness tests</span></div>
+      <div><strong>3</strong><span>models in the reference evaluation</span></div>
+    </section>
+
+    <section class="section split-section" id="research">
+      <div class="section-heading">
+        <p class="eyebrow">Research</p>
+        <h2>Constraints are not a wrapper. They are the task.</h2>
+      </div>
+      <div class="section-body">
+        <p>
+          Financial work is not open-book question answering. A useful evaluation must make the
+          model act with incomplete information, obey mechanical rules, survive execution
+          constraints, and explain its decisions. RFB Evaluation Lab studies how to measure that
+          kind of competence without turning the benchmark into a leaderboard game.
+        </p>
+        <div class="research-grid">
+          <article>
+            <span class="num">01</span>
+            <h3>Restriction as measurement</h3>
+            <p>Information delays, T+1 settlement, price limits, position limits, and token budgets are built into the task — not appended as disclaimers.</p>
+          </article>
+          <article>
+            <span class="num">02</span>
+            <h3>Evaluation under incentives</h3>
+            <p>Frozen anchors, train-only feedback, held-out distribution shift, compliance gates, and hard sandbox constraints narrow the routes to a high score.</p>
+          </article>
+          <article>
+            <span class="num">03</span>
+            <h3>Executable evidence</h3>
+            <p>A five-task harness, a synthetic market simulator, and a test suite make the benchmark reproducible rather than rhetorical.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-section" id="work">
+      <div class="work-copy">
+        <p class="eyebrow">Current work</p>
+        <h2>Restricted Financial Benchmark (RFB)</h2>
+        <p class="work-deck">
+          Evaluating LLM financial competence under information, rule, execution, and resource constraints.
+        </p>
+        <p>
+          RFB couples a synthetic A-share-style market simulator with frozen absolute anchors,
+          a held-out distribution-shift group, participation and compliance gates, and hard
+          sandbox constraints. The v1.0.0 release contains a three-model reference evaluation,
+          full artifacts, and the paper.
+        </p>
+        <div class="work-links">
+          <a class="text-link" href="paper/RFB_paper_final.pdf">Read the paper <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/CollinsLiu615/RestrictedFinacialBenchmark" target="_blank" rel="noopener">Source repository <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://github.com/CollinsLiu615/RestrictedFinacialBenchmark/blob/main/CITATION.cff" target="_blank" rel="noopener">Citation metadata <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <figure class="work-figure">
+        <img src="branding/rfb-logo-square-white.png" alt="RFB logo" width="420" height="420">
+        <figcaption>RFB v1.0.0 · 27 December 2026</figcaption>
+      </figure>
+    </section>
+
+    <section class="section founder-section" id="founder">
+      <div class="founder-copy">
+        <p class="eyebrow">Founder</p>
+        <h2>Yinchen Liu</h2>
+        <p class="founder-role">Founder &amp; sole member · RFB Evaluation Lab</p>
+        <p>
+          Yinchen Liu is a student at East China Normal University. His work focuses on
+          financial language-model evaluation, agent harnesses, and reproducible benchmarks.
+          He founded RFB Evaluation Lab in 2026 as an independent, one-person research initiative.
+        </p>
+        <blockquote>
+          “True capability shows under constraints.”
+        </blockquote>
+        <div class="work-links">
+          <a class="text-link" href="https://github.com/CollinsLiu615" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="https://openreview.net/profile?id=~Yinchen_Liu1" target="_blank" rel="noopener">OpenReview profile <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="founder-note">
+        <p class="note-label">Note</p>
+        <p>
+          RFB Evaluation Lab is an independent research lab. Its founder’s academic
+          affiliation is East China Normal University; the lab is not a degree-granting
+          institution.
+        </p>
+      </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div>
+        <p class="eyebrow">Contact</p>
+        <h2>Paper, data, or collaboration.</h2>
+      </div>
+      <div class="contact-copy">
+        <p>
+          For academic correspondence, use the school email below. Code, data, and
+          paper-related questions are welcome on GitHub.
+        </p>
+        <div class="work-links contact-links">
+          <a class="text-link email-link" href="mailto:10265701413@stu.ecnu.edu.cn">10265701413@stu.ecnu.edu.cn</a>
+          <a class="text-link" href="https://github.com/CollinsLiu615/RestrictedFinacialBenchmark/issues" target="_blank" rel="noopener">Open an issue <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <img src="branding/rfb-logo-white.png" alt="" width="48" height="48">
+      <div>
+        <strong>RFB Evaluation Lab</strong>
+        <span>Independent research · Est. 2026</span>
+      </div>
+    </div>
+    <p class="footer-note">
+      RFB markets are synthetic. Nothing here is investment advice.
+      © 2026 RFB Evaluation Lab.
+    </p>
+  </footer>
+</body>
+</html>

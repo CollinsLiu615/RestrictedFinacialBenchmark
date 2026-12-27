@@ -7,7 +7,9 @@
 > **在约束之下，才见真章。**
 > 一个评测大语言模型「受限金融能力」的基准：信息受限、规则受限、执行受限、资源受限。
 
-**作者：** Yinchen Liu · **版本：** RFB v1.0.0（Suite v1.0.0 / Specification v1.0.0）· 2026-12-27
+**作者：** Yinchen Liu · **单位：** 华东师范大学 · **实验室：** RFB Evaluation Lab
+**邮箱：** 10265701413@stu.ecnu.edu.cn
+**版本：** RFB v1.0.0（Suite v1.0.0 / Specification v1.0.0）· 2026-12-27
 **论文：** [`docs/paper/RFB_paper_final.md`](docs/paper/RFB_paper_final.md) · [`docs/paper/RFB_paper_final.pdf`](docs/paper/RFB_paper_final.pdf)
 **评测报告：** [`docs/FINAL_EVAL.md`](docs/FINAL_EVAL.md) · **Pilot：** [`docs/PILOT.md`](docs/PILOT.md)
 

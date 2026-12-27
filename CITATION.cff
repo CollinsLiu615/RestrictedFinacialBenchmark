@@ -4,6 +4,7 @@ title: "Restricted Financial Benchmark (RFB): Evaluating LLM Financial Competenc
 authors:
   - family-names: Liu
     given-names: Yinchen
+    affiliation: "East China Normal University; RFB Evaluation Lab"
 version: 1.0.0
 date-released: 2026-12-27
 license: MIT

@@ -2,7 +2,9 @@
 
 **Yinchen Liu**
 
-*Restricted Financial Benchmark (RFB) Project*
+*East China Normal University · RFB Evaluation Lab*
+
+**Email:** 10265701413@stu.ecnu.edu.cn
 
 **Preprint · 27 December 2026 · RFB v1.0.0 · Suite v1.0.0 · Specification v1.0.0**
 
