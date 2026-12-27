@@ -9,6 +9,7 @@ version: 1.0.0
 date-released: 2026-12-27
 license: MIT
 repository-code: "https://github.com/CollinsLiu615/RestrictedFinacialBenchmark"
+url: "https://collinsliu615.github.io/RestrictedFinacialBenchmark/"
 keywords:
   - LLM benchmark
   - financial agents

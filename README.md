@@ -8,7 +8,7 @@
 > A benchmark for the *restricted financial competence* of large language models:
 > restricted information, restricted rules, restricted execution, restricted resources.
 
-**Author:** Yinchen Liu · **Affiliation:** East China Normal University · **Lab:** RFB Evaluation Lab
+**Author:** Yinchen Liu · **Affiliation:** East China Normal University · **Lab:** [RFB Evaluation Lab](https://collinsliu615.github.io/RestrictedFinacialBenchmark/)
 **Email:** 10265701413@stu.ecnu.edu.cn
 **Version:** RFB v1.0.0 (Suite v1.0.0 / Specification v1.0.0) · 27 December 2026
 **Paper:** [`docs/paper/RFB_paper_final.md`](docs/paper/RFB_paper_final.md) · [`docs/paper/RFB_paper_final.pdf`](docs/paper/RFB_paper_final.pdf)

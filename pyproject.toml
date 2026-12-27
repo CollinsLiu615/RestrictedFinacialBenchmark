@@ -12,6 +12,10 @@ requires-python = ">=3.10"
 authors = [{name = "Yinchen Liu", email = "10265701413@stu.ecnu.edu.cn"}]
 dependencies = ["numpy>=1.24"]
 
+[project.urls]
+Homepage = "https://collinsliu615.github.io/RestrictedFinacialBenchmark/"
+Repository = "https://github.com/CollinsLiu615/RestrictedFinacialBenchmark"
+
 [project.optional-dependencies]
 dev = ["pytest>=7"]
 

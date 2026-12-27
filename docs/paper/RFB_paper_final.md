@@ -6,6 +6,8 @@
 
 **Email:** 10265701413@stu.ecnu.edu.cn
 
+**Web:** [https://collinsliu615.github.io/RestrictedFinacialBenchmark/](https://collinsliu615.github.io/RestrictedFinacialBenchmark/)
+
 **Preprint · 27 December 2026 · RFB v1.0.0 · Suite v1.0.0 · Specification v1.0.0**
 
 ---
