@@ -1,5 +1,7 @@
 # Restricted Financial Benchmark（RFB · 受限金融基准）
 
+![CI](https://github.com/CollinsLiu615/RestrictedFinacialBenchmark/actions/workflows/ci.yml/badge.svg) ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg) ![Version: v1.0.0](https://img.shields.io/badge/version-v1.0.0-brightgreen)
+
 > **在约束之下，才见真章。**
 > 一个评测大语言模型「受限金融能力」的基准：信息受限、规则受限、执行受限、资源受限。
 

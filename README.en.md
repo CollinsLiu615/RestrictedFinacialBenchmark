@@ -1,5 +1,7 @@
 # Restricted Financial Benchmark (RFB)
 
+![CI](https://github.com/CollinsLiu615/RestrictedFinacialBenchmark/actions/workflows/ci.yml/badge.svg) ![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg) ![Version: v1.0.0](https://img.shields.io/badge/version-v1.0.0-brightgreen)
+
 > **True capability shows under constraints.**
 > A benchmark for the *restricted financial competence* of large language models:
 > restricted information, restricted rules, restricted execution, restricted resources.

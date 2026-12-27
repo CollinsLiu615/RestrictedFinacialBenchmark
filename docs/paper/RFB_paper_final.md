@@ -717,7 +717,7 @@ composite = 0.10·T1 + 0.25·T2 + 0.30·T3 + 0.20·T4 + 0.15·T5
 | Paper artifacts | `docs/paper/RFB_paper_final.md`, `docs/paper/RFB_paper_final.pdf`, `docs/paper/tables/`, `docs/paper/figures/` |
 | Evaluation report | `docs/FINAL_EVAL.md` |
 
-The project repository is the artifact; no public URL is asserted here. The three-model run used the API credentials in `api-Key/Key.txt`, which are not included in the artifact.
+The project repository is the artifact and is available at `https://github.com/CollinsLiu615/RestrictedFinacialBenchmark`. The three-model run used the API credentials in `api-Key/Key.txt`, which are not included in the artifact.
 
 ## Appendix C. Reproduction Checklist
 
