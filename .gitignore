@@ -47,3 +47,10 @@ site/
 assets/
 benchmarks/
 examples/
+
+# ---------- internal reports / history not part of the public release ----------
+STATUS.md
+docs/blog/
+docs/paper/RFB_paper_draft.md
+results/runs/
+data/results/.gitkeep
